@@ -1,7 +1,7 @@
 window.ENDY_CATALOG = {
   "fields": {
     "phys.species": [],
-    "phys.gender": ["female","male","androgynous","genderless","nonbinary","gender ambiguous","feminine-presenting","masculine-presenting","gender-fluid","unspecified gender"],
+    "phys.gender": ["female","male","androgynous","genderless"],
     "phys.age": ["25 years old","28 years old","35 years old","middle-aged","elderly","ageless","young adult","early twenties","late twenties","early thirties","late thirties","early forties","late forties","early fifties","late fifties","sixties","seventies","eighties","30 years old","40 years old","45 years old","50 years old","55 years old","60 years old","65 years old","70 years old","ancient","18 years old","19 years old","20 years old","21 years old","22 years old","23 years old","24 years old","26 years old","27 years old","29 years old","31 years old","32 years old","33 years old","34 years old","36 years old","37 years old","38 years old","39 years old","early twenties adult"],
     "phys.nature": ["biological","synthetic","cybernetic","undead","spiritual","divine","elemental","digital","unknown","magical","ethereal","crystalline","biomechanical","plant-based","extraterrestrial"],
     "phys.ancestry": ["fox","wolf","cat","dragon","raven","human","elf","snow leopard","lion","panther","cheetah","jaguar","leopard","coyote","jackal","fennec fox","arctic fox","raccoon","badger","bear","panda","otter","rabbit","hare","squirrel","mouse","rat","bat","horse","zebra","goat","sheep","antelope","elk","moose","bison","bull","crocodile","gecko","iguana","chameleon","snake","shark","orca","dolphin","eagle","hawk","owl","falcon","parrot","crow","swan","griffin","unicorn"],
