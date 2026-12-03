@@ -104,9 +104,7 @@ function sortedCatalogOptions(values){
 }
 function appendCatalogControls(line,title,options,disabled,getCurrent,callback){
  const open=()=>chooseCatalog(title,options,callback,getCurrent());
- for(const [glyph,label] of [['▾','Open full list: '],['⌕','Search: ']]){
-  const b=button(glyph,label+title,open,'catalogtoggle');b.disabled=disabled;b.setAttribute('aria-haspopup','dialog');line.append(b);
- }
+ const b=button('▾','Browse or search: '+title,open,'catalogtoggle');b.disabled=disabled;b.setAttribute('aria-haspopup','dialog');line.append(b);
 }
 function chooseCatalog(title,options,callback,current=''){
  const values=sortedCatalogOptions(options),dialog=e('dialog','catalogdialog'),heading=e('h2','',title);
