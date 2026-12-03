@@ -1,1057 +1,790 @@
 window.ENDY_CATALOG = {
   "fields": {
     "phys.species": [],
-    "phys.gender": [
-      "female",
-      "male",
-      "androgynous",
-      "genderless"
-    ],
-    "phys.age": [
-      "25 years old",
-      "28 years old",
-      "35 years old",
-      "middle-aged",
-      "elderly",
-      "ageless"
-    ],
-    "phys.nature": [
-      "biological",
-      "synthetic",
-      "cybernetic",
-      "undead",
-      "spiritual",
-      "divine",
-      "elemental",
-      "digital",
-      "unknown"
-    ],
-    "phys.ancestry": [
-      "fox",
-      "wolf",
-      "cat",
-      "dragon",
-      "raven",
-      "human",
-      "elf"
-    ],
-    "phys.build": [
-      "slender",
-      "slim athletic",
-      "athletic",
-      "stocky",
-      "muscular",
-      "curvy"
-    ],
-    "phys.size": [
-      "small",
-      "medium-sized",
-      "large",
-      "massive",
-      "compact",
-      "elongated"
-    ],
-    "phys.height": [
-      "160 cm",
-      "172 cm",
-      "180 cm",
-      "190 cm"
-    ],
-    "phys.shoulders": [
-      "narrow",
-      "balanced",
-      "broad"
-    ],
-    "phys.muscles": [
-      "soft",
-      "toned",
-      "defined",
-      "powerful"
-    ],
-    "phys.legs": [
-      "plantigrade",
-      "digitigrade",
-      "unguligrade"
-    ],
-    "phys.face": [
-      "oval",
-      "heart-shaped",
-      "angular",
-      "round",
-      "square"
-    ],
-    "phys.muzzle": [
-      "short rounded",
-      "long tapered",
-      "broad",
-      "narrow"
-    ],
-    "phys.eyeColor": [
-      "ice blue",
-      "emerald green",
-      "amber",
-      "hazel",
-      "gray",
-      "violet",
-      "dark brown",
-      "golden"
-    ],
-    "phys.pupils": [
-      "round",
-      "vertical slit",
-      "horizontal slit"
-    ],
-    "phys.ears": [
-      "pointed",
-      "rounded",
-      "long upright",
-      "floppy",
-      "tufted"
-    ],
-    "phys.nose": [
-      "small",
-      "straight",
-      "aquiline",
-      "upturned"
-    ],
-    "phys.freckles": [
-      "light freckles",
-      "small facial scar",
-      "beauty mark",
-      "birthmark"
-    ],
-    "phys.hairColor": [
-      "honey blonde",
-      "black",
-      "copper red",
-      "chestnut",
-      "silver",
-      "pastel pink"
-    ],
-    "phys.hairLength": [
-      "short",
-      "medium",
-      "long",
-      "very long"
-    ],
-    "phys.hairstyle": [
-      "low ponytail",
-      "pixie cut",
-      "loose waves",
-      "braided hair",
-      "asymmetrical bob",
-      "straight hair",
-      "short swept hair",
-      "high ponytail",
-      "side ponytail",
-      "wolf cut",
-      "shag cut",
-      "French braid",
-      "Dutch braid",
-      "fishtail braid",
-      "low bun",
-      "chignon",
-      "undercut",
-      "curtain bangs",
-      "long loose curls"
-    ],
-    "phys.bangs": [
-      "layered bangs",
-      "wispy bangs",
-      "side-swept bangs",
-      "asymmetrical bangs"
-    ],
-    "phys.sidelocks": [
-      "asymmetrical sidelocks",
-      "long sidelocks",
-      "short sidelocks"
-    ],
-    "phys.skin": [
-      "fair",
-      "warm olive",
-      "tan",
-      "deep brown",
-      "pale porcelain"
-    ],
-    "phys.covering": [
-      "short dense fur",
-      "fluffy fur",
-      "sleek fur",
-      "smooth scales",
-      "fine feathers"
-    ],
-    "phys.palette": [
-      "russet and cream",
-      "charcoal and white",
-      "golden brown",
-      "gray and silver",
-      "black and blue",
-      "white and amber"
-    ],
-    "phys.markings": [
-      "white muzzle",
-      "dark ear tips",
-      "striped coat",
-      "spotted coat",
-      "cream underside",
-      "contrasting facial mask"
-    ],
-    "phys.plating": [
-      "brushed titanium plating",
-      "porcelain panels",
-      "dark composite armor",
-      "synthetic skin"
-    ],
-    "phys.tail": [
-      "long bushy tail",
-      "short tail",
-      "slender tail",
-      "long tufted tail",
-      "scaled tail"
-    ],
-    "phys.wings": [
-      "feathered wings",
-      "membranous wings",
-      "mechanical wings"
-    ],
-    "phys.horns": [
-      "curved horns",
-      "short horns",
-      "branching antlers"
-    ],
-    "phys.joints": [
-      "exposed mechanical joints",
-      "seamless synthetic joints",
-      "articulated metal joints"
-    ],
+    "phys.gender": ["female","male","androgynous","genderless","nonbinary","gender ambiguous"],
+    "phys.age": ["25 years old","28 years old","35 years old","middle-aged","elderly","ageless","young adult","early twenties","late twenties","early thirties","late thirties","early forties","late forties","early fifties","late fifties","sixties","seventies","eighties","30 years old","40 years old","45 years old","50 years old","55 years old","60 years old","65 years old","70 years old","ancient"],
+    "phys.nature": ["biological","synthetic","cybernetic","undead","spiritual","divine","elemental","digital","unknown","magical","ethereal","crystalline","biomechanical","plant-based","extraterrestrial"],
+    "phys.ancestry": ["fox","wolf","cat","dragon","raven","human","elf","snow leopard","lion","panther","cheetah","jaguar","leopard","coyote","jackal","fennec fox","arctic fox","raccoon","badger","bear","panda","otter","rabbit","hare","squirrel","mouse","rat","bat","horse","zebra","goat","sheep","antelope","elk","moose","bison","bull","crocodile","gecko","iguana","chameleon","snake","shark","orca","dolphin","eagle","hawk","owl","falcon","parrot","crow","swan","griffin","unicorn"],
+    "phys.build": ["slender","slim athletic","athletic","stocky","muscular","curvy","petite","lean","lanky","wiry","long-limbed","short and compact","stout","heavyset","plus-size","soft curvy","hourglass figure","pear-shaped figure","rectangular figure","inverted triangle figure","broad-shouldered athletic","powerfully built","bodybuilder physique","runner's physique","swimmer's physique","dancer's physique","lean muscular","strong compact build","wide-hipped","narrow-hipped","balanced proportions","full-figured"],
+    "phys.size": ["small","medium-sized","large","massive","compact","elongated","tiny","very small","average-sized","tall","short","gigantic","towering","diminutive","colossal"],
+    "phys.height": ["160 cm","172 cm","180 cm","190 cm","145 cm","150 cm","155 cm","158 cm","162 cm","165 cm","168 cm","170 cm","175 cm","178 cm","182 cm","185 cm","188 cm","195 cm","200 cm","205 cm","210 cm"],
+    "phys.shoulders": ["narrow","balanced","broad","sloping","square","rounded","straight","wide and powerful","delicate"],
+    "phys.muscles": ["soft","toned","defined","powerful","subtly defined","lean muscles","well-developed","heavily muscular","relaxed","visible muscle definition","compact muscular"],
+    "phys.legs": ["plantigrade","digitigrade","unguligrade","semi-digitigrade","long plantigrade legs","sturdy plantigrade legs"],
+    "phys.face": ["oval","heart-shaped","angular","round","square","long oval","short oval","diamond-shaped","oblong","triangular","inverted triangular","rectangular","soft square","high cheekbones","prominent cheekbones","defined jawline","rounded jawline","tapered jawline","wide face","narrow face","delicate facial features","strong facial features","full cheeks","hollow cheeks"],
+    "phys.muzzle": ["short rounded","long tapered","broad","narrow","medium-length","long narrow","short feline","broad canine","fox-like tapered","rounded bear-like","flat feline","elongated reptilian","beak-like"],
+    "phys.eyeColor": ["ice blue","emerald green","amber","hazel","gray","violet","dark brown","golden","pale blue","sky blue","steel blue","deep blue","navy blue","turquoise","aquamarine","teal","blue-gray","silver gray","charcoal gray","gray-green","olive green","forest green","jade green","moss green","lime green","pale green","sea green","light brown","warm brown","chestnut brown","dark hazel","golden hazel","copper","honey amber","reddish brown","black","lavender","amethyst","magenta","rose pink","crimson","ruby red","orange","yellow","heterochromia blue and green","heterochromia blue and brown","heterochromia amber and green","milky white","glowing cyan","glowing violet"],
+    "phys.pupils": ["round","vertical slit","horizontal slit","large round","small round","elliptical","diamond-shaped","cross-shaped","no visible pupils","mechanical aperture"],
+    "phys.ears": ["pointed","rounded","long upright","floppy","tufted","small rounded","large rounded","long pointed","short pointed","swept-back","asymmetrical","fan-shaped","feathered ear tufts"],
+    "phys.nose": ["small","straight","aquiline","upturned","button nose","rounded nose","narrow bridge","wide bridge","roman nose","slightly crooked nose","broad nose","delicate nose","prominent nose","flat nose","defined nasal bridge"],
+    "phys.freckles": ["light freckles","small facial scar","beauty mark","birthmark","dense freckles","freckles across nose","freckled cheeks","small cheek scar","eyebrow scar","dimples","vitiligo patches","sun spots","moles","rosy cheeks","subtle facial lines","crow's feet","laugh lines","facial piercing"],
+    "phys.hairColor": ["honey blonde","black","copper red","chestnut","silver","pastel pink","platinum blonde","ash blonde","champagne blonde","cream blonde","golden blonde","strawberry blonde","sandy blonde","dirty blonde","dark blonde","beige blonde","caramel blonde","butter blonde","wheat blonde","light brown","medium brown","dark brown","espresso brown","mahogany","auburn","cinnamon brown","copper brown","ginger","bright copper","flame red","deep auburn","burgundy","wine red","cherry red","jet black","blue-black","soft black","raven black","salt and pepper","steel gray","ash gray","pearl gray","white","ivory white","snow white","lavender","lilac","deep purple","violet","rose gold","dusty pink","hot pink","coral pink","peach","mint green","emerald green","teal","turquoise","sky blue","electric blue","navy blue","ombre blonde to pink","ombre black to silver","black with white streak","brown with blonde highlights","blonde with dark roots","black with red tips"],
+    "phys.hairLength": ["short","medium","long","very long","buzzed","ear-length","chin-length","jaw-length","shoulder-length","collarbone-length","mid-back length","waist-length","hip-length","floor-length","shaved"],
+    "phys.hairstyle": ["low ponytail","pixie cut","loose waves","braided hair","asymmetrical bob","straight hair","short swept hair","high ponytail","side ponytail","wolf cut","shag cut","French braid","Dutch braid","fishtail braid","low bun","chignon","undercut","curtain bangs","long loose curls","buzz cut","crew cut","flat top","French crop","Caesar cut","textured crop","side-parted crop","short textured quiff","classic quiff","pompadour","slicked-back hair","slicked-back undercut","disconnected undercut","side-shaved hair","taper fade","low fade","high fade","curly fade","short spiky hair","short tousled hair","short choppy hair","short finger waves","short tight curls","short feathered hair","long pixie cut","curly pixie cut","side-parted pixie cut","layered pixie cut","bixie cut","blunt bob","French bob","Italian bob","graduated bob","inverted bob","stacked bob","A-line bob","curly bob","wavy bob","choppy bob","textured bob","chin-length bob","jaw-length bob","side-parted bob","center-parted bob","long bob","layered lob","wavy lob","blunt lob","asymmetrical lob","shoulder-length layers","feathered layers","face-framing layers","butterfly haircut","long layered hair","long feathered hair","long shag","soft mullet","modern mullet","curly mullet","jellyfish haircut","hime cut","pageboy cut","bowl cut","mop top","surfer hair","beach waves","soft waves","deep waves","finger waves","Hollywood waves","loose ringlets","tight ringlets","corkscrew curls","natural afro","rounded afro","tapered afro","coily hair","loose coils","twist-out hair","Bantu knots","two-strand twists","flat twists","locs","short locs","long locs","sisterlocks","box braids","knotless braids","microbraids","cornrows","feed-in braids","crown braid","halo braid","milkmaid braids","waterfall braid","rope braid","four-strand braid","pull-through braid","pancaked braid","side braid","loose side braid","braided pigtails","twin French braids","twin Dutch braids","braided crown updo","braided low bun","braided high bun","braided ponytail","bubble ponytail","low bubble ponytail","sleek ponytail","messy ponytail","curly ponytail","wrapped ponytail","ribbon-tied ponytail","high twin ponytails","low twin ponytails","side-swept ponytail","half-up ponytail","half-up bun","half-up braid","half-up twists","top knot","high bun","ballerina bun","sleek bun","messy bun","side bun","double buns","space buns","low twisted bun","French twist","Gibson tuck","rolled updo","victory rolls","beehive","bouffant","pin curls","retro rolled bangs","1950s curled updo","wet-look hair","center-parted loose hair","side-parted loose hair","one-side tucked hair","hair tucked behind ears","long straight center part","long side-swept hair","long wind-swept hair","loose layered curls","long crimped hair","long spiral curls","long braided extensions","short dreadlocks with shaved sides","decorative braided updo","loose hair with small side braid"],
+    "phys.bangs": ["layered bangs","wispy bangs","side-swept bangs","asymmetrical bangs","blunt bangs","straight bangs","micro bangs","baby bangs","curtain bangs","bottleneck bangs","feathered bangs","air bangs","choppy bangs","arched bangs","long parted bangs","heavy fringe","see-through bangs","swept fringe","hair between eyes","no bangs"],
+    "phys.sidelocks": ["asymmetrical sidelocks","long sidelocks","short sidelocks","face-framing strands","tapered sidelocks","curled sidelocks","wispy temple strands","thick sidelocks","one long sidelock","braided sidelocks","sideburns","no sidelocks"],
+    "phys.skin": ["fair","warm olive","tan","deep brown","pale porcelain","very fair","peach-toned","ivory","light beige","neutral beige","warm beige","golden tan","sun-kissed","light olive","deep olive","medium brown","warm brown","cool brown","copper brown","dark brown","very deep brown","rich ebony","ruddy","freckled pale skin","weathered skin","porcelain with rosy undertones","blue skin","green skin","lavender skin","gray skin","red skin"],
+    "phys.covering": ["short dense fur","fluffy fur","sleek fur","smooth scales","fine feathers","long shaggy fur","plush fur","silky fur","coarse fur","bristly fur","wavy fur","curly fur","dense winter coat","short velvety fur","smooth skin","fine scales","overlapping scales","rough scales","iridescent scales","layered feathers","soft down","glossy feathers","chitin plates","translucent skin","smooth synthetic skin"],
+    "phys.palette": ["russet and cream","charcoal and white","golden brown","gray and silver","black and blue","white and amber","white and gray","cream and brown","black and tan","orange and white","black and gold","black and red","blue and white","purple and cream","mint and charcoal","pastel pink and white","silver and navy","lavender and teal","copper and black","cream and russet","piebald black and white","snow white","jet black","golden cream","dark chocolate","pale gray","gradient cyan and violet","emerald and gold","sand and dark brown","burgundy and ivory"],
+    "phys.markings": ["white muzzle","dark ear tips","striped coat","spotted coat","cream underside","contrasting facial mask","white chest patch","white paws","dark paws","dark dorsal stripe","black tail tip","white tail tip","ringed tail","tiger stripes","zebra stripes","leopard rosettes","cheetah spots","freckled muzzle","eye patches","face blaze","socks on paws","ear spots","countershading","speckled back","mottled coat","patchy coat","dappled coat","contrasting cheek markings","symmetrical face markings","asymmetrical face markings","bioluminescent markings","geometric markings"],
+    "phys.plating": ["brushed titanium plating","porcelain panels","dark composite armor","synthetic skin","matte black alloy plates","polished chrome panels","white ceramic armor","copper alloy casing","translucent polymer shell","carbon fiber panels","brushed steel plating","anodized aluminum panels","glass-like synthetic shell","segmented alloy armor"],
+    "phys.tail": ["long bushy tail","short tail","slender tail","long tufted tail","scaled tail","curled tail","ringed tail","prehensile tail","feathered tail","fan-shaped tail","forked tail","plumed tail","long tapered tail","short fluffy tail","tufted lion tail","reptilian whip tail","mechanical segmented tail"],
+    "phys.wings": ["feathered wings","membranous wings","mechanical wings","large feathered wings","small feathered wings","bat-like wings","insect-like translucent wings","butterfly wings","segmented mechanical wings","glowing energy wings","tattered wings"],
+    "phys.horns": ["curved horns","short horns","branching antlers","straight horns","spiraled horns","ram horns","swept-back horns","small forehead horns","long curved horns","asymmetrical horns","ridged horns"],
+    "phys.joints": ["exposed mechanical joints","seamless synthetic joints","articulated metal joints","ball-and-socket mechanical joints","visible hydraulic pistons","segmented robotic joints","flexible polymer joints","recessed mechanical joints","articulated carbon fiber joints"],
     "phys.physCustom": [],
-    "pose.posture": [
-      "standing",
-      "sitting",
-      "kneeling",
-      "crouching",
-      "reclining",
-      "walking",
-      "running"
-    ],
-    "pose.orientation": [
-      "facing viewer",
-      "three-quarter body orientation",
-      "side profile",
-      "turned away"
-    ],
-    "pose.head": [
-      "head tilted slightly",
-      "head held upright",
-      "head turned to the side",
-      "looking over shoulder"
-    ],
-    "pose.arms": [
-      "arms relaxed",
-      "arms crossed",
-      "one arm raised",
-      "hands on hips",
-      "arms behind back"
-    ],
-    "pose.hands": [
-      "open hands",
-      "one hand in pocket",
-      "hands clasped",
-      "relaxed fingers"
-    ],
-    "pose.legPose": [
-      "legs crossed",
-      "feet apart",
-      "weight shifted to one leg",
-      "one knee bent"
-    ],
-    "pose.animalPose": [
-      "forepaws extended",
-      "tail raised",
-      "ears perked",
-      "resting on haunches",
-      "mid-stride"
-    ],
-    "pose.specialMove": [
-      "wings spread",
-      "gliding",
-      "perched",
-      "in flight"
-    ],
-    "pose.swim": [
-      "swimming",
-      "gliding through water",
-      "curved body",
-      "surfacing"
-    ],
-    "pose.expression": [
-      "neutral expression",
-      "gentle smile",
-      "confident smirk",
-      "curious expression",
-      "serious expression",
-      "surprised expression"
-    ],
-    "pose.gaze": [
-      "looking at viewer",
-      "looking aside",
-      "looking into distance",
-      "eyes closed"
-    ],
-    "pose.gesture": [
-      "relaxed gesture",
-      "subtle wave",
-      "determined stance",
-      "playful gesture"
-    ],
+    "pose.posture": ["standing","sitting","kneeling","crouching","reclining","walking","running","standing upright","standing at ease","standing in contrapposto","standing with a wide stance","standing on tiptoe","standing with a slight forward lean","standing with back arched","standing with shoulders relaxed","standing with hands behind back","sitting upright","sitting cross-legged","sitting with one knee raised","sitting with knees together","sitting with legs extended","sitting sideways","sitting on heels","sitting with ankles crossed","sitting with feet planted","sitting with legs loosely crossed","sitting with one leg tucked under","sitting with elbows on knees","sitting with knees drawn up","kneeling on one knee","kneeling on both knees","kneeling upright","half-kneeling","deep squat","low crouch","balanced crouch","crouching on one knee","leaning forward in a crouch","lying on back","lying on side","lying face down","reclining on one elbow","reclining with legs extended","reclining with knees bent","walking slowly","walking briskly","walking mid-stride","taking a step forward","running mid-stride","sprinting","jogging","leaping forward","jumping upward","landing from a jump","lunging forward","side lunge","stretching upright","balancing on one leg","turning mid-step","twisting at the waist","dancing mid-step","spinning gracefully","bowing slightly","bending forward"],
+    "pose.orientation": ["facing viewer","three-quarter body orientation","side profile","turned away","front-facing torso","three-quarter left","three-quarter right","left side profile","right side profile","back view","three-quarter rear view","torso turned left","torso turned right","shoulders angled left","shoulders angled right","hips angled sideways","body angled diagonally","body facing away with torso twisted","torso facing forward with head turned"],
+    "pose.head": ["head tilted slightly","head held upright","head turned to the side","looking over shoulder","head tilted left","head tilted right","chin raised slightly","chin lowered slightly","head bowed","head turned left","head turned right","head angled downward","head angled upward","head resting against shoulder","head turned back toward viewer","head held slightly forward","head tilted back","head in three-quarter view"],
+    "pose.arms": ["arms relaxed","arms crossed","one arm raised","hands on hips","arms behind back","both arms lowered","both arms raised","both arms stretched overhead","arms extended sideways","arms extended forward","arms spread wide","arms loosely folded","arms folded high across chest","one arm bent at elbow","both elbows bent","one arm extended forward","one arm extended sideways","one arm extended upward","one arm lowered and one raised","one arm behind back","one elbow lifted","one elbow resting on raised knee","both elbows resting on knees","one forearm resting on thigh","both forearms resting on thighs","one hand on hip","both hands on hips","one hand on waist","one hand on opposite shoulder","one hand touching hair","one hand brushing hair aside","one hand adjusting glasses","one hand shielding eyes","one hand raised in greeting","one hand waving","one hand held near chest","one hand over heart","one hand on forehead","one hand near cheek","one hand at chin","one arm bent behind head","both hands behind head","hands clasped behind head","hands clasped in front","hands clasped behind back","hands folded in lap","one hand on thigh","both hands on thighs","one hand resting on knee","both hands on knees","one hand hanging loosely","one hand reaching outward","both hands reaching forward","one hand pointing sideways","one hand pointing forward","one hand raised with palm outward","one arm drawn across torso","one elbow tucked close to body","one arm across waist","forearms crossed at waist","forearms held parallel","hands held together near chest","arms forming a defensive stance","one fist raised","both fists raised","one arm bent in a running motion","opposite arms swinging mid-stride","arms relaxed at sides while walking","arms extended for balance","one arm extended behind","arms stretched diagonally","arms lifted in celebration","one hand on opposite forearm","one hand holding opposite wrist","one arm wrapped across abdomen","hands resting at sides of hips","arms held close to body","one hand reaching overhead","both arms bent with hands near shoulders","hands resting on belt"],
+    "pose.hands": ["open hands","one hand in pocket","hands clasped","relaxed fingers","palms open","palms facing upward","palms facing outward","fingers gently curled","fingers spread","loose fist","closed fist","both hands in pockets","hands interlaced","fingertips touching","one hand making a peace sign","thumbs up","one index finger pointing","open palm gesture","hands loosely clasped","one hand holding opposite wrist","hands resting on lap","relaxed open palm","one hand gently cupped","fingers resting together","one hand on jacket lapel","one hand adjusting cuff"],
+    "pose.legPose": ["legs crossed","feet apart","weight shifted to one leg","one knee bent","knees together","knees apart","ankles crossed","one foot forward","one foot behind","feet parallel","feet turned slightly outward","one heel raised","both heels raised","one leg extended","both legs extended","one leg crossed over the other","one ankle resting on opposite knee","one knee raised","both knees bent","one leg tucked under body","knees drawn toward chest","one leg bearing weight","wide balanced stance","staggered stance","legs in mid-stride","one foot lifted mid-step","feet close together","one foot pointed outward","one knee lowered to ground","front knee bent","back leg extended"],
+    "pose.animalPose": ["forepaws extended","tail raised","ears perked","resting on haunches","mid-stride","standing alert","resting with paws tucked under","lying on side","lying with head raised","forepaws crossed","one forepaw lifted","ears laid back","ears turned forward","tail curled around body","tail held low","tail swishing","arching back","stretching forward","hindquarters lowered","body coiled","head lowered","head tilted","sniffing posture","play bow","leaping midair","running at full stride","perched with folded wings"],
+    "pose.specialMove": ["wings spread","gliding","perched","in flight","hovering","diving","soaring","banking left","banking right","wings folded","wings half spread","wings swept back","wings raised","taking off","landing","flapping wings","spiraling upward"],
+    "pose.swim": ["swimming","gliding through water","curved body","surfacing","diving downward","rising toward surface","floating horizontally","floating vertically","swimming with fins extended","tail sweeping sideways","turning underwater","drifting in current","gliding downward"],
+    "pose.expression": ["neutral expression","gentle smile","confident smirk","curious expression","serious expression","surprised expression","subtle smile","warm smile","bright smile","wide grin","closed-mouth smile","toothy grin","crooked smile","shy smile","polite smile","wistful smile","melancholic smile","amused smile","mischievous smile","satisfied smile","gentle smirk","sarcastic smirk","skeptical smirk","knowing smile","playful grin","laughing","quiet laughter","suppressed laughter","open-mouthed laugh","smiling with eyes closed","beaming expression","joyful expression","delighted expression","excited expression","proud expression","confident expression","calm expression","serene expression","peaceful expression","dreamy expression","thoughtful expression","pensive expression","distant expression","contemplative expression","focused expression","determined expression","resolute expression","stern expression","disapproving expression","unimpressed expression","bored expression","deadpan expression","blank expression","apathetic expression","skeptical expression","one eyebrow raised","raised eyebrows","furrowed brows","slightly frowning","deep frown","pouting","sulking","annoyed expression","irritated expression","angry expression","frustrated expression","worried expression","anxious expression","nervous smile","embarrassed expression","blushing","sheepish expression","awkward smile","startled expression","wide-eyed surprise","astonished expression","confused expression","perplexed expression","suspicious expression","sad expression","tearful eyes","grief-stricken expression","tired expression","sleepy expression","relieved expression","hopeful expression","resigned expression","defiant expression","triumphant expression"],
+    "pose.gaze": ["looking at viewer","looking aside","looking into distance","eyes closed","glancing at viewer","glancing sideways","looking left","looking right","looking upward","looking downward","looking over shoulder","looking toward horizon","looking past viewer","looking at raised hand","looking down at hands","half-lidded eyes","one eye closed","winking","eyes gently closed","eyes narrowed","wide-eyed gaze","averted gaze","direct intense gaze","soft direct gaze","side-eye"],
+    "pose.gesture": ["relaxed gesture","subtle wave","determined stance","playful gesture","casual wave","formal salute","small nod","shrug","playful wink","subtle bow","welcoming gesture","beckoning gesture","reaching gesture","thoughtful gesture","defensive gesture","celebratory gesture","relaxed stance","confident stance","hesitant gesture","expressive hand movement","gentle stretch","balanced movement","energetic movement","reserved body language"],
     "pose.poseCustom": [],
-    "outfit.full": [
-      "tailored jumpsuit",
-      "long dress",
-      "armored bodysuit",
-      "coveralls",
-      "ceremonial robe"
-    ],
-    "outfit.top": [
-      "cotton shirt",
-      "turtleneck",
-      "knitted sweater",
-      "tank top",
-      "button-up shirt",
-      "tunic"
-    ],
-    "outfit.bottom": [
-      "jeans",
-      "cargo trousers",
-      "pleated skirt",
-      "tailored trousers",
-      "shorts"
-    ],
-    "outfit.outer": [
-      "leather jacket",
-      "wool coat",
-      "hooded cloak",
-      "denim jacket",
-      "utility vest"
-    ],
-    "outfit.footwear": [
-      "ankle boots",
-      "sneakers",
-      "hiking boots",
-      "dress shoes",
-      "sandals"
-    ],
-    "outfit.animalWear": [
-      "leather harness",
-      "decorative collar",
-      "ceremonial barding",
-      "protective harness"
-    ],
-    "outfit.headwear": [
-      "wide-brim hat",
-      "beret",
-      "knitted cap",
-      "hood",
-      "circlet"
-    ],
-    "outfit.jewelry": [
-      "silver pendant",
-      "gold hoop earrings",
-      "simple bracelet",
-      "small stud earrings"
-    ],
-    "outfit.eyewear": [
-      "round glasses",
-      "aviator sunglasses",
-      "protective goggles"
-    ],
-    "outfit.bag": [
-      "canvas shoulder bag",
-      "leather satchel",
-      "compact backpack"
-    ],
-    "outfit.equipment": [
-      "camera",
-      "notebook",
-      "walking staff",
-      "tool pouch",
-      "lantern"
-    ],
-    "outfit.outfitColor": [
-      "navy and cream",
-      "black and silver",
-      "olive and khaki",
-      "burgundy and charcoal",
-      "earth tones",
-      "monochrome"
-    ],
-    "outfit.condition": [
-      "pristine",
-      "lightly worn",
-      "weathered",
-      "embroidered"
-    ],
+    "outfit.full": ["tailored jumpsuit","long dress","armored bodysuit","coveralls","ceremonial robe","shirt dress","wrap dress","sundress","maxi dress","pinafore dress","cocktail dress","ball gown","boiler suit","flight suit","spacesuit","protective coveralls","medieval gown","kimono","hanfu robe"],
+    "outfit.top": ["cotton shirt","turtleneck","knitted sweater","tank top","button-up shirt","tunic","T-shirt","polo shirt","linen blouse","silk blouse","crop top","hoodie","sweatshirt","cardigan","henley shirt","peasant blouse","ruffled blouse","corset-style top","sleeveless top"],
+    "outfit.bottom": ["jeans","cargo trousers","pleated skirt","tailored trousers","shorts","chinos","wide-leg trousers","straight-leg trousers","skinny jeans","flared jeans","denim skirt","pencil skirt","maxi skirt","wrap skirt","joggers","breeches"],
+    "outfit.outer": ["leather jacket","wool coat","hooded cloak","denim jacket","utility vest","bomber jacket","biker jacket","trench coat","parka","blazer","pea coat","puffer jacket","field jacket","cape","poncho","duster coat"],
+    "outfit.footwear": ["ankle boots","sneakers","hiking boots","dress shoes","sandals","combat boots","chelsea boots","loafers","oxford shoes","ballet flats","platform boots","knee-high boots","riding boots","trail shoes","moccasins"],
+    "outfit.animalWear": ["leather harness","decorative collar","ceremonial barding","protective harness","padded harness","tail ornament","decorative barding","wing harness","protective leg wraps"],
+    "outfit.headwear": ["wide-brim hat","beret","knitted cap","hood","circlet","fedora","bucket hat","baseball cap","newsboy cap","cowboy hat","sun hat","headband","tiara","helmet","hair ribbon"],
+    "outfit.jewelry": ["silver pendant","gold hoop earrings","simple bracelet","small stud earrings","chain necklace","choker","drop earrings","signet ring","gemstone ring","brooch","cuff bracelet","anklet","ear cuff"],
+    "outfit.eyewear": ["round glasses","aviator sunglasses","protective goggles","cat-eye glasses","rectangular glasses","wire-frame glasses","round sunglasses","wraparound sunglasses","visored goggles"],
+    "outfit.bag": ["canvas shoulder bag","leather satchel","compact backpack","messenger bag","tote bag","crossbody bag","waist pack","travel bag","drawstring pouch"],
+    "outfit.equipment": ["camera","notebook","walking staff","tool pouch","lantern","compass","binoculars","flashlight","map case","canteen","sketchbook","tablet","radio","medical kit","utility pouch"],
+    "outfit.outfitColor": ["navy and cream","black and silver","olive and khaki","burgundy and charcoal","earth tones","monochrome","navy and burgundy","sage and ivory","teal and copper","cream and chocolate","black and crimson","pastel blue and pink","white and gold","forest green and tan","gray and lavender","cobalt and charcoal"],
+    "outfit.condition": ["pristine","lightly worn","weathered","embroidered","faded","distressed","patched","mud-stained","dusty","rain-soaked","creased","polished","hand-stitched","decoratively embroidered"],
     "outfit.outfitCustom": []
   },
   "species": {
-    "waifu": [
-      "human"
-    ],
-    "husbando": [
-      "human"
-    ],
-    "human": [
-      "human"
-    ],
-    "furry": [
-      "fox",
-      "wolf",
-      "cat",
-      "rabbit",
-      "lynx",
-      "tiger",
-      "otter",
-      "red panda",
-      "hyena",
-      "dragon",
-      "deer",
-      "Protogen"
-    ],
-    "kemono": [
-      "cat",
-      "fox",
-      "wolf",
-      "rabbit",
-      "deer"
-    ],
-    "fantasy": [
-      "elf",
-      "dark elf",
-      "dwarf",
-      "orc",
-      "tiefling",
-      "fairy",
-      "vampire"
-    ],
-    "android": [
-      "android",
-      "cyborg",
-      "synthetic humanoid"
-    ],
-    "creature": [
-      "dragon",
-      "griffin",
-      "unicorn",
-      "chimera",
-      "wyvern"
-    ],
-    "feral": [
-      "fox",
-      "wolf",
-      "cat",
-      "deer",
-      "horse",
-      "bear",
-      "lynx",
-      "tiger"
-    ],
-    "avian": [
-      "raven",
-      "eagle",
-      "owl",
-      "phoenix",
-      "falcon"
-    ],
-    "aquatic": [
-      "dolphin",
-      "shark",
-      "orca",
-      "sea serpent",
-      "octopus"
-    ],
-    "custom": [
-      "alien",
-      "hybrid creature",
-      "elemental",
-      "custom entity"
-    ]
+    "waifu": ["human"],
+    "husbando": ["human"],
+    "human": ["human"],
+    "furry": ["fox","wolf","cat","rabbit","lynx","tiger","otter","red panda","hyena","dragon","deer","Protogen","fennec fox","arctic fox","gray fox","coyote","jackal","African wild dog","snow leopard","lion","leopard","jaguar","cheetah","panther","cougar","serval","caracal","raccoon","badger","skunk","ferret","weasel","marten","squirrel","mouse","rat","hare","bear","polar bear","giant panda","bat","horse","zebra","goat","sheep","antelope","elk","moose","bison","bull","kangaroo","wallaby","opossum","crocodile","alligator","gecko","iguana","chameleon","monitor lizard","eagle","owl","raven","hawk","falcon","parrot","crow","cockatoo","shark","orca","dolphin","Sergal","Dutch Angel Dragon","gryphon"],
+    "kemono": ["cat","fox","wolf","rabbit","deer","lynx","tiger","lion","snow leopard","arctic fox","fennec fox","raccoon","red panda","bear","mouse","squirrel","goat","sheep","bat","horse","wolfdog"],
+    "fantasy": ["elf","dark elf","dwarf","orc","tiefling","fairy","vampire","high elf","wood elf","half-elf","drow","halfling","gnome","goblin","hobgoblin","troll","ogre","satyr","faun","dryad","nymph","merfolk","siren","aasimar","angel","demon","djinn","elemental humanoid","werewolf","undead knight","revenant","vampire noble"],
+    "android": ["android","cyborg","synthetic humanoid","humanoid robot","biomechanical humanoid","synthetic human","robotic automaton","clockwork humanoid","cybernetic humanoid","holographic avatar"],
+    "creature": ["dragon","griffin","unicorn","chimera","wyvern","manticore","basilisk","hydra","sphinx","hippogriff","pegasus","kirin","dire wolf","gargoyle","sea dragon","cerberus","roc","winged serpent"],
+    "feral": ["fox","wolf","cat","deer","horse","bear","lynx","tiger","arctic fox","fennec fox","lion","leopard","snow leopard","cheetah","jaguar","cougar","coyote","jackal","raccoon","red panda","badger","otter","rabbit","hare","squirrel","mouse","rat","ferret","goat","sheep","elk","moose","antelope","zebra","bison","polar bear","giant panda","kangaroo"],
+    "avian": ["raven","eagle","owl","phoenix","falcon","hawk","kestrel","barn owl","snowy owl","crow","magpie","parrot","macaw","cockatoo","swan","heron","crane","kingfisher","peacock","vulture","albatross","puffin","secretary bird"],
+    "aquatic": ["dolphin","shark","orca","sea serpent","octopus","great white shark","hammerhead shark","reef shark","manta ray","stingray","beluga","narwhal","blue whale","humpback whale","eel","moray eel","squid","cuttlefish","jellyfish","sea turtle","seahorse","lionfish"],
+    "custom": ["alien","hybrid creature","elemental","custom entity","insectoid alien","reptilian alien","amorphous entity","living crystal","energy being","plant humanoid","living statue","shapeshifter","eldritch entity","mechanical creature"]
   },
   "version": 1,
   "garments": [
-    {
-      "type": "thermal shirt",
-      "slot": "base",
-      "themes": [
-        "outdoor",
-        "military"
-      ],
-      "materials": [
-        "merino wool",
-        "synthetic fabric"
-      ]
-    },
-    {
-      "type": "undershirt",
-      "slot": "base",
-      "themes": [
-        "casual",
-        "formal"
-      ],
-      "materials": [
-        "cotton"
-      ]
-    },
-    {
-      "type": "leggings",
-      "slot": "base",
-      "themes": [
-        "outdoor",
-        "casual"
-      ],
-      "materials": [
-        "cotton",
-        "stretch fabric"
-      ]
-    },
-    {
-      "type": "crew-neck shirt",
-      "slot": "top",
-      "themes": [
-        "casual",
-        "outdoor"
-      ],
-      "materials": [
-        "cotton",
-        "linen"
-      ]
-    },
-    {
-      "type": "button-up shirt",
-      "slot": "top",
-      "themes": [
-        "formal",
-        "casual"
-      ],
-      "materials": [
-        "cotton",
-        "linen"
-      ]
-    },
-    {
-      "type": "ribbed top",
-      "slot": "top",
-      "themes": [
-        "casual"
-      ],
-      "materials": [
-        "cotton",
-        "knit fabric"
-      ]
-    },
-    {
-      "type": "tunic",
-      "slot": "top",
-      "themes": [
-        "fantasy",
-        "casual"
-      ],
-      "materials": [
-        "linen",
-        "cotton"
-      ]
-    },
-    {
-      "type": "knitted sweater",
-      "slot": "middle",
-      "themes": [
-        "casual",
-        "outdoor"
-      ],
-      "materials": [
-        "wool",
-        "cotton"
-      ]
-    },
-    {
-      "type": "waistcoat",
-      "slot": "middle",
-      "themes": [
-        "formal",
-        "fantasy"
-      ],
-      "materials": [
-        "wool",
-        "velvet"
-      ]
-    },
-    {
-      "type": "fleece jacket",
-      "slot": "middle",
-      "themes": [
-        "outdoor"
-      ],
-      "materials": [
-        "fleece"
-      ]
-    },
-    {
-      "type": "jeans",
-      "slot": "bottom",
-      "themes": [
-        "casual"
-      ],
-      "materials": [
-        "denim"
-      ]
-    },
-    {
-      "type": "cargo trousers",
-      "slot": "bottom",
-      "themes": [
-        "outdoor",
-        "military"
-      ],
-      "materials": [
-        "ripstop",
-        "cotton"
-      ]
-    },
-    {
-      "type": "tailored trousers",
-      "slot": "bottom",
-      "themes": [
-        "formal"
-      ],
-      "materials": [
-        "wool",
-        "cotton"
-      ]
-    },
-    {
-      "type": "pleated skirt",
-      "slot": "bottom",
-      "themes": [
-        "casual",
-        "formal"
-      ],
-      "materials": [
-        "wool",
-        "cotton"
-      ]
-    },
-    {
-      "type": "shorts",
-      "slot": "bottom",
-      "themes": [
-        "casual",
-        "outdoor"
-      ],
-      "materials": [
-        "cotton",
-        "linen"
-      ]
-    },
-    {
-      "type": "evening dress",
-      "slot": "full",
-      "themes": [
-        "formal"
-      ],
-      "materials": [
-        "silk",
-        "satin",
-        "velvet"
-      ]
-    },
-    {
-      "type": "jumpsuit",
-      "slot": "full",
-      "themes": [
-        "casual",
-        "scifi"
-      ],
-      "materials": [
-        "cotton",
-        "synthetic fabric"
-      ]
-    },
-    {
-      "type": "ceremonial robe",
-      "slot": "full",
-      "themes": [
-        "fantasy"
-      ],
-      "materials": [
-        "velvet",
-        "linen"
-      ]
-    },
-    {
-      "type": "flight suit",
-      "slot": "full",
-      "themes": [
-        "scifi",
-        "military"
-      ],
-      "materials": [
-        "synthetic fabric"
-      ]
-    },
-    {
-      "type": "biker jacket",
-      "slot": "outer",
-      "themes": [
-        "casual"
-      ],
-      "materials": [
-        "leather"
-      ]
-    },
-    {
-      "type": "trench coat",
-      "slot": "outer",
-      "themes": [
-        "formal",
-        "casual"
-      ],
-      "materials": [
-        "gabardine",
-        "cotton"
-      ]
-    },
-    {
-      "type": "field jacket",
-      "slot": "outer",
-      "themes": [
-        "outdoor",
-        "military"
-      ],
-      "materials": [
-        "ripstop",
-        "canvas"
-      ]
-    },
-    {
-      "type": "hooded cloak",
-      "slot": "outer",
-      "themes": [
-        "fantasy"
-      ],
-      "materials": [
-        "wool",
-        "velvet"
-      ]
-    },
-    {
-      "type": "armored jacket",
-      "slot": "outer",
-      "themes": [
-        "scifi"
-      ],
-      "materials": [
-        "composite",
-        "leather"
-      ]
-    },
-    {
-      "type": "blazer",
-      "slot": "outer",
-      "themes": [
-        "formal"
-      ],
-      "materials": [
-        "wool",
-        "linen"
-      ]
-    },
-    {
-      "type": "bomber jacket",
-      "slot": "outer",
-      "themes": [
-        "casual",
-        "military"
-      ],
-      "materials": [
-        "nylon",
-        "leather"
-      ]
-    },
-    {
-      "type": "ankle boots",
-      "slot": "feet",
-      "themes": [
-        "casual",
-        "formal"
-      ],
-      "materials": [
-        "leather",
-        "suede"
-      ]
-    },
-    {
-      "type": "combat boots",
-      "slot": "feet",
-      "themes": [
-        "military",
-        "scifi"
-      ],
-      "materials": [
-        "leather"
-      ]
-    },
-    {
-      "type": "hiking boots",
-      "slot": "feet",
-      "themes": [
-        "outdoor"
-      ],
-      "materials": [
-        "leather",
-        "synthetic fabric"
-      ]
-    },
-    {
-      "type": "dress shoes",
-      "slot": "feet",
-      "themes": [
-        "formal"
-      ],
-      "materials": [
-        "leather"
-      ]
-    },
-    {
-      "type": "sneakers",
-      "slot": "feet",
-      "themes": [
-        "casual"
-      ],
-      "materials": [
-        "canvas",
-        "leather"
-      ]
-    },
-    {
-      "type": "beret",
-      "slot": "head",
-      "themes": [
-        "casual",
-        "military"
-      ],
-      "materials": [
-        "wool"
-      ]
-    },
-    {
-      "type": "wide-brim hat",
-      "slot": "head",
-      "themes": [
-        "outdoor",
-        "fantasy"
-      ],
-      "materials": [
-        "felt",
-        "straw"
-      ]
-    },
-    {
-      "type": "circlet",
-      "slot": "head",
-      "themes": [
-        "fantasy"
-      ],
-      "materials": [
-        "silver",
-        "gold"
-      ]
-    },
-    {
-      "type": "gloves",
-      "slot": "hands",
-      "themes": [
-        "outdoor",
-        "military",
-        "scifi"
-      ],
-      "materials": [
-        "leather",
-        "synthetic fabric"
-      ]
-    },
-    {
-      "type": "belt",
-      "slot": "waist",
-      "themes": [
-        "casual",
-        "formal",
-        "military"
-      ],
-      "materials": [
-        "leather"
-      ]
-    },
-    {
-      "type": "scarf",
-      "slot": "neck",
-      "themes": [
-        "outdoor",
-        "casual"
-      ],
-      "materials": [
-        "wool",
-        "silk"
-      ]
-    },
-    {
-      "type": "pendant necklace",
-      "slot": "jewelry",
-      "themes": [
-        "formal",
-        "casual",
-        "fantasy"
-      ],
-      "materials": [
-        "gold",
-        "silver"
-      ]
-    },
-    {
-      "type": "stud earrings",
-      "slot": "jewelry",
-      "themes": [
-        "casual",
-        "formal"
-      ],
-      "materials": [
-        "silver",
-        "gold"
-      ]
-    },
-    {
-      "type": "bracelet",
-      "slot": "jewelry",
-      "themes": [
-        "casual",
-        "formal"
-      ],
-      "materials": [
-        "leather",
-        "silver"
-      ]
-    },
-    {
-      "type": "aviator sunglasses",
-      "slot": "eyewear",
-      "themes": [
-        "casual",
-        "military"
-      ],
-      "materials": [
-        "metal"
-      ]
-    },
-    {
-      "type": "protective goggles",
-      "slot": "eyewear",
-      "themes": [
-        "outdoor",
-        "scifi"
-      ],
-      "materials": [
-        "polycarbonate"
-      ]
-    },
-    {
-      "type": "backpack",
-      "slot": "bag",
-      "themes": [
-        "outdoor",
-        "scifi",
-        "military"
-      ],
-      "materials": [
-        "canvas",
-        "nylon"
-      ]
-    },
-    {
-      "type": "satchel",
-      "slot": "bag",
-      "themes": [
-        "casual",
-        "fantasy"
-      ],
-      "materials": [
-        "leather"
-      ]
-    },
-    {
-      "type": "decorative collar",
-      "slot": "creature",
-      "themes": [
-        "casual",
-        "fantasy"
-      ],
-      "materials": [
-        "leather",
-        "metal"
-      ]
-    },
-    {
-      "type": "protective harness",
-      "slot": "creature",
-      "themes": [
-        "outdoor",
-        "military",
-        "scifi"
-      ],
-      "materials": [
-        "leather",
-        "nylon"
-      ]
-    },
-    {
-      "type": "ceremonial barding",
-      "slot": "creature",
-      "themes": [
-        "fantasy"
-      ],
-      "materials": [
-        "leather",
-        "metal"
-      ]
-    }
+    {"type":"thermal shirt","slot":"base","themes":["outdoor","military"],"materials":["merino wool","synthetic fabric"]},
+    {"type":"undershirt","slot":"base","themes":["casual","formal"],"materials":["cotton"]},
+    {"type":"leggings","slot":"base","themes":["outdoor","casual"],"materials":["cotton","stretch fabric"]},
+    {"type":"crew-neck shirt","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"button-up shirt","slot":"top","themes":["formal","casual"],"materials":["cotton","linen"]},
+    {"type":"ribbed top","slot":"top","themes":["casual"],"materials":["cotton","knit fabric"]},
+    {"type":"tunic","slot":"top","themes":["fantasy","casual"],"materials":["linen","cotton"]},
+    {"type":"knitted sweater","slot":"middle","themes":["casual","outdoor"],"materials":["wool","cotton"]},
+    {"type":"waistcoat","slot":"middle","themes":["formal","fantasy"],"materials":["wool","velvet"]},
+    {"type":"fleece jacket","slot":"middle","themes":["outdoor"],"materials":["fleece"]},
+    {"type":"jeans","slot":"bottom","themes":["casual"],"materials":["denim"]},
+    {"type":"cargo trousers","slot":"bottom","themes":["outdoor","military"],"materials":["ripstop","cotton"]},
+    {"type":"tailored trousers","slot":"bottom","themes":["formal"],"materials":["wool","cotton"]},
+    {"type":"pleated skirt","slot":"bottom","themes":["casual","formal"],"materials":["wool","cotton"]},
+    {"type":"shorts","slot":"bottom","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"evening dress","slot":"full","themes":["formal"],"materials":["silk","satin","velvet"]},
+    {"type":"jumpsuit","slot":"full","themes":["casual","scifi"],"materials":["cotton","synthetic fabric"]},
+    {"type":"ceremonial robe","slot":"full","themes":["fantasy"],"materials":["velvet","linen"]},
+    {"type":"flight suit","slot":"full","themes":["scifi","military"],"materials":["synthetic fabric"]},
+    {"type":"biker jacket","slot":"outer","themes":["casual"],"materials":["leather"]},
+    {"type":"trench coat","slot":"outer","themes":["formal","casual"],"materials":["gabardine","cotton"]},
+    {"type":"field jacket","slot":"outer","themes":["outdoor","military"],"materials":["ripstop","canvas"]},
+    {"type":"hooded cloak","slot":"outer","themes":["fantasy"],"materials":["wool","velvet"]},
+    {"type":"armored jacket","slot":"outer","themes":["scifi"],"materials":["composite","leather"]},
+    {"type":"blazer","slot":"outer","themes":["formal"],"materials":["wool","linen"]},
+    {"type":"bomber jacket","slot":"outer","themes":["casual","military"],"materials":["nylon","leather"]},
+    {"type":"ankle boots","slot":"feet","themes":["casual","formal"],"materials":["leather","suede"]},
+    {"type":"combat boots","slot":"feet","themes":["military","scifi"],"materials":["leather"]},
+    {"type":"hiking boots","slot":"feet","themes":["outdoor"],"materials":["leather","synthetic fabric"]},
+    {"type":"dress shoes","slot":"feet","themes":["formal"],"materials":["leather"]},
+    {"type":"sneakers","slot":"feet","themes":["casual"],"materials":["canvas","leather"]},
+    {"type":"beret","slot":"head","themes":["casual","military"],"materials":["wool"]},
+    {"type":"wide-brim hat","slot":"head","themes":["outdoor","fantasy"],"materials":["felt","straw"]},
+    {"type":"circlet","slot":"head","themes":["fantasy"],"materials":["silver","gold"]},
+    {"type":"gloves","slot":"hands","themes":["outdoor","military","scifi"],"materials":["leather","synthetic fabric"]},
+    {"type":"belt","slot":"waist","themes":["casual","formal","military"],"materials":["leather"]},
+    {"type":"scarf","slot":"neck","themes":["outdoor","casual"],"materials":["wool","silk"]},
+    {"type":"pendant necklace","slot":"jewelry","themes":["formal","casual","fantasy"],"materials":["gold","silver"]},
+    {"type":"stud earrings","slot":"jewelry","themes":["casual","formal"],"materials":["silver","gold"]},
+    {"type":"bracelet","slot":"jewelry","themes":["casual","formal"],"materials":["leather","silver"]},
+    {"type":"aviator sunglasses","slot":"eyewear","themes":["casual","military"],"materials":["metal"]},
+    {"type":"protective goggles","slot":"eyewear","themes":["outdoor","scifi"],"materials":["polycarbonate"]},
+    {"type":"backpack","slot":"bag","themes":["outdoor","scifi","military"],"materials":["canvas","nylon"]},
+    {"type":"satchel","slot":"bag","themes":["casual","fantasy"],"materials":["leather"]},
+    {"type":"decorative collar","slot":"creature","themes":["casual","fantasy"],"materials":["leather","metal"]},
+    {"type":"protective harness","slot":"creature","themes":["outdoor","military","scifi"],"materials":["leather","nylon"]},
+    {"type":"ceremonial barding","slot":"creature","themes":["fantasy"],"materials":["leather","metal"]},
+    {"type":"tank undershirt","slot":"base","themes":["casual","outdoor"],"materials":["cotton","stretch fabric","fabric"]},
+    {"type":"ribbed undershirt","slot":"base","themes":["casual","outdoor"],"materials":["cotton","stretch fabric","fabric"]},
+    {"type":"long-sleeved base layer","slot":"base","themes":["casual","outdoor"],"materials":["cotton","stretch fabric","fabric"]},
+    {"type":"short-sleeved base layer","slot":"base","themes":["casual","outdoor"],"materials":["cotton","stretch fabric","fabric"]},
+    {"type":"thermal leggings","slot":"base","themes":["casual","outdoor"],"materials":["cotton","stretch fabric","fabric"]},
+    {"type":"base layer shorts","slot":"base","themes":["casual","outdoor"],"materials":["cotton","stretch fabric","fabric"]},
+    {"type":"compression shirt","slot":"base","themes":["casual","outdoor"],"materials":["cotton","stretch fabric","fabric"]},
+    {"type":"compression leggings","slot":"base","themes":["casual","outdoor"],"materials":["cotton","stretch fabric","fabric"]},
+    {"type":"seamless undershirt","slot":"base","themes":["casual","outdoor"],"materials":["cotton","stretch fabric","fabric"]},
+    {"type":"sports base layer","slot":"base","themes":["casual","outdoor"],"materials":["cotton","stretch fabric","fabric"]},
+    {"type":"thermal turtleneck","slot":"base","themes":["casual","outdoor"],"materials":["cotton","stretch fabric","fabric"]},
+    {"type":"long underwear top","slot":"base","themes":["casual","outdoor"],"materials":["cotton","stretch fabric","fabric"]},
+    {"type":"long underwear bottoms","slot":"base","themes":["casual","outdoor"],"materials":["cotton","stretch fabric","fabric"]},
+    {"type":"camisole","slot":"base","themes":["formal","casual"],"materials":["cotton","silk","satin"]},
+    {"type":"slip dress","slot":"base","themes":["formal","casual"],"materials":["cotton","silk","satin"]},
+    {"type":"half slip","slot":"base","themes":["formal","casual"],"materials":["cotton","silk","satin"]},
+    {"type":"underskirt","slot":"base","themes":["formal","casual"],"materials":["cotton","silk","satin"]},
+    {"type":"bodysuit base layer","slot":"base","themes":["formal","casual"],"materials":["cotton","silk","satin"]},
+    {"type":"sleeveless undershirt","slot":"base","themes":["formal","casual"],"materials":["cotton","silk","satin"]},
+    {"type":"opaque tights","slot":"base","themes":["formal","casual"],"materials":["cotton","silk","satin"]},
+    {"type":"footless tights","slot":"base","themes":["formal","casual"],"materials":["cotton","silk","satin"]},
+    {"type":"ankle socks","slot":"base","themes":["formal","casual"],"materials":["cotton","silk","satin"]},
+    {"type":"knee socks","slot":"base","themes":["formal","casual"],"materials":["cotton","silk","satin"]},
+    {"type":"crew socks","slot":"base","themes":["formal","casual"],"materials":["cotton","silk","satin"]},
+    {"type":"dress socks","slot":"base","themes":["formal","casual"],"materials":["cotton","silk","satin"]},
+    {"type":"merino base layer","slot":"base","themes":["outdoor","military"],"materials":["merino wool"]},
+    {"type":"thermal union suit","slot":"base","themes":["outdoor","military"],"materials":["merino wool","synthetic fabric"]},
+    {"type":"liner socks","slot":"base","themes":["outdoor","military"],"materials":["merino wool","synthetic fabric"]},
+    {"type":"thermal socks","slot":"base","themes":["outdoor","military"],"materials":["merino wool","synthetic fabric"]},
+    {"type":"moisture-wicking undershirt","slot":"base","themes":["outdoor","military"],"materials":["merino wool","synthetic fabric"]},
+    {"type":"cold-weather base layer","slot":"base","themes":["outdoor","military"],"materials":["merino wool","synthetic fabric"]},
+    {"type":"plain T-shirt","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"graphic T-shirt","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"striped T-shirt","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"pocket T-shirt","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"V-neck T-shirt","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"long-sleeved T-shirt","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"raglan shirt","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"oversized T-shirt","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"cropped T-shirt","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"polo shirt","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"Henley shirt","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"muscle tank","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"sleeveless top","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"ribbed tank top","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"mock-neck top","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"linen shirt","slot":"top","themes":["casual","outdoor"],"materials":["linen"]},
+    {"type":"camp-collar shirt","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"Cuban-collar shirt","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"flannel shirt","slot":"top","themes":["casual","outdoor"],"materials":["cotton flannel","wool flannel"]},
+    {"type":"checked shirt","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"denim shirt","slot":"top","themes":["casual","outdoor"],"materials":["denim"]},
+    {"type":"western shirt","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"Oxford shirt","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"work shirt","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"utility shirt","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"roll-sleeve shirt","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"waffle-knit top","slot":"top","themes":["casual","outdoor"],"materials":["wool","cotton knit"]},
+    {"type":"boat-neck top","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"off-shoulder blouse","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"peasant blouse","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"smocked blouse","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"wrap top","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"tie-front blouse","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"halter top","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"square-neck blouse","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"puff-sleeve blouse","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"bell-sleeve blouse","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"asymmetrical top","slot":"top","themes":["casual","outdoor"],"materials":["cotton","linen"]},
+    {"type":"silk blouse","slot":"top","themes":["formal","casual"],"materials":["silk"]},
+    {"type":"satin blouse","slot":"top","themes":["formal","casual"],"materials":["satin"]},
+    {"type":"high-neck blouse","slot":"top","themes":["formal","casual"],"materials":["silk","satin","cotton","linen"]},
+    {"type":"bow-neck blouse","slot":"top","themes":["formal","casual"],"materials":["silk","satin","cotton","linen"]},
+    {"type":"ruffled blouse","slot":"top","themes":["formal","casual"],"materials":["silk","satin","cotton","linen"]},
+    {"type":"pleated blouse","slot":"top","themes":["formal","casual"],"materials":["silk","satin","cotton","linen"]},
+    {"type":"collared blouse","slot":"top","themes":["formal","casual"],"materials":["silk","satin","cotton","linen"]},
+    {"type":"Peter Pan collar blouse","slot":"top","themes":["formal","casual"],"materials":["silk","satin","cotton","linen"]},
+    {"type":"dress shirt","slot":"top","themes":["formal","casual"],"materials":["silk","satin","cotton","linen"]},
+    {"type":"French cuff shirt","slot":"top","themes":["formal","casual"],"materials":["silk","satin","cotton","linen"]},
+    {"type":"tuxedo shirt","slot":"top","themes":["formal","casual"],"materials":["silk","satin","cotton","linen"]},
+    {"type":"mandarin collar shirt","slot":"top","themes":["formal","casual"],"materials":["silk","satin","cotton","linen"]},
+    {"type":"pinstripe shirt","slot":"top","themes":["formal","casual"],"materials":["silk","satin","cotton","linen"]},
+    {"type":"lace-trim blouse","slot":"top","themes":["formal","casual"],"materials":["silk","satin","cotton","linen"]},
+    {"type":"draped blouse","slot":"top","themes":["formal","casual"],"materials":["silk","satin","cotton","linen"]},
+    {"type":"cowl-neck blouse","slot":"top","themes":["formal","casual"],"materials":["silk","satin","cotton","linen"]},
+    {"type":"wrap blouse","slot":"top","themes":["formal","casual"],"materials":["silk","satin","cotton","linen"]},
+    {"type":"button-front blouse","slot":"top","themes":["formal","casual"],"materials":["silk","satin","cotton","linen"]},
+    {"type":"sheer-overlay blouse","slot":"top","themes":["formal","casual"],"materials":["silk","satin","cotton","linen"]},
+    {"type":"embroidered blouse","slot":"top","themes":["formal","casual"],"materials":["silk","satin","cotton","linen"]},
+    {"type":"lace-up tunic","slot":"top","themes":["fantasy"],"materials":["linen","cotton","velvet"]},
+    {"type":"embroidered tunic","slot":"top","themes":["fantasy"],"materials":["linen","cotton","velvet"]},
+    {"type":"peasant shirt","slot":"top","themes":["fantasy"],"materials":["linen","cotton","velvet"]},
+    {"type":"bard's blouse","slot":"top","themes":["fantasy"],"materials":["linen","cotton","velvet"]},
+    {"type":"merchant tunic","slot":"top","themes":["fantasy"],"materials":["linen","cotton","velvet"]},
+    {"type":"medieval linen shirt","slot":"top","themes":["fantasy"],"materials":["linen"]},
+    {"type":"high-collared fantasy shirt","slot":"top","themes":["fantasy"],"materials":["linen","cotton","velvet"]},
+    {"type":"elven blouse","slot":"top","themes":["fantasy"],"materials":["linen","cotton","velvet"]},
+    {"type":"court shirt","slot":"top","themes":["fantasy"],"materials":["linen","cotton","velvet"]},
+    {"type":"ruffled poet shirt","slot":"top","themes":["fantasy"],"materials":["linen","cotton","velvet"]},
+    {"type":"kimono-style top","slot":"top","themes":["fantasy"],"materials":["linen","cotton","velvet"]},
+    {"type":"wrap-front tunic","slot":"top","themes":["fantasy"],"materials":["linen","cotton","velvet"]},
+    {"type":"field shirt","slot":"top","themes":["military","outdoor","scifi"],"materials":["ripstop","cotton","synthetic fabric"]},
+    {"type":"combat shirt","slot":"top","themes":["military","outdoor","scifi"],"materials":["ripstop","cotton","synthetic fabric"]},
+    {"type":"tactical polo","slot":"top","themes":["military","outdoor","scifi"],"materials":["ripstop","cotton","synthetic fabric"]},
+    {"type":"flight deck shirt","slot":"top","themes":["military","outdoor","scifi"],"materials":["ripstop","cotton","synthetic fabric"]},
+    {"type":"technical hiking shirt","slot":"top","themes":["military","outdoor","scifi"],"materials":["ripstop","cotton","synthetic fabric"]},
+    {"type":"utility vest shirt","slot":"top","themes":["military","outdoor","scifi"],"materials":["ripstop","cotton","synthetic fabric"]},
+    {"type":"high-collar technical top","slot":"top","themes":["military","outdoor","scifi"],"materials":["ripstop","cotton","synthetic fabric"]},
+    {"type":"armored undershirt","slot":"top","themes":["military","outdoor","scifi"],"materials":["composite","metal"]},
+    {"type":"futuristic panelled top","slot":"top","themes":["military","outdoor","scifi"],"materials":["ripstop","cotton","synthetic fabric"]},
+    {"type":"crew-neck sweater","slot":"middle","themes":["casual","outdoor"],"materials":["wool","cotton knit"]},
+    {"type":"V-neck sweater","slot":"middle","themes":["casual","outdoor"],"materials":["wool","cotton knit"]},
+    {"type":"turtleneck sweater","slot":"middle","themes":["casual","outdoor"],"materials":["wool","cotton knit"]},
+    {"type":"cable-knit sweater","slot":"middle","themes":["casual","outdoor"],"materials":["wool","cotton knit"]},
+    {"type":"ribbed sweater","slot":"middle","themes":["casual","outdoor"],"materials":["wool","cotton knit"]},
+    {"type":"oversized sweater","slot":"middle","themes":["casual","outdoor"],"materials":["wool","cotton knit"]},
+    {"type":"cropped sweater","slot":"middle","themes":["casual","outdoor"],"materials":["wool","cotton knit"]},
+    {"type":"mock-neck sweater","slot":"middle","themes":["casual","outdoor"],"materials":["wool","cotton knit"]},
+    {"type":"fair isle sweater","slot":"middle","themes":["casual","outdoor"],"materials":["wool","cotton knit"]},
+    {"type":"argyle sweater","slot":"middle","themes":["casual","outdoor"],"materials":["wool","cotton knit"]},
+    {"type":"fisherman sweater","slot":"middle","themes":["casual","outdoor"],"materials":["wool","cotton knit"]},
+    {"type":"roll-neck jumper","slot":"middle","themes":["casual","outdoor"],"materials":["wool","cotton","knit fabric"]},
+    {"type":"button-front cardigan","slot":"middle","themes":["casual","outdoor"],"materials":["wool","cotton knit"]},
+    {"type":"long cardigan","slot":"middle","themes":["casual","outdoor"],"materials":["wool","cotton knit"]},
+    {"type":"cropped cardigan","slot":"middle","themes":["casual","outdoor"],"materials":["wool","cotton knit"]},
+    {"type":"shawl-collar cardigan","slot":"middle","themes":["casual","outdoor"],"materials":["wool","cotton knit"]},
+    {"type":"hooded cardigan","slot":"middle","themes":["casual","outdoor"],"materials":["wool","cotton knit"]},
+    {"type":"knitted vest","slot":"middle","themes":["casual","outdoor"],"materials":["wool","cotton knit"]},
+    {"type":"sweater vest","slot":"middle","themes":["casual","outdoor"],"materials":["wool","cotton knit"]},
+    {"type":"zip-neck sweater","slot":"middle","themes":["casual","outdoor"],"materials":["wool","cotton knit"]},
+    {"type":"quarter-zip pullover","slot":"middle","themes":["casual","outdoor"],"materials":["wool","cotton","knit fabric"]},
+    {"type":"hoodie","slot":"middle","themes":["casual","outdoor"],"materials":["wool","cotton","knit fabric"]},
+    {"type":"zip-up hoodie","slot":"middle","themes":["casual","outdoor"],"materials":["wool","cotton","knit fabric"]},
+    {"type":"crew-neck sweatshirt","slot":"middle","themes":["casual","outdoor"],"materials":["wool","cotton","knit fabric"]},
+    {"type":"oversized sweatshirt","slot":"middle","themes":["casual","outdoor"],"materials":["wool","cotton","knit fabric"]},
+    {"type":"fleece pullover","slot":"middle","themes":["casual","outdoor"],"materials":["fleece"]},
+    {"type":"sherpa vest","slot":"middle","themes":["casual","outdoor"],"materials":["sherpa fleece"]},
+    {"type":"double-breasted waistcoat","slot":"middle","themes":["formal","fantasy"],"materials":["wool","velvet","brocade","satin"]},
+    {"type":"single-breasted waistcoat","slot":"middle","themes":["formal","fantasy"],"materials":["wool","velvet","brocade","satin"]},
+    {"type":"brocade waistcoat","slot":"middle","themes":["formal","fantasy"],"materials":["brocade"]},
+    {"type":"embroidered vest","slot":"middle","themes":["formal","fantasy"],"materials":["wool","velvet","brocade","satin"]},
+    {"type":"tailored vest","slot":"middle","themes":["formal","fantasy"],"materials":["wool","velvet","brocade","satin"]},
+    {"type":"formal cardigan","slot":"middle","themes":["formal","fantasy"],"materials":["wool","cotton knit"]},
+    {"type":"bolero cardigan","slot":"middle","themes":["formal","fantasy"],"materials":["wool","cotton knit"]},
+    {"type":"lace-up vest","slot":"middle","themes":["formal","fantasy"],"materials":["wool","velvet","brocade","satin"]},
+    {"type":"corset-style vest","slot":"middle","themes":["formal","fantasy"],"materials":["wool","velvet","brocade","satin"]},
+    {"type":"insulated vest","slot":"middle","themes":["military","outdoor","scifi"],"materials":["nylon","ripstop","canvas","fleece"]},
+    {"type":"quilted vest","slot":"middle","themes":["military","outdoor","scifi"],"materials":["nylon","ripstop","canvas","fleece"]},
+    {"type":"utility vest","slot":"middle","themes":["military","outdoor","scifi"],"materials":["nylon","ripstop","canvas","fleece"]},
+    {"type":"tactical vest","slot":"middle","themes":["military","outdoor","scifi"],"materials":["nylon","ripstop","canvas","fleece"]},
+    {"type":"softshell vest","slot":"middle","themes":["military","outdoor","scifi"],"materials":["nylon","ripstop","canvas","fleece"]},
+    {"type":"fleece vest","slot":"middle","themes":["military","outdoor","scifi"],"materials":["fleece"]},
+    {"type":"padded liner jacket","slot":"middle","themes":["military","outdoor","scifi"],"materials":["nylon","ripstop","canvas","fleece"]},
+    {"type":"modular equipment vest","slot":"middle","themes":["military","outdoor","scifi"],"materials":["nylon","ripstop","canvas","fleece"]},
+    {"type":"straight-leg jeans","slot":"bottom","themes":["casual","outdoor"],"materials":["denim"]},
+    {"type":"skinny jeans","slot":"bottom","themes":["casual","outdoor"],"materials":["denim"]},
+    {"type":"slim-fit jeans","slot":"bottom","themes":["casual","outdoor"],"materials":["denim"]},
+    {"type":"bootcut jeans","slot":"bottom","themes":["casual","outdoor"],"materials":["denim"]},
+    {"type":"flared jeans","slot":"bottom","themes":["casual","outdoor"],"materials":["denim"]},
+    {"type":"wide-leg jeans","slot":"bottom","themes":["casual","outdoor"],"materials":["denim"]},
+    {"type":"high-waisted jeans","slot":"bottom","themes":["casual","outdoor"],"materials":["denim"]},
+    {"type":"low-rise jeans","slot":"bottom","themes":["casual","outdoor"],"materials":["denim"]},
+    {"type":"boyfriend jeans","slot":"bottom","themes":["casual","outdoor"],"materials":["denim"]},
+    {"type":"mom jeans","slot":"bottom","themes":["casual","outdoor"],"materials":["denim"]},
+    {"type":"distressed jeans","slot":"bottom","themes":["casual","outdoor"],"materials":["denim"]},
+    {"type":"cropped jeans","slot":"bottom","themes":["casual","outdoor"],"materials":["denim"]},
+    {"type":"black denim trousers","slot":"bottom","themes":["casual","outdoor"],"materials":["denim"]},
+    {"type":"carpenter jeans","slot":"bottom","themes":["casual","outdoor"],"materials":["denim"]},
+    {"type":"chinos","slot":"bottom","themes":["casual","outdoor"],"materials":["denim","cotton","linen"]},
+    {"type":"wide-leg chinos","slot":"bottom","themes":["casual","outdoor"],"materials":["denim","cotton","linen"]},
+    {"type":"corduroy trousers","slot":"bottom","themes":["casual","outdoor"],"materials":["corduroy"]},
+    {"type":"carpenter trousers","slot":"bottom","themes":["casual","outdoor"],"materials":["denim","cotton","linen"]},
+    {"type":"drawstring trousers","slot":"bottom","themes":["casual","outdoor"],"materials":["denim","cotton","linen"]},
+    {"type":"linen trousers","slot":"bottom","themes":["casual","outdoor"],"materials":["linen"]},
+    {"type":"culottes","slot":"bottom","themes":["casual","outdoor"],"materials":["denim","cotton","linen"]},
+    {"type":"joggers","slot":"bottom","themes":["casual","outdoor"],"materials":["denim","cotton","linen"]},
+    {"type":"track pants","slot":"bottom","themes":["casual","outdoor"],"materials":["denim","cotton","linen"]},
+    {"type":"sweatpants","slot":"bottom","themes":["casual","outdoor"],"materials":["denim","cotton","linen"]},
+    {"type":"parachute trousers","slot":"bottom","themes":["casual","outdoor"],"materials":["denim","cotton","linen"]},
+    {"type":"paperbag trousers","slot":"bottom","themes":["casual","outdoor"],"materials":["denim","cotton","linen"]},
+    {"type":"Bermuda shorts","slot":"bottom","themes":["casual","outdoor"],"materials":["denim","cotton","linen"]},
+    {"type":"denim shorts","slot":"bottom","themes":["casual","outdoor"],"materials":["denim"]},
+    {"type":"chino shorts","slot":"bottom","themes":["casual","outdoor"],"materials":["denim","cotton","linen"]},
+    {"type":"running shorts","slot":"bottom","themes":["casual","outdoor"],"materials":["denim","cotton","linen"]},
+    {"type":"hiking shorts","slot":"bottom","themes":["casual","outdoor"],"materials":["denim","cotton","linen"]},
+    {"type":"cycling shorts","slot":"bottom","themes":["casual","outdoor"],"materials":["denim","cotton","linen"]},
+    {"type":"cargo shorts","slot":"bottom","themes":["casual","outdoor"],"materials":["denim","cotton","linen"]},
+    {"type":"A-line skirt","slot":"bottom","themes":["casual","outdoor"],"materials":["denim","cotton","linen"]},
+    {"type":"denim skirt","slot":"bottom","themes":["casual","outdoor"],"materials":["denim"]},
+    {"type":"mini skirt","slot":"bottom","themes":["casual","outdoor"],"materials":["denim","cotton","linen"]},
+    {"type":"midi skirt","slot":"bottom","themes":["casual","outdoor"],"materials":["denim","cotton","linen"]},
+    {"type":"maxi skirt","slot":"bottom","themes":["casual","outdoor"],"materials":["denim","cotton","linen"]},
+    {"type":"wrap skirt","slot":"bottom","themes":["casual","outdoor"],"materials":["denim","cotton","linen"]},
+    {"type":"tiered skirt","slot":"bottom","themes":["casual","outdoor"],"materials":["denim","cotton","linen"]},
+    {"type":"circle skirt","slot":"bottom","themes":["casual","outdoor"],"materials":["denim","cotton","linen"]},
+    {"type":"button-front skirt","slot":"bottom","themes":["casual","outdoor"],"materials":["denim","cotton","linen"]},
+    {"type":"skort","slot":"bottom","themes":["casual","outdoor"],"materials":["denim","cotton","linen"]},
+    {"type":"straight-leg dress trousers","slot":"bottom","themes":["formal"],"materials":["wool","cotton","satin","velvet"]},
+    {"type":"wide-leg dress trousers","slot":"bottom","themes":["formal"],"materials":["wool","cotton","satin","velvet"]},
+    {"type":"pleated trousers","slot":"bottom","themes":["formal"],"materials":["wool","cotton","satin","velvet"]},
+    {"type":"tapered trousers","slot":"bottom","themes":["formal"],"materials":["wool","cotton","satin","velvet"]},
+    {"type":"pinstripe trousers","slot":"bottom","themes":["formal"],"materials":["wool","cotton","satin","velvet"]},
+    {"type":"cigarette trousers","slot":"bottom","themes":["formal"],"materials":["wool","cotton","satin","velvet"]},
+    {"type":"high-waisted dress trousers","slot":"bottom","themes":["formal"],"materials":["wool","cotton","satin","velvet"]},
+    {"type":"tuxedo trousers","slot":"bottom","themes":["formal"],"materials":["wool","cotton","satin","velvet"]},
+    {"type":"palazzo trousers","slot":"bottom","themes":["formal"],"materials":["wool","cotton","satin","velvet"]},
+    {"type":"pencil skirt","slot":"bottom","themes":["formal"],"materials":["wool","cotton","satin","velvet"]},
+    {"type":"tailored midi skirt","slot":"bottom","themes":["formal"],"materials":["wool","cotton","satin","velvet"]},
+    {"type":"satin slip skirt","slot":"bottom","themes":["formal"],"materials":["satin"]},
+    {"type":"trumpet skirt","slot":"bottom","themes":["formal"],"materials":["wool","cotton","satin","velvet"]},
+    {"type":"box-pleated skirt","slot":"bottom","themes":["formal"],"materials":["wool","cotton","satin","velvet"]},
+    {"type":"accordion-pleated skirt","slot":"bottom","themes":["formal"],"materials":["wool","cotton","satin","velvet"]},
+    {"type":"asymmetrical hem skirt","slot":"bottom","themes":["formal"],"materials":["wool","cotton","satin","velvet"]},
+    {"type":"breeches","slot":"bottom","themes":["fantasy","military","outdoor","scifi"],"materials":["leather","canvas","ripstop"]},
+    {"type":"riding breeches","slot":"bottom","themes":["fantasy","military","outdoor","scifi"],"materials":["leather","canvas","ripstop"]},
+    {"type":"lace-up trousers","slot":"bottom","themes":["fantasy","military","outdoor","scifi"],"materials":["leather","canvas","ripstop"]},
+    {"type":"leather trousers","slot":"bottom","themes":["fantasy","military","outdoor","scifi"],"materials":["leather"]},
+    {"type":"split riding skirt","slot":"bottom","themes":["fantasy","military","outdoor","scifi"],"materials":["leather","canvas","ripstop"]},
+    {"type":"layered medieval skirt","slot":"bottom","themes":["fantasy","military","outdoor","scifi"],"materials":["leather","canvas","ripstop"]},
+    {"type":"kilt","slot":"bottom","themes":["fantasy","military","outdoor","scifi"],"materials":["leather","canvas","ripstop"]},
+    {"type":"utility trousers","slot":"bottom","themes":["fantasy","military","outdoor","scifi"],"materials":["leather","canvas","ripstop"]},
+    {"type":"tactical trousers","slot":"bottom","themes":["fantasy","military","outdoor","scifi"],"materials":["leather","canvas","ripstop"]},
+    {"type":"reinforced field trousers","slot":"bottom","themes":["fantasy","military","outdoor","scifi"],"materials":["leather","canvas","ripstop"]},
+    {"type":"armored trousers","slot":"bottom","themes":["fantasy","military","outdoor","scifi"],"materials":["composite","metal"]},
+    {"type":"technical hiking trousers","slot":"bottom","themes":["fantasy","military","outdoor","scifi"],"materials":["leather","canvas","ripstop"]},
+    {"type":"climbing trousers","slot":"bottom","themes":["fantasy","military","outdoor","scifi"],"materials":["leather","canvas","ripstop"]},
+    {"type":"flight trousers","slot":"bottom","themes":["fantasy","military","outdoor","scifi"],"materials":["leather","canvas","ripstop"]},
+    {"type":"shirt dress","slot":"full","themes":["casual","formal"],"materials":["cotton","linen"]},
+    {"type":"wrap dress","slot":"full","themes":["casual","formal"],"materials":["cotton","linen"]},
+    {"type":"sundress","slot":"full","themes":["casual","formal"],"materials":["cotton","linen"]},
+    {"type":"pinafore dress","slot":"full","themes":["casual","formal"],"materials":["cotton","linen"]},
+    {"type":"smock dress","slot":"full","themes":["casual","formal"],"materials":["cotton","linen"]},
+    {"type":"fit-and-flare dress","slot":"full","themes":["casual","formal"],"materials":["cotton","linen"]},
+    {"type":"A-line dress","slot":"full","themes":["casual","formal"],"materials":["cotton","linen"]},
+    {"type":"swing dress","slot":"full","themes":["casual","formal"],"materials":["cotton","linen"]},
+    {"type":"sweater dress","slot":"full","themes":["casual","formal"],"materials":["wool","cotton knit"]},
+    {"type":"tunic dress","slot":"full","themes":["casual","formal"],"materials":["cotton","linen"]},
+    {"type":"denim dress","slot":"full","themes":["casual","formal"],"materials":["denim"]},
+    {"type":"tiered dress","slot":"full","themes":["casual","formal"],"materials":["cotton","linen"]},
+    {"type":"button-front dress","slot":"full","themes":["casual","formal"],"materials":["cotton","linen"]},
+    {"type":"maxi dress","slot":"full","themes":["casual","formal"],"materials":["cotton","linen"]},
+    {"type":"midi dress","slot":"full","themes":["casual","formal"],"materials":["cotton","linen"]},
+    {"type":"tea dress","slot":"full","themes":["casual","formal"],"materials":["cotton","linen"]},
+    {"type":"halter dress","slot":"full","themes":["casual","formal"],"materials":["cotton","linen"]},
+    {"type":"off-shoulder dress","slot":"full","themes":["casual","formal"],"materials":["cotton","linen"]},
+    {"type":"square-neck dress","slot":"full","themes":["casual","formal"],"materials":["cotton","linen"]},
+    {"type":"utility jumpsuit","slot":"full","themes":["casual","formal"],"materials":["cotton","linen"]},
+    {"type":"wide-leg jumpsuit","slot":"full","themes":["casual","formal"],"materials":["cotton","linen"]},
+    {"type":"boiler suit","slot":"full","themes":["casual","formal"],"materials":["cotton","linen"]},
+    {"type":"bib overalls","slot":"full","themes":["casual","formal"],"materials":["cotton","linen"]},
+    {"type":"denim overalls","slot":"full","themes":["casual","formal"],"materials":["denim"]},
+    {"type":"romper","slot":"full","themes":["casual","formal"],"materials":["cotton","linen"]},
+    {"type":"short overalls","slot":"full","themes":["casual","formal"],"materials":["cotton","linen"]},
+    {"type":"cocktail dress","slot":"full","themes":["formal"],"materials":["silk","satin","velvet","chiffon"]},
+    {"type":"ball gown","slot":"full","themes":["formal"],"materials":["silk","satin","velvet","chiffon"]},
+    {"type":"column gown","slot":"full","themes":["formal"],"materials":["silk","satin","velvet","chiffon"]},
+    {"type":"mermaid gown","slot":"full","themes":["formal"],"materials":["silk","satin","velvet","chiffon"]},
+    {"type":"empire-waist gown","slot":"full","themes":["formal"],"materials":["silk","satin","velvet","chiffon"]},
+    {"type":"halter-neck gown","slot":"full","themes":["formal"],"materials":["silk","satin","velvet","chiffon"]},
+    {"type":"one-shoulder gown","slot":"full","themes":["formal"],"materials":["silk","satin","velvet","chiffon"]},
+    {"type":"draped evening gown","slot":"full","themes":["formal"],"materials":["silk","satin","velvet","chiffon"]},
+    {"type":"pleated evening gown","slot":"full","themes":["formal"],"materials":["silk","satin","velvet","chiffon"]},
+    {"type":"high-neck gown","slot":"full","themes":["formal"],"materials":["silk","satin","velvet","chiffon"]},
+    {"type":"lace-overlay dress","slot":"full","themes":["formal"],"materials":["silk","satin","velvet","chiffon"]},
+    {"type":"satin slip dress","slot":"full","themes":["formal"],"materials":["satin"]},
+    {"type":"sheath dress","slot":"full","themes":["formal"],"materials":["silk","satin","velvet","chiffon"]},
+    {"type":"peplum dress","slot":"full","themes":["formal"],"materials":["silk","satin","velvet","chiffon"]},
+    {"type":"tuxedo dress","slot":"full","themes":["formal"],"materials":["silk","satin","velvet","chiffon"]},
+    {"type":"formal wide-leg jumpsuit","slot":"full","themes":["formal"],"materials":["silk","satin","velvet","chiffon"]},
+    {"type":"beaded evening gown","slot":"full","themes":["formal"],"materials":["glass beads","gemstone beads"]},
+    {"type":"embroidered court gown","slot":"full","themes":["formal"],"materials":["silk","satin","velvet","chiffon"]},
+    {"type":"medieval gown","slot":"full","themes":["fantasy"],"materials":["linen","velvet","brocade","silk"]},
+    {"type":"Renaissance gown","slot":"full","themes":["fantasy"],"materials":["linen","velvet","brocade","silk"]},
+    {"type":"Victorian walking dress","slot":"full","themes":["fantasy"],"materials":["linen","velvet","brocade","silk"]},
+    {"type":"Edwardian tea dress","slot":"full","themes":["fantasy"],"materials":["linen","velvet","brocade","silk"]},
+    {"type":"elven robe","slot":"full","themes":["fantasy"],"materials":["linen","velvet","brocade","silk"]},
+    {"type":"wizard robe","slot":"full","themes":["fantasy"],"materials":["linen","velvet","brocade","silk"]},
+    {"type":"monastic robe","slot":"full","themes":["fantasy"],"materials":["linen","velvet","brocade","silk"]},
+    {"type":"royal court robe","slot":"full","themes":["fantasy"],"materials":["linen","velvet","brocade","silk"]},
+    {"type":"embroidered ceremonial gown","slot":"full","themes":["fantasy"],"materials":["linen","velvet","brocade","silk"]},
+    {"type":"samurai-style robe","slot":"full","themes":["fantasy"],"materials":["linen","velvet","brocade","silk"]},
+    {"type":"kimono","slot":"full","themes":["fantasy"],"materials":["linen","velvet","brocade","silk"]},
+    {"type":"yukata","slot":"full","themes":["fantasy"],"materials":["linen","velvet","brocade","silk"]},
+    {"type":"hanfu robe","slot":"full","themes":["fantasy"],"materials":["linen","velvet","brocade","silk"]},
+    {"type":"qipao","slot":"full","themes":["fantasy"],"materials":["linen","velvet","brocade","silk"]},
+    {"type":"ao dai","slot":"full","themes":["fantasy"],"materials":["linen","velvet","brocade","silk"]},
+    {"type":"kaftan","slot":"full","themes":["fantasy"],"materials":["linen","velvet","brocade","silk"]},
+    {"type":"djellaba","slot":"full","themes":["fantasy"],"materials":["linen","velvet","brocade","silk"]},
+    {"type":"sari ensemble","slot":"full","themes":["fantasy"],"materials":["linen","velvet","brocade","silk"]},
+    {"type":"long priestly robe","slot":"full","themes":["fantasy"],"materials":["linen","velvet","brocade","silk"]},
+    {"type":"adventurer's tunic ensemble","slot":"full","themes":["fantasy"],"materials":["linen","velvet","brocade","silk"]},
+    {"type":"mechanic coveralls","slot":"full","themes":["military","scifi","outdoor"],"materials":["synthetic fabric","ripstop","canvas","composite"]},
+    {"type":"pilot coveralls","slot":"full","themes":["military","scifi","outdoor"],"materials":["synthetic fabric","ripstop","canvas","composite"]},
+    {"type":"pressure suit","slot":"full","themes":["military","scifi","outdoor"],"materials":["technical synthetic fabric"]},
+    {"type":"spacesuit","slot":"full","themes":["military","scifi","outdoor"],"materials":["technical synthetic fabric"]},
+    {"type":"environmental suit","slot":"full","themes":["military","scifi","outdoor"],"materials":["synthetic fabric","ripstop","canvas","composite"]},
+    {"type":"hazmat suit","slot":"full","themes":["military","scifi","outdoor"],"materials":["synthetic fabric","ripstop","canvas","composite"]},
+    {"type":"armored bodysuit","slot":"full","themes":["military","scifi","outdoor"],"materials":["composite","metal"]},
+    {"type":"powered exosuit","slot":"full","themes":["military","scifi","outdoor"],"materials":["composite","metal"]},
+    {"type":"exploration suit","slot":"full","themes":["military","scifi","outdoor"],"materials":["synthetic fabric","ripstop","canvas","composite"]},
+    {"type":"diving suit","slot":"full","themes":["military","scifi","outdoor"],"materials":["synthetic fabric","ripstop","canvas","composite"]},
+    {"type":"dry suit","slot":"full","themes":["military","scifi","outdoor"],"materials":["synthetic fabric","ripstop","canvas","composite"]},
+    {"type":"wetsuit","slot":"full","themes":["military","scifi","outdoor"],"materials":["synthetic fabric","ripstop","canvas","composite"]},
+    {"type":"ski suit","slot":"full","themes":["military","scifi","outdoor"],"materials":["synthetic fabric","ripstop","canvas","composite"]},
+    {"type":"racing suit","slot":"full","themes":["military","scifi","outdoor"],"materials":["synthetic fabric","ripstop","canvas","composite"]},
+    {"type":"technician jumpsuit","slot":"full","themes":["military","scifi","outdoor"],"materials":["synthetic fabric","ripstop","canvas","composite"]},
+    {"type":"uniform coveralls","slot":"full","themes":["military","scifi","outdoor"],"materials":["synthetic fabric","ripstop","canvas","composite"]},
+    {"type":"flight deck coveralls","slot":"full","themes":["military","scifi","outdoor"],"materials":["synthetic fabric","ripstop","canvas","composite"]},
+    {"type":"futuristic utility jumpsuit","slot":"full","themes":["military","scifi","outdoor"],"materials":["synthetic fabric","ripstop","canvas","composite"]},
+    {"type":"robotic maintenance suit","slot":"full","themes":["military","scifi","outdoor"],"materials":["synthetic fabric","ripstop","canvas","composite"]},
+    {"type":"denim jacket","slot":"outer","themes":["casual","outdoor"],"materials":["denim"]},
+    {"type":"cropped denim jacket","slot":"outer","themes":["casual","outdoor"],"materials":["denim"]},
+    {"type":"oversized denim jacket","slot":"outer","themes":["casual","outdoor"],"materials":["denim"]},
+    {"type":"trucker jacket","slot":"outer","themes":["casual","outdoor"],"materials":["denim","cotton","canvas","nylon"]},
+    {"type":"chore coat","slot":"outer","themes":["casual","outdoor"],"materials":["denim","cotton","canvas","nylon"]},
+    {"type":"coach jacket","slot":"outer","themes":["casual","outdoor"],"materials":["denim","cotton","canvas","nylon"]},
+    {"type":"varsity jacket","slot":"outer","themes":["casual","outdoor"],"materials":["denim","cotton","canvas","nylon"]},
+    {"type":"Harrington jacket","slot":"outer","themes":["casual","outdoor"],"materials":["denim","cotton","canvas","nylon"]},
+    {"type":"windbreaker","slot":"outer","themes":["casual","outdoor"],"materials":["denim","cotton","canvas","nylon"]},
+    {"type":"anorak","slot":"outer","themes":["casual","outdoor"],"materials":["denim","cotton","canvas","nylon"]},
+    {"type":"rain jacket","slot":"outer","themes":["casual","outdoor"],"materials":["waterproof nylon","coated fabric"]},
+    {"type":"softshell jacket","slot":"outer","themes":["casual","outdoor"],"materials":["denim","cotton","canvas","nylon"]},
+    {"type":"puffer jacket","slot":"outer","themes":["casual","outdoor"],"materials":["denim","cotton","canvas","nylon"]},
+    {"type":"quilted jacket","slot":"outer","themes":["casual","outdoor"],"materials":["denim","cotton","canvas","nylon"]},
+    {"type":"down coat","slot":"outer","themes":["casual","outdoor"],"materials":["denim","cotton","canvas","nylon"]},
+    {"type":"parka","slot":"outer","themes":["casual","outdoor"],"materials":["denim","cotton","canvas","nylon"]},
+    {"type":"fishtail parka","slot":"outer","themes":["casual","outdoor"],"materials":["denim","cotton","canvas","nylon"]},
+    {"type":"safari jacket","slot":"outer","themes":["casual","outdoor"],"materials":["denim","cotton","canvas","nylon"]},
+    {"type":"barn jacket","slot":"outer","themes":["casual","outdoor"],"materials":["denim","cotton","canvas","nylon"]},
+    {"type":"utility jacket","slot":"outer","themes":["casual","outdoor"],"materials":["denim","cotton","canvas","nylon"]},
+    {"type":"corduroy jacket","slot":"outer","themes":["casual","outdoor"],"materials":["corduroy"]},
+    {"type":"hooded jacket","slot":"outer","themes":["casual","outdoor"],"materials":["denim","cotton","canvas","nylon"]},
+    {"type":"bush jacket","slot":"outer","themes":["casual","outdoor"],"materials":["denim","cotton","canvas","nylon"]},
+    {"type":"reversible jacket","slot":"outer","themes":["casual","outdoor"],"materials":["denim","cotton","canvas","nylon"]},
+    {"type":"long raincoat","slot":"outer","themes":["casual","outdoor"],"materials":["waterproof nylon","coated fabric"]},
+    {"type":"single-breasted blazer","slot":"outer","themes":["formal","casual"],"materials":["wool","gabardine","velvet","linen"]},
+    {"type":"double-breasted blazer","slot":"outer","themes":["formal","casual"],"materials":["wool","gabardine","velvet","linen"]},
+    {"type":"tweed blazer","slot":"outer","themes":["formal","casual"],"materials":["tweed"]},
+    {"type":"velvet blazer","slot":"outer","themes":["formal","casual"],"materials":["velvet"]},
+    {"type":"cropped blazer","slot":"outer","themes":["formal","casual"],"materials":["wool","gabardine","velvet","linen"]},
+    {"type":"longline blazer","slot":"outer","themes":["formal","casual"],"materials":["wool","gabardine","velvet","linen"]},
+    {"type":"dinner jacket","slot":"outer","themes":["formal","casual"],"materials":["wool","gabardine","velvet","linen"]},
+    {"type":"tuxedo jacket","slot":"outer","themes":["formal","casual"],"materials":["wool","gabardine","velvet","linen"]},
+    {"type":"tailcoat","slot":"outer","themes":["formal","casual"],"materials":["wool","gabardine","velvet","linen"]},
+    {"type":"morning coat","slot":"outer","themes":["formal","casual"],"materials":["wool","gabardine","velvet","linen"]},
+    {"type":"pea coat","slot":"outer","themes":["formal","casual"],"materials":["wool","gabardine","velvet","linen"]},
+    {"type":"Chesterfield coat","slot":"outer","themes":["formal","casual"],"materials":["wool","gabardine","velvet","linen"]},
+    {"type":"overcoat","slot":"outer","themes":["formal","casual"],"materials":["wool","gabardine","velvet","linen"]},
+    {"type":"wrap coat","slot":"outer","themes":["formal","casual"],"materials":["wool","gabardine","velvet","linen"]},
+    {"type":"belted wool coat","slot":"outer","themes":["formal","casual"],"materials":["wool"]},
+    {"type":"duffle coat","slot":"outer","themes":["formal","casual"],"materials":["wool","gabardine","velvet","linen"]},
+    {"type":"cape coat","slot":"outer","themes":["formal","casual"],"materials":["wool","gabardine","velvet","linen"]},
+    {"type":"car coat","slot":"outer","themes":["formal","casual"],"materials":["wool","gabardine","velvet","linen"]},
+    {"type":"topcoat","slot":"outer","themes":["formal","casual"],"materials":["wool","gabardine","velvet","linen"]},
+    {"type":"opera coat","slot":"outer","themes":["formal","casual"],"materials":["wool","gabardine","velvet","linen"]},
+    {"type":"bolero jacket","slot":"outer","themes":["formal","casual"],"materials":["wool","gabardine","velvet","linen"]},
+    {"type":"structured cape","slot":"outer","themes":["formal","casual"],"materials":["wool","gabardine","velvet","linen"]},
+    {"type":"leather flight jacket","slot":"outer","themes":["casual","military"],"materials":["leather"]},
+    {"type":"shearling jacket","slot":"outer","themes":["casual","military"],"materials":["leather","suede"]},
+    {"type":"suede jacket","slot":"outer","themes":["casual","military"],"materials":["suede"]},
+    {"type":"leather duster","slot":"outer","themes":["casual","military"],"materials":["leather"]},
+    {"type":"leather trench coat","slot":"outer","themes":["casual","military"],"materials":["leather"]},
+    {"type":"racer jacket","slot":"outer","themes":["casual","military"],"materials":["leather","suede"]},
+    {"type":"cafe racer jacket","slot":"outer","themes":["casual","military"],"materials":["leather","suede"]},
+    {"type":"fringed jacket","slot":"outer","themes":["casual","military"],"materials":["leather","suede"]},
+    {"type":"double-rider jacket","slot":"outer","themes":["casual","military"],"materials":["leather","suede"]},
+    {"type":"leather vest","slot":"outer","themes":["casual","military"],"materials":["leather"]},
+    {"type":"M65-style field jacket","slot":"outer","themes":["military","scifi","outdoor"],"materials":["ripstop","nylon","composite"]},
+    {"type":"flight bomber","slot":"outer","themes":["military","scifi","outdoor"],"materials":["ripstop","nylon","composite"]},
+    {"type":"tactical softshell","slot":"outer","themes":["military","scifi","outdoor"],"materials":["ripstop","nylon","composite"]},
+    {"type":"combat smock","slot":"outer","themes":["military","scifi","outdoor"],"materials":["ripstop","nylon","composite"]},
+    {"type":"cold-weather field coat","slot":"outer","themes":["military","scifi","outdoor"],"materials":["ripstop","nylon","composite"]},
+    {"type":"armored trench coat","slot":"outer","themes":["military","scifi","outdoor"],"materials":["composite","metal"]},
+    {"type":"futuristic flight jacket","slot":"outer","themes":["military","scifi","outdoor"],"materials":["ripstop","nylon","composite"]},
+    {"type":"technical shell jacket","slot":"outer","themes":["military","scifi","outdoor"],"materials":["ripstop","nylon","composite"]},
+    {"type":"protective riding jacket","slot":"outer","themes":["military","scifi","outdoor"],"materials":["ripstop","nylon","composite"]},
+    {"type":"modular armored coat","slot":"outer","themes":["military","scifi","outdoor"],"materials":["composite","metal"]},
+    {"type":"reinforced utility coat","slot":"outer","themes":["military","scifi","outdoor"],"materials":["ripstop","nylon","composite"]},
+    {"type":"ceremonial military coat","slot":"outer","themes":["military","scifi","outdoor"],"materials":["ripstop","nylon","composite"]},
+    {"type":"short cloak","slot":"outer","themes":["fantasy"],"materials":["wool","linen","velvet","brocade","leather"]},
+    {"type":"long cloak","slot":"outer","themes":["fantasy"],"materials":["wool","linen","velvet","brocade","leather"]},
+    {"type":"travel cloak","slot":"outer","themes":["fantasy"],"materials":["wool","linen","velvet","brocade","leather"]},
+    {"type":"shoulder cape","slot":"outer","themes":["fantasy"],"materials":["wool","linen","velvet","brocade","leather"]},
+    {"type":"fur-trimmed cloak","slot":"outer","themes":["fantasy"],"materials":["wool","linen","velvet","brocade","leather"]},
+    {"type":"hooded mantle","slot":"outer","themes":["fantasy"],"materials":["wool","linen","velvet","brocade","leather"]},
+    {"type":"ceremonial mantle","slot":"outer","themes":["fantasy"],"materials":["wool","linen","velvet","brocade","leather"]},
+    {"type":"embroidered cape","slot":"outer","themes":["fantasy"],"materials":["wool","linen","velvet","brocade","leather"]},
+    {"type":"medieval surcoat","slot":"outer","themes":["fantasy"],"materials":["wool","linen","velvet","brocade","leather"]},
+    {"type":"long fantasy coat","slot":"outer","themes":["fantasy"],"materials":["wool","linen","velvet","brocade","leather"]},
+    {"type":"mage coat","slot":"outer","themes":["fantasy"],"materials":["wool","linen","velvet","brocade","leather"]},
+    {"type":"high-collared gothic coat","slot":"outer","themes":["fantasy"],"materials":["wool","linen","velvet","brocade","leather"]},
+    {"type":"Victorian frock coat","slot":"outer","themes":["fantasy"],"materials":["wool","linen","velvet","brocade","leather"]},
+    {"type":"steampunk greatcoat","slot":"outer","themes":["fantasy"],"materials":["wool","linen","velvet","brocade","leather"]},
+    {"type":"riding coat","slot":"outer","themes":["fantasy"],"materials":["wool","linen","velvet","brocade","leather"]},
+    {"type":"light leather armor jacket","slot":"outer","themes":["fantasy"],"materials":["leather"]},
+    {"type":"Chelsea boots","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"chukka boots","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"desert boots","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"lace-up ankle boots","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"zip-up ankle boots","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"knee-high boots","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"over-the-knee boots","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"riding boots","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"cowboy boots","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"engineer boots","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"harness boots","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"platform boots","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"Oxford shoes","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"Derby shoes","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"brogues","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"monk strap shoes","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"penny loafers","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"tassel loafers","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"moccasins","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"ballet flats","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"Mary Jane shoes","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"kitten heel pumps","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"block heel pumps","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"stiletto pumps","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"slingback pumps","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"platform shoes","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"wedge sandals","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"strappy sandals","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"gladiator sandals","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"espadrilles","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"clogs","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"high-top sneakers","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"low-top sneakers","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"canvas slip-ons","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"retro trainers","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"boat shoes","slot":"feet","themes":["casual","formal"],"materials":["leather","suede","canvas"]},
+    {"type":"trail running shoes","slot":"feet","themes":["outdoor","military","scifi"],"materials":["leather","synthetic fabric","rubber"]},
+    {"type":"trekking boots","slot":"feet","themes":["outdoor","military","scifi"],"materials":["leather","synthetic fabric","rubber"]},
+    {"type":"mountaineering boots","slot":"feet","themes":["outdoor","military","scifi"],"materials":["leather","synthetic fabric","rubber"]},
+    {"type":"snow boots","slot":"feet","themes":["outdoor","military","scifi"],"materials":["leather","synthetic fabric","rubber"]},
+    {"type":"winter boots","slot":"feet","themes":["outdoor","military","scifi"],"materials":["leather","synthetic fabric","rubber"]},
+    {"type":"rubber rain boots","slot":"feet","themes":["outdoor","military","scifi"],"materials":["rubber"]},
+    {"type":"work boots","slot":"feet","themes":["outdoor","military","scifi"],"materials":["leather","synthetic fabric","rubber"]},
+    {"type":"steel-toe boots","slot":"feet","themes":["outdoor","military","scifi"],"materials":["leather","synthetic fabric","rubber"]},
+    {"type":"tactical boots","slot":"feet","themes":["outdoor","military","scifi"],"materials":["leather","synthetic fabric","rubber"]},
+    {"type":"paratrooper boots","slot":"feet","themes":["outdoor","military","scifi"],"materials":["leather","synthetic fabric","rubber"]},
+    {"type":"jungle boots","slot":"feet","themes":["outdoor","military","scifi"],"materials":["leather","synthetic fabric","rubber"]},
+    {"type":"technical climbing shoes","slot":"feet","themes":["outdoor","military","scifi"],"materials":["leather","synthetic fabric","rubber"]},
+    {"type":"water shoes","slot":"feet","themes":["outdoor","military","scifi"],"materials":["leather","synthetic fabric","rubber"]},
+    {"type":"armored boots","slot":"feet","themes":["outdoor","military","scifi"],"materials":["composite","metal"]},
+    {"type":"magnetic boots","slot":"feet","themes":["outdoor","military","scifi"],"materials":["leather","synthetic fabric","rubber"]},
+    {"type":"space suit boots","slot":"feet","themes":["outdoor","military","scifi"],"materials":["technical synthetic fabric"]},
+    {"type":"medieval turnshoes","slot":"feet","themes":["fantasy"],"materials":["leather","suede","fabric"]},
+    {"type":"ranger boots","slot":"feet","themes":["fantasy"],"materials":["leather","suede","fabric"]},
+    {"type":"elf boots","slot":"feet","themes":["fantasy"],"materials":["leather","suede","fabric"]},
+    {"type":"embroidered slippers","slot":"feet","themes":["fantasy"],"materials":["leather","suede","fabric"]},
+    {"type":"lace-up riding boots","slot":"feet","themes":["fantasy"],"materials":["leather","suede","fabric"]},
+    {"type":"leather sabatons","slot":"feet","themes":["fantasy"],"materials":["leather"]},
+    {"type":"split-toe boots","slot":"feet","themes":["fantasy"],"materials":["leather","suede","fabric"]},
+    {"type":"ceremonial sandals","slot":"feet","themes":["fantasy"],"materials":["leather","suede","fabric"]},
+    {"type":"baseball cap","slot":"head","themes":["casual","formal","outdoor"],"materials":["wool","felt","cotton","straw"]},
+    {"type":"snapback cap","slot":"head","themes":["casual","formal","outdoor"],"materials":["wool","felt","cotton","straw"]},
+    {"type":"bucket hat","slot":"head","themes":["casual","formal","outdoor"],"materials":["wool","felt","cotton","straw"]},
+    {"type":"newsboy cap","slot":"head","themes":["casual","formal","outdoor"],"materials":["wool","felt","cotton","straw"]},
+    {"type":"flat cap","slot":"head","themes":["casual","formal","outdoor"],"materials":["wool","felt","cotton","straw"]},
+    {"type":"beanie","slot":"head","themes":["casual","formal","outdoor"],"materials":["wool","felt","cotton","straw"]},
+    {"type":"slouch beanie","slot":"head","themes":["casual","formal","outdoor"],"materials":["wool","felt","cotton","straw"]},
+    {"type":"watch cap","slot":"head","themes":["casual","formal","outdoor"],"materials":["wool","felt","cotton","straw"]},
+    {"type":"trapper hat","slot":"head","themes":["casual","formal","outdoor"],"materials":["wool","felt","cotton","straw"]},
+    {"type":"fedora","slot":"head","themes":["casual","formal","outdoor"],"materials":["wool","felt","cotton","straw"]},
+    {"type":"trilby","slot":"head","themes":["casual","formal","outdoor"],"materials":["wool","felt","cotton","straw"]},
+    {"type":"pork pie hat","slot":"head","themes":["casual","formal","outdoor"],"materials":["wool","felt","cotton","straw"]},
+    {"type":"bowler hat","slot":"head","themes":["casual","formal","outdoor"],"materials":["wool","felt","cotton","straw"]},
+    {"type":"top hat","slot":"head","themes":["casual","formal","outdoor"],"materials":["wool","felt","cotton","straw"]},
+    {"type":"boater hat","slot":"head","themes":["casual","formal","outdoor"],"materials":["wool","felt","cotton","straw"]},
+    {"type":"panama hat","slot":"head","themes":["casual","formal","outdoor"],"materials":["wool","felt","cotton","straw"]},
+    {"type":"cowboy hat","slot":"head","themes":["casual","formal","outdoor"],"materials":["wool","felt","cotton","straw"]},
+    {"type":"sun hat","slot":"head","themes":["casual","formal","outdoor"],"materials":["wool","felt","cotton","straw"]},
+    {"type":"cloche hat","slot":"head","themes":["casual","formal","outdoor"],"materials":["wool","felt","cotton","straw"]},
+    {"type":"pillbox hat","slot":"head","themes":["casual","formal","outdoor"],"materials":["wool","felt","cotton","straw"]},
+    {"type":"fascinator","slot":"head","themes":["casual","formal","outdoor"],"materials":["wool","felt","cotton","straw"]},
+    {"type":"wide-brim fedora","slot":"head","themes":["casual","formal","outdoor"],"materials":["wool","felt","cotton","straw"]},
+    {"type":"headscarf","slot":"head","themes":["casual","formal","outdoor"],"materials":["wool","felt","cotton","straw"]},
+    {"type":"bandana","slot":"head","themes":["casual","formal","outdoor"],"materials":["wool","felt","cotton","straw"]},
+    {"type":"fabric headband","slot":"head","themes":["casual","formal","outdoor"],"materials":["wool","felt","cotton","straw"]},
+    {"type":"hair ribbon","slot":"head","themes":["casual","formal","outdoor"],"materials":["wool","felt","cotton","straw"]},
+    {"type":"silk head wrap","slot":"head","themes":["casual","formal","outdoor"],"materials":["silk"]},
+    {"type":"knotted headband","slot":"head","themes":["casual","formal","outdoor"],"materials":["wool","felt","cotton","straw"]},
+    {"type":"tiara","slot":"head","themes":["fantasy","military","scifi"],"materials":["leather","metal","composite","fabric"]},
+    {"type":"crown","slot":"head","themes":["fantasy","military","scifi"],"materials":["leather","metal","composite","fabric"]},
+    {"type":"diadem","slot":"head","themes":["fantasy","military","scifi"],"materials":["leather","metal","composite","fabric"]},
+    {"type":"flower crown","slot":"head","themes":["fantasy","military","scifi"],"materials":["flowers"]},
+    {"type":"hooded cowl","slot":"head","themes":["fantasy","military","scifi"],"materials":["leather","metal","composite","fabric"]},
+    {"type":"wizard hat","slot":"head","themes":["fantasy","military","scifi"],"materials":["leather","metal","composite","fabric"]},
+    {"type":"tricorn hat","slot":"head","themes":["fantasy","military","scifi"],"materials":["leather","metal","composite","fabric"]},
+    {"type":"bicorne hat","slot":"head","themes":["fantasy","military","scifi"],"materials":["leather","metal","composite","fabric"]},
+    {"type":"officer cap","slot":"head","themes":["fantasy","military","scifi"],"materials":["leather","metal","composite","fabric"]},
+    {"type":"patrol cap","slot":"head","themes":["fantasy","military","scifi"],"materials":["leather","metal","composite","fabric"]},
+    {"type":"pilot helmet","slot":"head","themes":["fantasy","military","scifi"],"materials":["leather","metal","composite","fabric"]},
+    {"type":"motorcycle helmet","slot":"head","themes":["fantasy","military","scifi"],"materials":["leather","metal","composite","fabric"]},
+    {"type":"tactical helmet","slot":"head","themes":["fantasy","military","scifi"],"materials":["leather","metal","composite","fabric"]},
+    {"type":"space helmet","slot":"head","themes":["fantasy","military","scifi"],"materials":["leather","metal","composite","fabric"]},
+    {"type":"visor helmet","slot":"head","themes":["fantasy","military","scifi"],"materials":["leather","metal","composite","fabric"]},
+    {"type":"decorative mask","slot":"head","themes":["fantasy","military","scifi"],"materials":["leather","metal","composite","fabric"]},
+    {"type":"half-mask","slot":"head","themes":["fantasy","military","scifi"],"materials":["leather","metal","composite","fabric"]},
+    {"type":"ceremonial headdress","slot":"head","themes":["fantasy","military","scifi"],"materials":["leather","metal","composite","fabric"]},
+    {"type":"feathered headpiece","slot":"head","themes":["fantasy","military","scifi"],"materials":["leather","metal","composite","fabric"]},
+    {"type":"ear-protecting helmet","slot":"head","themes":["fantasy","military","scifi"],"materials":["leather","metal","composite","fabric"]},
+    {"type":"fingerless gloves","slot":"hands","themes":["casual","formal","outdoor"],"materials":["leather","wool","cotton","satin"]},
+    {"type":"knitted gloves","slot":"hands","themes":["casual","formal","outdoor"],"materials":["wool","cotton knit"]},
+    {"type":"mittens","slot":"hands","themes":["casual","formal","outdoor"],"materials":["leather","wool","cotton","satin"]},
+    {"type":"driving gloves","slot":"hands","themes":["casual","formal","outdoor"],"materials":["leather","wool","cotton","satin"]},
+    {"type":"opera gloves","slot":"hands","themes":["casual","formal","outdoor"],"materials":["leather","wool","cotton","satin"]},
+    {"type":"dress gloves","slot":"hands","themes":["casual","formal","outdoor"],"materials":["leather","wool","cotton","satin"]},
+    {"type":"wrist warmers","slot":"hands","themes":["casual","formal","outdoor"],"materials":["leather","wool","cotton","satin"]},
+    {"type":"hand wraps","slot":"hands","themes":["casual","formal","outdoor"],"materials":["leather","wool","cotton","satin"]},
+    {"type":"lace gloves","slot":"hands","themes":["casual","formal","outdoor"],"materials":["leather","wool","cotton","satin"]},
+    {"type":"gauntlet gloves","slot":"hands","themes":["casual","formal","outdoor"],"materials":["leather","wool","cotton","satin"]},
+    {"type":"winter gloves","slot":"hands","themes":["casual","formal","outdoor"],"materials":["leather","wool","cotton","satin"]},
+    {"type":"cycling gloves","slot":"hands","themes":["casual","formal","outdoor"],"materials":["leather","wool","cotton","satin"]},
+    {"type":"tactical gloves","slot":"hands","themes":["military","scifi","fantasy"],"materials":["leather","composite","synthetic fabric","metal"]},
+    {"type":"armored gauntlets","slot":"hands","themes":["military","scifi","fantasy"],"materials":["composite","metal"]},
+    {"type":"work gloves","slot":"hands","themes":["military","scifi","fantasy"],"materials":["leather","composite","synthetic fabric","metal"]},
+    {"type":"technical gloves","slot":"hands","themes":["military","scifi","fantasy"],"materials":["leather","composite","synthetic fabric","metal"]},
+    {"type":"space suit gloves","slot":"hands","themes":["military","scifi","fantasy"],"materials":["technical synthetic fabric"]},
+    {"type":"riding gloves","slot":"hands","themes":["military","scifi","fantasy"],"materials":["leather","composite","synthetic fabric","metal"]},
+    {"type":"archer's bracer","slot":"hands","themes":["military","scifi","fantasy"],"materials":["leather","composite","synthetic fabric","metal"]},
+    {"type":"leather bracers","slot":"hands","themes":["military","scifi","fantasy"],"materials":["leather"]},
+    {"type":"metal wrist guards","slot":"hands","themes":["military","scifi","fantasy"],"materials":["leather","composite","synthetic fabric","metal"]},
+    {"type":"braided belt","slot":"waist","themes":["casual","formal","fantasy","military"],"materials":["leather","canvas","fabric","metal"]},
+    {"type":"wide leather belt","slot":"waist","themes":["casual","formal","fantasy","military"],"materials":["leather"]},
+    {"type":"narrow dress belt","slot":"waist","themes":["casual","formal","fantasy","military"],"materials":["leather","canvas","fabric","metal"]},
+    {"type":"western buckle belt","slot":"waist","themes":["casual","formal","fantasy","military"],"materials":["leather","canvas","fabric","metal"]},
+    {"type":"utility belt","slot":"waist","themes":["casual","formal","fantasy","military"],"materials":["leather","canvas","fabric","metal"]},
+    {"type":"tactical belt","slot":"waist","themes":["casual","formal","fantasy","military"],"materials":["leather","canvas","fabric","metal"]},
+    {"type":"woven belt","slot":"waist","themes":["casual","formal","fantasy","military"],"materials":["leather","canvas","fabric","metal"]},
+    {"type":"chain belt","slot":"waist","themes":["casual","formal","fantasy","military"],"materials":["leather","canvas","fabric","metal"]},
+    {"type":"sash belt","slot":"waist","themes":["casual","formal","fantasy","military"],"materials":["leather","canvas","fabric","metal"]},
+    {"type":"obi belt","slot":"waist","themes":["casual","formal","fantasy","military"],"materials":["leather","canvas","fabric","metal"]},
+    {"type":"corset belt","slot":"waist","themes":["casual","formal","fantasy","military"],"materials":["leather","canvas","fabric","metal"]},
+    {"type":"double-wrap belt","slot":"waist","themes":["casual","formal","fantasy","military"],"materials":["leather","canvas","fabric","metal"]},
+    {"type":"tool belt","slot":"waist","themes":["casual","formal","fantasy","military"],"materials":["leather","canvas","fabric","metal"]},
+    {"type":"rope belt","slot":"waist","themes":["casual","formal","fantasy","military"],"materials":["leather","canvas","fabric","metal"]},
+    {"type":"decorative waist chain","slot":"waist","themes":["casual","formal","fantasy","military"],"materials":["leather","canvas","fabric","metal"]},
+    {"type":"waist sash","slot":"waist","themes":["casual","formal","fantasy","military"],"materials":["leather","canvas","fabric","metal"]},
+    {"type":"hip pouch belt","slot":"waist","themes":["casual","formal","fantasy","military"],"materials":["leather","canvas","fabric","metal"]},
+    {"type":"silk scarf","slot":"neck","themes":["casual","formal","outdoor","fantasy"],"materials":["silk"]},
+    {"type":"knitted scarf","slot":"neck","themes":["casual","formal","outdoor","fantasy"],"materials":["wool","cotton knit"]},
+    {"type":"infinity scarf","slot":"neck","themes":["casual","formal","outdoor","fantasy"],"materials":["silk","wool","cotton","linen"]},
+    {"type":"neck gaiter","slot":"neck","themes":["casual","formal","outdoor","fantasy"],"materials":["silk","wool","cotton","linen"]},
+    {"type":"bandana neckerchief","slot":"neck","themes":["casual","formal","outdoor","fantasy"],"materials":["silk","wool","cotton","linen"]},
+    {"type":"ascot","slot":"neck","themes":["casual","formal","outdoor","fantasy"],"materials":["silk","wool","cotton","linen"]},
+    {"type":"cravat","slot":"neck","themes":["casual","formal","outdoor","fantasy"],"materials":["silk","wool","cotton","linen"]},
+    {"type":"necktie","slot":"neck","themes":["casual","formal","outdoor","fantasy"],"materials":["silk","wool","cotton","linen"]},
+    {"type":"bow tie","slot":"neck","themes":["casual","formal","outdoor","fantasy"],"materials":["silk","wool","cotton","linen"]},
+    {"type":"bolo tie","slot":"neck","themes":["casual","formal","outdoor","fantasy"],"materials":["silk","wool","cotton","linen"]},
+    {"type":"ribbon necktie","slot":"neck","themes":["casual","formal","outdoor","fantasy"],"materials":["silk","wool","cotton","linen"]},
+    {"type":"ruff collar","slot":"neck","themes":["casual","formal","outdoor","fantasy"],"materials":["silk","wool","cotton","linen"]},
+    {"type":"lace collar","slot":"neck","themes":["casual","formal","outdoor","fantasy"],"materials":["silk","wool","cotton","linen"]},
+    {"type":"detachable collar","slot":"neck","themes":["casual","formal","outdoor","fantasy"],"materials":["silk","wool","cotton","linen"]},
+    {"type":"shawl","slot":"neck","themes":["casual","formal","outdoor","fantasy"],"materials":["silk","wool","cotton","linen"]},
+    {"type":"stole","slot":"neck","themes":["casual","formal","outdoor","fantasy"],"materials":["silk","wool","cotton","linen"]},
+    {"type":"embroidered neckerchief","slot":"neck","themes":["casual","formal","outdoor","fantasy"],"materials":["silk","wool","cotton","linen"]},
+    {"type":"hooded scarf","slot":"neck","themes":["casual","formal","outdoor","fantasy"],"materials":["silk","wool","cotton","linen"]},
+    {"type":"chain necklace","slot":"jewelry","themes":["casual","formal","fantasy"],"materials":["gold","silver","bronze","metal","gemstone"]},
+    {"type":"choker necklace","slot":"jewelry","themes":["casual","formal","fantasy"],"materials":["gold","silver","bronze","metal","gemstone"]},
+    {"type":"locket necklace","slot":"jewelry","themes":["casual","formal","fantasy"],"materials":["gold","silver","bronze","metal","gemstone"]},
+    {"type":"beaded necklace","slot":"jewelry","themes":["casual","formal","fantasy"],"materials":["glass beads","gemstone beads"]},
+    {"type":"layered necklaces","slot":"jewelry","themes":["casual","formal","fantasy"],"materials":["gold","silver","bronze","metal","gemstone"]},
+    {"type":"torque necklace","slot":"jewelry","themes":["casual","formal","fantasy"],"materials":["gold","silver","bronze","metal","gemstone"]},
+    {"type":"cameo pendant","slot":"jewelry","themes":["casual","formal","fantasy"],"materials":["gold","silver","bronze","metal","gemstone"]},
+    {"type":"coin pendant","slot":"jewelry","themes":["casual","formal","fantasy"],"materials":["gold","silver","bronze","metal","gemstone"]},
+    {"type":"gemstone pendant","slot":"jewelry","themes":["casual","formal","fantasy"],"materials":["gold","silver","bronze","metal","gemstone"]},
+    {"type":"hoop earrings","slot":"jewelry","themes":["casual","formal","fantasy"],"materials":["gold","silver","bronze","metal","gemstone"]},
+    {"type":"drop earrings","slot":"jewelry","themes":["casual","formal","fantasy"],"materials":["gold","silver","bronze","metal","gemstone"]},
+    {"type":"chandelier earrings","slot":"jewelry","themes":["casual","formal","fantasy"],"materials":["gold","silver","bronze","metal","gemstone"]},
+    {"type":"ear cuffs","slot":"jewelry","themes":["casual","formal","fantasy"],"materials":["gold","silver","bronze","metal","gemstone"]},
+    {"type":"threader earrings","slot":"jewelry","themes":["casual","formal","fantasy"],"materials":["gold","silver","bronze","metal","gemstone"]},
+    {"type":"pearl earrings","slot":"jewelry","themes":["casual","formal","fantasy"],"materials":["pearl","silver"]},
+    {"type":"cuff bracelet","slot":"jewelry","themes":["casual","formal","fantasy"],"materials":["gold","silver","bronze","metal","gemstone"]},
+    {"type":"bangle","slot":"jewelry","themes":["casual","formal","fantasy"],"materials":["gold","silver","bronze","metal","gemstone"]},
+    {"type":"chain bracelet","slot":"jewelry","themes":["casual","formal","fantasy"],"materials":["gold","silver","bronze","metal","gemstone"]},
+    {"type":"beaded bracelet","slot":"jewelry","themes":["casual","formal","fantasy"],"materials":["glass beads","gemstone beads"]},
+    {"type":"watch","slot":"jewelry","themes":["casual","formal","fantasy"],"materials":["gold","silver","bronze","metal","gemstone"]},
+    {"type":"signet ring","slot":"jewelry","themes":["casual","formal","fantasy"],"materials":["gold","silver","bronze","metal","gemstone"]},
+    {"type":"gemstone ring","slot":"jewelry","themes":["casual","formal","fantasy"],"materials":["gold","silver","bronze","metal","gemstone"]},
+    {"type":"stacked rings","slot":"jewelry","themes":["casual","formal","fantasy"],"materials":["gold","silver","bronze","metal","gemstone"]},
+    {"type":"brooch","slot":"jewelry","themes":["casual","formal","fantasy"],"materials":["gold","silver","bronze","metal","gemstone"]},
+    {"type":"cameo brooch","slot":"jewelry","themes":["casual","formal","fantasy"],"materials":["gold","silver","bronze","metal","gemstone"]},
+    {"type":"lapel pin","slot":"jewelry","themes":["casual","formal","fantasy"],"materials":["gold","silver","bronze","metal","gemstone"]},
+    {"type":"anklet","slot":"jewelry","themes":["casual","formal","fantasy"],"materials":["gold","silver","bronze","metal","gemstone"]},
+    {"type":"hair comb","slot":"jewelry","themes":["casual","formal","fantasy"],"materials":["gold","silver","bronze","metal","gemstone"]},
+    {"type":"decorative hairpin","slot":"jewelry","themes":["casual","formal","fantasy"],"materials":["gold","silver","bronze","metal","gemstone"]},
+    {"type":"hair clip","slot":"jewelry","themes":["casual","formal","fantasy"],"materials":["gold","silver","bronze","metal","gemstone"]},
+    {"type":"armlet","slot":"jewelry","themes":["casual","formal","fantasy"],"materials":["gold","silver","bronze","metal","gemstone"]},
+    {"type":"nose stud","slot":"jewelry","themes":["casual","formal","fantasy"],"materials":["gold","silver","bronze","metal","gemstone"]},
+    {"type":"round glasses","slot":"eyewear","themes":["casual","formal","outdoor","scifi"],"materials":["metal","acetate","polycarbonate"]},
+    {"type":"rectangular glasses","slot":"eyewear","themes":["casual","formal","outdoor","scifi"],"materials":["metal","acetate","polycarbonate"]},
+    {"type":"square glasses","slot":"eyewear","themes":["casual","formal","outdoor","scifi"],"materials":["metal","acetate","polycarbonate"]},
+    {"type":"cat-eye glasses","slot":"eyewear","themes":["casual","formal","outdoor","scifi"],"materials":["metal","acetate","polycarbonate"]},
+    {"type":"browline glasses","slot":"eyewear","themes":["casual","formal","outdoor","scifi"],"materials":["metal","acetate","polycarbonate"]},
+    {"type":"wire-frame glasses","slot":"eyewear","themes":["casual","formal","outdoor","scifi"],"materials":["metal"]},
+    {"type":"rimless glasses","slot":"eyewear","themes":["casual","formal","outdoor","scifi"],"materials":["metal"]},
+    {"type":"half-rim glasses","slot":"eyewear","themes":["casual","formal","outdoor","scifi"],"materials":["metal","acetate","polycarbonate"]},
+    {"type":"wayfarer sunglasses","slot":"eyewear","themes":["casual","formal","outdoor","scifi"],"materials":["metal","acetate","polycarbonate"]},
+    {"type":"round sunglasses","slot":"eyewear","themes":["casual","formal","outdoor","scifi"],"materials":["metal","acetate","polycarbonate"]},
+    {"type":"cat-eye sunglasses","slot":"eyewear","themes":["casual","formal","outdoor","scifi"],"materials":["metal","acetate","polycarbonate"]},
+    {"type":"oversized sunglasses","slot":"eyewear","themes":["casual","formal","outdoor","scifi"],"materials":["metal","acetate","polycarbonate"]},
+    {"type":"wraparound sunglasses","slot":"eyewear","themes":["casual","formal","outdoor","scifi"],"materials":["metal","acetate","polycarbonate"]},
+    {"type":"sports sunglasses","slot":"eyewear","themes":["casual","formal","outdoor","scifi"],"materials":["metal","acetate","polycarbonate"]},
+    {"type":"mirrored sunglasses","slot":"eyewear","themes":["casual","formal","outdoor","scifi"],"materials":["metal","acetate","polycarbonate"]},
+    {"type":"steampunk goggles","slot":"eyewear","themes":["casual","formal","outdoor","scifi"],"materials":["metal","acetate","polycarbonate"]},
+    {"type":"snow goggles","slot":"eyewear","themes":["casual","formal","outdoor","scifi"],"materials":["metal","acetate","polycarbonate"]},
+    {"type":"flight goggles","slot":"eyewear","themes":["casual","formal","outdoor","scifi"],"materials":["metal","acetate","polycarbonate"]},
+    {"type":"monocle","slot":"eyewear","themes":["casual","formal","outdoor","scifi"],"materials":["metal"]},
+    {"type":"futuristic visor","slot":"eyewear","themes":["casual","formal","outdoor","scifi"],"materials":["metal","acetate","polycarbonate"]},
+    {"type":"augmented reality glasses","slot":"eyewear","themes":["casual","formal","outdoor","scifi"],"materials":["metal","acetate","polycarbonate"]},
+    {"type":"messenger bag","slot":"bag","themes":["casual","outdoor","formal","fantasy","military","scifi"],"materials":["canvas","leather","nylon","fabric"]},
+    {"type":"tote bag","slot":"bag","themes":["casual","outdoor","formal","fantasy","military","scifi"],"materials":["canvas","leather","nylon","fabric"]},
+    {"type":"crossbody bag","slot":"bag","themes":["casual","outdoor","formal","fantasy","military","scifi"],"materials":["canvas","leather","nylon","fabric"]},
+    {"type":"clutch bag","slot":"bag","themes":["casual","outdoor","formal","fantasy","military","scifi"],"materials":["canvas","leather","nylon","fabric"]},
+    {"type":"shoulder purse","slot":"bag","themes":["casual","outdoor","formal","fantasy","military","scifi"],"materials":["canvas","leather","nylon","fabric"]},
+    {"type":"mini backpack","slot":"bag","themes":["casual","outdoor","formal","fantasy","military","scifi"],"materials":["canvas","leather","nylon","fabric"]},
+    {"type":"rucksack","slot":"bag","themes":["casual","outdoor","formal","fantasy","military","scifi"],"materials":["canvas","leather","nylon","fabric"]},
+    {"type":"hiking pack","slot":"bag","themes":["casual","outdoor","formal","fantasy","military","scifi"],"materials":["canvas","leather","nylon","fabric"]},
+    {"type":"duffel bag","slot":"bag","themes":["casual","outdoor","formal","fantasy","military","scifi"],"materials":["canvas","leather","nylon","fabric"]},
+    {"type":"waist pack","slot":"bag","themes":["casual","outdoor","formal","fantasy","military","scifi"],"materials":["canvas","leather","nylon","fabric"]},
+    {"type":"belt pouch","slot":"bag","themes":["casual","outdoor","formal","fantasy","military","scifi"],"materials":["canvas","leather","nylon","fabric"]},
+    {"type":"drawstring pouch","slot":"bag","themes":["casual","outdoor","formal","fantasy","military","scifi"],"materials":["canvas","leather","nylon","fabric"]},
+    {"type":"map case","slot":"bag","themes":["casual","outdoor","formal","fantasy","military","scifi"],"materials":["canvas","leather","nylon","fabric"]},
+    {"type":"saddle bag","slot":"bag","themes":["casual","outdoor","formal","fantasy","military","scifi"],"materials":["canvas","leather","nylon","fabric"]},
+    {"type":"doctor bag","slot":"bag","themes":["casual","outdoor","formal","fantasy","military","scifi"],"materials":["canvas","leather","nylon","fabric"]},
+    {"type":"briefcase","slot":"bag","themes":["casual","outdoor","formal","fantasy","military","scifi"],"materials":["canvas","leather","nylon","fabric"]},
+    {"type":"camera bag","slot":"bag","themes":["casual","outdoor","formal","fantasy","military","scifi"],"materials":["canvas","leather","nylon","fabric"]},
+    {"type":"tool roll","slot":"bag","themes":["casual","outdoor","formal","fantasy","military","scifi"],"materials":["canvas","leather","nylon","fabric"]},
+    {"type":"utility pouch","slot":"bag","themes":["casual","outdoor","formal","fantasy","military","scifi"],"materials":["canvas","leather","nylon","fabric"]},
+    {"type":"tactical backpack","slot":"bag","themes":["casual","outdoor","formal","fantasy","military","scifi"],"materials":["canvas","leather","nylon","fabric"]},
+    {"type":"sling bag","slot":"bag","themes":["casual","outdoor","formal","fantasy","military","scifi"],"materials":["canvas","leather","nylon","fabric"]},
+    {"type":"travel satchel","slot":"bag","themes":["casual","outdoor","formal","fantasy","military","scifi"],"materials":["canvas","leather","nylon","fabric"]},
+    {"type":"padded harness","slot":"creature","themes":["casual","outdoor","fantasy","military","scifi"],"materials":["leather","nylon","fabric","metal"]},
+    {"type":"adventure harness","slot":"creature","themes":["casual","outdoor","fantasy","military","scifi"],"materials":["leather","nylon","fabric","metal"]},
+    {"type":"tracking collar","slot":"creature","themes":["casual","outdoor","fantasy","military","scifi"],"materials":["leather","nylon","fabric","metal"]},
+    {"type":"protective collar","slot":"creature","themes":["casual","outdoor","fantasy","military","scifi"],"materials":["leather","nylon","fabric","metal"]},
+    {"type":"wing harness","slot":"creature","themes":["casual","outdoor","fantasy","military","scifi"],"materials":["leather","nylon","fabric","metal"]},
+    {"type":"tail ribbon","slot":"creature","themes":["casual","outdoor","fantasy","military","scifi"],"materials":["leather","nylon","fabric","metal"]},
+    {"type":"tail band","slot":"creature","themes":["casual","outdoor","fantasy","military","scifi"],"materials":["leather","nylon","fabric","metal"]},
+    {"type":"tail armor","slot":"creature","themes":["casual","outdoor","fantasy","military","scifi"],"materials":["leather","nylon","fabric","metal"]},
+    {"type":"paw guards","slot":"creature","themes":["casual","outdoor","fantasy","military","scifi"],"materials":["leather","nylon","fabric","metal"]},
+    {"type":"hoof boots","slot":"creature","themes":["casual","outdoor","fantasy","military","scifi"],"materials":["leather","nylon","fabric","metal"]},
+    {"type":"protective leg wraps","slot":"creature","themes":["casual","outdoor","fantasy","military","scifi"],"materials":["leather","nylon","fabric","metal"]},
+    {"type":"decorative saddle blanket","slot":"creature","themes":["casual","outdoor","fantasy","military","scifi"],"materials":["leather","nylon","fabric","metal"]},
+    {"type":"travel saddle","slot":"creature","themes":["casual","outdoor","fantasy","military","scifi"],"materials":["leather","nylon","fabric","metal"]},
+    {"type":"light barding","slot":"creature","themes":["casual","outdoor","fantasy","military","scifi"],"materials":["leather","nylon","fabric","metal"]},
+    {"type":"armored barding","slot":"creature","themes":["casual","outdoor","fantasy","military","scifi"],"materials":["composite","metal"]},
+    {"type":"embroidered barding","slot":"creature","themes":["casual","outdoor","fantasy","military","scifi"],"materials":["leather","nylon","fabric","metal"]},
+    {"type":"ornamental chest harness","slot":"creature","themes":["casual","outdoor","fantasy","military","scifi"],"materials":["leather","nylon","fabric","metal"]},
+    {"type":"ceremonial collar","slot":"creature","themes":["casual","outdoor","fantasy","military","scifi"],"materials":["leather","nylon","fabric","metal"]},
+    {"type":"decorative horn bands","slot":"creature","themes":["casual","outdoor","fantasy","military","scifi"],"materials":["leather","nylon","fabric","metal"]},
+    {"type":"decorative ear cuffs","slot":"creature","themes":["casual","outdoor","fantasy","military","scifi"],"materials":["leather","nylon","fabric","metal"]},
+    {"type":"feather ornaments","slot":"creature","themes":["casual","outdoor","fantasy","military","scifi"],"materials":["leather","nylon","fabric","metal"]},
+    {"type":"protective wing guards","slot":"creature","themes":["casual","outdoor","fantasy","military","scifi"],"materials":["leather","nylon","fabric","metal"]},
+    {"type":"neck ruff","slot":"creature","themes":["casual","outdoor","fantasy","military","scifi"],"materials":["leather","nylon","fabric","metal"]},
+    {"type":"decorative mane ribbons","slot":"creature","themes":["casual","outdoor","fantasy","military","scifi"],"materials":["leather","nylon","fabric","metal"]}
   ],
-  "colors": [
-    "black",
-    "white",
-    "ivory",
-    "navy blue",
-    "charcoal",
-    "olive green",
-    "khaki",
-    "brown",
-    "burgundy",
-    "silver",
-    "gold",
-    "cream",
-    "forest green",
-    "dark blue"
-  ],
-  "fits": [
-    "fitted",
-    "regular fit",
-    "oversized",
-    "slim fit"
-  ],
-  "conditions": [
-    "new",
-    "lightly worn",
-    "weathered"
-  ],
-  "closures": [
-    "open",
-    "closed",
-    "partially open"
-  ]
+  "colors": ["black","white","ivory","navy blue","charcoal","olive green","khaki","brown","burgundy","silver","gold","cream","forest green","dark blue","snow white","off-white","pearl white","ecru","bone","sand","beige","taupe","camel","tan","cognac","chocolate brown","espresso brown","rust","terracotta","copper","bronze","brass","rose gold","light gray","medium gray","slate gray","steel gray","graphite","gunmetal","ash gray","blue gray","cool gray","warm gray","jet black","matte black","midnight blue","royal blue","cobalt blue","electric blue","sky blue","powder blue","ice blue","denim blue","petrol blue","teal","turquoise","aqua","cyan","seafoam","mint green","sage green","moss green","army green","hunter green","emerald green","jade green","lime green","chartreuse","pistachio green","pine green","bottle green","ochre","mustard yellow","golden yellow","lemon yellow","butter yellow","amber","honey","burnt orange","pumpkin orange","tangerine","coral","salmon","peach","apricot","brick red","scarlet","crimson","cherry red","ruby red","wine red","oxblood","maroon","raspberry","magenta","fuchsia","hot pink","dusty rose","blush pink","pastel pink","rose pink","mauve","lilac","lavender","periwinkle","violet","plum","eggplant","deep purple","amethyst","champagne","iridescent silver"],
+  "fits": ["fitted","regular fit","oversized","slim fit","relaxed fit","loose fit","tailored fit","close-fitting","boxy fit","cropped","longline","high-waisted","wide-leg","straight-cut","tapered fit"],
+  "conditions": ["new","lightly worn","weathered","pristine","faded","distressed","patched","frayed edges","dusty","mud-stained","creased","polished","weather-beaten","softly worn","decoratively embroidered"],
+  "closures": ["open","closed","partially open","buttoned","unbuttoned","zipped","unzipped","belted","tied at waist","fastened with clasps","loosely fastened"]
 };
