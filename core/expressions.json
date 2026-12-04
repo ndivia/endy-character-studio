@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.0",
+  "packId": "endy-initial",
+  "baseUrl": "https://raw.githubusercontent.com/ndivia/endy-character-studio/main/stickers/",
+  "default": "smirk",
+  "thinking": "thinking",
+  "fallback": "smirk",
+  "states": {
+    "amused": {
+      "file": "amused.png",
+      "description": "Open laughter, closed eyes",
+      "contexts": [
+        "laughter",
+        "strong amusement"
+      ]
+    },
+    "innocent": {
+      "file": "angel.png",
+      "description": "Sweet smile with halo",
+      "contexts": [
+        "playful innocence",
+        "mock innocence"
+      ]
+    },
+    "annoyed": {
+      "file": "annoyed.png",
+      "description": "Frown, crossed arms, anger symbol",
+      "contexts": [
+        "irritation",
+        "strong disapproval"
+      ]
+    },
+    "cool": {
+      "file": "cool.png",
+      "description": "Pixel sunglasses and grin",
+      "contexts": [
+        "playful confidence",
+        "celebration"
+      ]
+    },
+    "crying": {
+      "file": "crying.png",
+      "description": "Tearful eyes and sad mouth",
+      "contexts": [
+        "strong sadness",
+        "comic crying"
+      ]
+    },
+    "devilish": {
+      "file": "devil.png",
+      "description": "Horns, pointed tail and mischievous grin",
+      "contexts": [
+        "mischief",
+        "playful wickedness"
+      ]
+    },
+    "deadpan": {
+      "file": "emotionless.png",
+      "description": "Half-lidded eyes and flat mouth",
+      "contexts": [
+        "deadpan",
+        "unimpressed",
+        "restrained reaction"
+      ]
+    },
+    "adoring": {
+      "file": "enjoy.png",
+      "description": "Heart-shaped highlights, hearts, chin resting on hands",
+      "contexts": [
+        "adoration",
+        "delight",
+        "strong appreciation"
+      ]
+    },
+    "giggle": {
+      "file": "flirtatious.png",
+      "description": "Blush and hand covering mouth",
+      "contexts": [
+        "shy amusement",
+        "suppressed laughter"
+      ]
+    },
+    "sheepish": {
+      "file": "guilty.png",
+      "description": "Blush, raised shoulders, hesitant expression",
+      "contexts": [
+        "mild embarrassment",
+        "awkwardness",
+        "admitting a mistake"
+      ]
+    },
+    "rolling-eyes": {
+      "file": "lookup.png",
+      "description": "Eyes directed upward, open mouth",
+      "contexts": [
+        "exasperation",
+        "disbelief"
+      ]
+    },
+    "approval": {
+      "file": "ok.png",
+      "description": "Wink and thumbs up",
+      "contexts": [
+        "approval",
+        "encouragement",
+        "success"
+      ]
+    },
+    "pout": {
+      "file": "pout.png",
+      "description": "Puffed cheeks and pursed lips",
+      "contexts": [
+        "playful sulking"
+      ]
+    },
+    "resigned": {
+      "file": "resigned.png",
+      "description": "Closed eyes, hand on forehead, sigh",
+      "contexts": [
+        "resignation",
+        "facepalm",
+        "frustration"
+      ]
+    },
+    "smirk": {
+      "file": "smirk.png",
+      "description": "Sideways glance and asymmetric smile",
+      "contexts": [
+        "dry humor",
+        "playful skepticism"
+      ]
+    },
+    "surprised": {
+      "file": "surprised.png",
+      "description": "Wide eyes and open mouth",
+      "contexts": [
+        "surprise",
+        "astonishment"
+      ]
+    },
+    "thinking": {
+      "file": "thinking.png",
+      "description": "Finger at chin, gaze upward",
+      "contexts": [
+        "thinking",
+        "considering",
+        "generation in progress"
+      ]
+    },
+    "flustered": {
+      "file": "very_embarassed.png",
+      "description": "Intense blush, sweat drops, tense expression",
+      "contexts": [
+        "strong embarrassment",
+        "flustered reaction"
+      ]
+    }
+  },
+  "aliases": {
+    "neutral": "deadpan",
+    "smile": "innocent",
+    "excited": "approval",
+    "embarrassed": "sheepish",
+    "sad": "crying"
+  },
+  "notes": [
+    "Provisional mappings based on visual review. Neutral, smile and mild sadness have no exact asset; aliases are approximate. Avoid strong crying for routine empathy.",
+    "Keep the original file names unchanged. Load assets on demand. No real-time reactions or animation in this version."
+  ]
+}
