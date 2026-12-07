@@ -93,7 +93,7 @@ const storeKey='endy-character-studio-020';
 function blank(f='human'){let x=families[f];return {schemaVersion:'0.2.0',name:'',family:f,phys:{species:f==='furry'?coreSpecies[0]:f==='kemono'?kemonoSpecies[0]:x.species[0],...(coreFamilies.includes(f)?{gender:'female'}:{nature:x.nature,...(x.gender?{gender:x.gender}:{})})},pose:{},outfit:{},locks:[]}}
 
 let selectedCustom=null,dragCustom=null;const customOpen=new Set();let state=blank(),library=[];
-let storageDB=null,storageReady=false,storageFallback=false,storageSeq=0,storedRecords=new Map(),storedRef,storedContext,attachmentWritten=false,legacyReadError=null;
+let storageDB=null,storageReady=false,storageFallback=false,storageSeq=0,storedRecords=new Map(),storedRef,storedContext,attachmentWritten=false,legacyReadError=null,writeBusy=false,pendingWrite=null;
 try{const saved=JSON.parse(localStorage.getItem(storeKey)||'null');if(saved){state=validate(saved.state);library=Array.isArray(saved.library)?saved.library.map((x,i)=>libraryRecord(x,'legacy-'+i)):[];}}catch(e){legacyReadError=e;console.warn(e)}
 function status(s){$('status').textContent=s}
 function storageStatus(s,error=false){$('storageStatus').textContent=s;$('storageStatus').classList.toggle('storage-error',error)}
@@ -112,30 +112,37 @@ function readStorage(db){return new Promise((resolve,reject)=>{
  const tx=db.transaction('records','readonly'),st=tx.objectStore('records'),keys=st.getAllKeys(),vals=st.getAll();
  tx.oncomplete=()=>resolve(new Map(keys.result.map((k,i)=>[k,vals.result[i]])));tx.onerror=tx.onabort=()=>reject(tx.error||Error('Cannot read local library'));
 })}
+
 function persist(){
  migrateCustom(state);state.editorSettings=currentSettings();if(!storageReady)return false;
  const seq=++storageSeq;
  if(storageFallback){try{localStorage.setItem(storeKey,JSON.stringify({state,library}));storageStatus('Saved locally (limited storage).');return true}catch(e){storageStatus('Local storage full or unavailable. Export a Card or backup now.',true);return false}}
  if(!storageDB){storageStatus('Local storage unavailable. Export a Card or backup now.',true);return false}
+ const {referenceImage,cardContext,...native}=state;
+ pendingWrite={seq,native:clone(native),referenceImage,cardContext,records:new Map(library.map(x=>[x.libraryId,x]))};
+ storageStatus('Saving locally…');flushStorage();return true;
+}
+function flushStorage(){
+ if(writeBusy||!pendingWrite||!storageDB)return;
+ const job=pendingWrite;pendingWrite=null;writeBusy=true;
+ const failed=()=>{writeBusy=false;attachmentWritten=false;storageStatus('Local save failed. Export a Card or backup now.',true);if(pendingWrite)flushStorage()};
  try{
   const tx=storageDB.transaction('records','readwrite'),st=tx.objectStore('records');
-  const {referenceImage,cardContext,...native}=state;st.put(native,'workspace');
-  if(!attachmentWritten||referenceImage!==storedRef||cardContext!==storedContext)st.put({referenceImage:referenceImage||null,cardContext:cardContext||null},'attachments');
-  const nextRecords=new Map(library.map(x=>[x.libraryId,x]));
-  for(const [id,rec] of nextRecords)if(storedRecords.get(id)!==rec)st.put(rec,'entry:'+id);
-  for(const id of storedRecords.keys())if(!nextRecords.has(id))st.delete('entry:'+id);
-  st.put([...nextRecords.keys()],'libraryIndex');
-  storedRecords=nextRecords;storedRef=referenceImage;storedContext=cardContext;attachmentWritten=true;
-  storageStatus('Saving locally…');
-  tx.oncomplete=()=>{if(seq===storageSeq)storageStatus('Saved on this device.')};
-  tx.onabort=tx.onerror=()=>{storedRecords=new Map();attachmentWritten=false;storageStatus('Local save failed. Export a Card or backup now.',true)};
-  return true;
- }catch(e){storedRecords=new Map();attachmentWritten=false;storageStatus('Local save failed. Export a Card or backup now.',true);return false}
+  st.put(job.native,'workspace');
+  if(!attachmentWritten||job.referenceImage!==storedRef||job.cardContext!==storedContext)st.put({referenceImage:job.referenceImage||null,cardContext:job.cardContext||null},'attachments');
+  for(const [id,rec] of job.records)if(storedRecords.get(id)!==rec)st.put(rec,'entry:'+id);
+  for(const id of storedRecords.keys())if(!job.records.has(id))st.delete('entry:'+id);
+  st.put([...job.records.keys()],'libraryIndex');
+  tx.oncomplete=()=>{storedRecords=job.records;storedRef=job.referenceImage;storedContext=job.cardContext;attachmentWritten=true;writeBusy=false;if(pendingWrite)flushStorage();else if(job.seq===storageSeq)storageStatus('Saved on this device.')};
+  tx.onabort=failed;
+  // A request error bubbles to the transaction and normally causes abort.
+  tx.onerror=()=>{};
+ }catch(e){failed()}
 }
 async function initializeStorage(){
  const layout=document.querySelector('.layout');if(layout)layout.inert=true;
  try{
-  storageDB=await openStorage();const records=await readStorage(storageDB);
+  storageDB=await openStorage();storageDB.onversionchange=()=>{storageDB?.close();storageDB=null;storageStatus('Local database changed in another tab. Export work and reload.',true)};const records=await readStorage(storageDB);
   if(records.has('workspace')){
    const native=records.get('workspace'),a=records.get('attachments')||{};
    const loaded=validate({...native,...(a.referenceImage?{referenceImage:a.referenceImage}:{}),...(a.cardContext?{cardContext:a.cardContext}:{})});
@@ -147,7 +154,7 @@ async function initializeStorage(){
  }catch(e){
   console.warn(e);
   if(storageDB){storageDB.close();storageDB=null;storageReady=true;storageStatus('Database could not be read. Existing data was not overwritten. Export current work before reloading.',true)}
-  else{storageFallback=!legacyReadError;storageReady=true;storageStatus(storageFallback?'IndexedDB unavailable; limited local storage. Export Cards regularly.':'Local library could not be read. Export current work.',true)}
+  else{storageFallback=!legacyReadError&&!window.indexedDB;storageReady=true;storageStatus(storageFallback?'IndexedDB unavailable; limited local storage. Export Cards regularly.':'Local database could not be opened. Existing data was not overwritten. Export current work.',true)}
   applySettings(state.editorSettings);render();
  }finally{if(layout)layout.inert=false}
 }
@@ -326,7 +333,7 @@ function renderLibrary(){
   }));r.append(actions);
   const more=e('div','oc-actions');more.append(button('Update','Replace saved blocks with current workspace',()=>{
    if(!confirm('Update '+c.name+' using current '+labels[c.kind]+'?'))return;
-   const i=library.findIndex(x=>x.libraryId===c.libraryId);if(i<0)return;const updated=snapshotPreset(state,c.kind,c.name,c.libraryId);if(c.kind==='subject'&&c.cardContext)updated.cardContext=c.cardContext;else delete updated.cardContext;library[i]=updated;renderLibrary();if(persist())status('Preset updated.');
+   const i=library.findIndex(x=>x.libraryId===c.libraryId);if(i<0)return;const updated=snapshotPreset(state,c.kind,c.name,c.libraryId);if(c.referenceImage)updated.referenceImage=c.referenceImage;if(c.kind==='subject'&&c.cardContext)updated.cardContext=c.cardContext;else delete updated.cardContext;library[i]=updated;renderLibrary();if(persist())status('Preset updated.');
   }),button('Clone','Duplicate saved preset',()=>{
    const name=prompt('Name for cloned preset:',(c.name||'OC')+' copy');if(!name?.trim())return;
    library.push({...clone(c),name:name.trim().slice(0,100),libraryId:newLibraryId()});renderLibrary();if(persist())status('Preset cloned.');
@@ -410,7 +417,7 @@ function catalogDisplay(title,value,group){
 function chooseCatalog(title,options,callback,current=''){
  const values=sortedCatalogOptions(options),dialog=e('dialog','catalogdialog'),heading=e('h2','',title);
  heading.id='catalog-heading';dialog.setAttribute('aria-labelledby',heading.id);dialog.append(heading);
- let q=e('input');q.type='search';q.autocomplete='off';q.value='';q.placeholder='Search or enter a custom value';q.setAttribute('aria-label','Search');
+ let q=e('input');q.type='search';q.maxLength=1000;q.autocomplete='off';q.value='';q.placeholder='Search or enter a custom value';q.setAttribute('aria-label','Search');
  let category=e('select');category.setAttribute('aria-label','Category');
  const groups=new Map(values.map(v=>[v,catalogGroup(title,v)]));let categories=sortedCatalogOptions([...new Set(groups.values())].filter(Boolean));
  for(let c of ['All',...categories]){let o=e('option','',c);o.value=c;category.append(o)}
@@ -474,7 +481,7 @@ function generateWardrobe(theme){
  state.outfit.items=out;
 }
 function randomize(t){if(!isCore())return;if(t==='outfit'){generateWardrobe($('wardTheme')?.value||state.outfit.theme||'casual');return}legacyRandomize(t)}
-function renderWardrobe(editor){let items=wardrobe();editor.append(e('div','hint','Choose a coordinated outfit or add individual garments. Advanced reveals material, fit, closure and other details.'));let tools=e('div','wardcontrols');let theme=e('select');theme.id='wardTheme';for(let t of ['casual','formal','outdoor','military','fantasy','scifi','any']){let o=e('option','',t);o.value=t;theme.append(o)}theme.value=state.outfit.theme||'casual';theme.onchange=()=>{state.outfit.theme=theme.value;persist()};tools.append(theme,button('⚄ Coordinated outfit','Randomize unlocked garments',()=>change(()=>generateWardrobe(theme.value))),button('+ Add garment','Browse garment catalog',()=>{let options=garments().filter(g=>compatibleSlot(g.slot));chooseCatalog('Add garment',options.map(g=>g.slot+' / '+g.type),v=>change(()=>{let a=options.find(g=>g.slot+' / '+g.type===v);items.push(a?item(a.type,a.slot):item(v))}))}));editor.append(tools);if(!items.length)editor.append(e('p','muted','No garments selected. Add a garment or generate an outfit.'));items.forEach((g,i)=>{let card=e('div','wardrow'),head=e('div','rowhead');head.append(e('strong','',g.type||'Custom garment'),e('span','muted',g.slot),button(g.locked?'🔒':'🔓','Toggle garment lock',()=>change(()=>g.locked=!g.locked)),button(g.essential?'★ Essential':'☆ Optional','Toggle export priority',()=>change(()=>g.essential=!g.essential)),button('↑','Move garment up',()=>change(()=>{if(i>0)[items[i-1],items[i]]=[items[i],items[i-1]]})),button('↓','Move garment down',()=>change(()=>{if(i<items.length-1)[items[i+1],items[i]]=[items[i],items[i+1]]})));let del=button('×','Remove garment',()=>change(()=>items.splice(i,1)));del.disabled=g.locked;head.append(del);card.append(head);let grid=e('div','fields');let record=garments().find(a=>a.type===g.type&&a.slot===g.slot);for(let [k,label,options] of [['type','Garment',garments().filter(a=>a.slot===g.slot).map(a=>a.type)],['slot','Layer / region',slotNames()],['color','Color',C?.colors||[]],['material','Material',record?.materials||[]],['fit','Fit',C?.fits||[]],['condition','Condition',C?.conditions||[]],['closure','Closure',C?.closures||[]],['detail','Details',[]]]){if(standard()&&!['type','color'].includes(k))continue;let box=e('div','field'),l=e('label','',label),line=e('div','fieldline'),input=e('input');input.value=g[k]||'';input.disabled=g.locked;input.placeholder='Omit / custom';input.onchange=()=>change(()=>g[k]=input.value.trim());input.autocomplete='off';line.append(input);if(options.length){appendCatalogControls(line,label,options,g.locked,()=>input.value,v=>change(()=>g[k]=v));let r=button('⚄','Randomize '+label,()=>change(()=>g[k]=pick(options)));r.disabled=g.locked;line.append(r)}box.append(l,line);grid.append(box)}card.append(grid);if(!compatibleSlot(g.slot))card.append(e('div','hint warn','Layer may not fit this anatomy; omitted from prompt.'));editor.append(card)})}
+function renderWardrobe(editor){let items=wardrobe();editor.append(e('div','hint','Choose a coordinated outfit or add individual garments. Advanced reveals material, fit, closure and other details.'));let tools=e('div','wardcontrols');let theme=e('select');theme.id='wardTheme';for(let t of ['casual','formal','outdoor','military','fantasy','scifi','any']){let o=e('option','',t);o.value=t;theme.append(o)}theme.value=state.outfit.theme||'casual';theme.onchange=()=>{state.outfit.theme=theme.value;persist()};tools.append(theme,button('⚄ Coordinated outfit','Randomize unlocked garments',()=>change(()=>generateWardrobe(theme.value))),button('+ Add garment','Browse garment catalog',()=>{let options=garments().filter(g=>compatibleSlot(g.slot));chooseCatalog('Add garment',options.map(g=>g.slot+' / '+g.type),v=>change(()=>{let a=options.find(g=>g.slot+' / '+g.type===v);items.push(a?item(a.type,a.slot):item(v.slice(0,300)))}))}));editor.append(tools);if(!items.length)editor.append(e('p','muted','No garments selected. Add a garment or generate an outfit.'));items.forEach((g,i)=>{let card=e('div','wardrow'),head=e('div','rowhead');head.append(e('strong','',g.type||'Custom garment'),e('span','muted',g.slot),button(g.locked?'🔒':'🔓','Toggle garment lock',()=>change(()=>g.locked=!g.locked)),button(g.essential?'★ Essential':'☆ Optional','Toggle export priority',()=>change(()=>g.essential=!g.essential)),button('↑','Move garment up',()=>change(()=>{if(i>0)[items[i-1],items[i]]=[items[i],items[i-1]]})),button('↓','Move garment down',()=>change(()=>{if(i<items.length-1)[items[i+1],items[i]]=[items[i],items[i+1]]})));let del=button('×','Remove garment',()=>change(()=>items.splice(i,1)));del.disabled=g.locked;head.append(del);card.append(head);let grid=e('div','fields');let record=garments().find(a=>a.type===g.type&&a.slot===g.slot);for(let [k,label,options] of [['type','Garment',garments().filter(a=>a.slot===g.slot).map(a=>a.type)],['slot','Layer / region',slotNames()],['color','Color',C?.colors||[]],['material','Material',record?.materials||[]],['fit','Fit',C?.fits||[]],['condition','Condition',C?.conditions||[]],['closure','Closure',C?.closures||[]],['detail','Details',[]]]){if(standard()&&!['type','color'].includes(k))continue;let box=e('div','field'),l=e('label','',label),line=e('div','fieldline'),input=e('input');input.value=g[k]||'';input.maxLength=300;input.disabled=g.locked;input.placeholder='Omit / custom';input.onchange=()=>change(()=>g[k]=input.value.trim());input.autocomplete='off';line.append(input);if(options.length){appendCatalogControls(line,label,options,g.locked,()=>input.value,v=>change(()=>g[k]=v.slice(0,300)));let r=button('⚄','Randomize '+label,()=>change(()=>g[k]=pick(options)));r.disabled=g.locked;line.append(r)}box.append(l,line);grid.append(box)}card.append(grid);if(!compatibleSlot(g.slot))card.append(e('div','hint warn','Layer may not fit this anatomy; omitted from prompt.'));editor.append(card)})}
 function wardWarnings(){let a=wardrobe().filter(g=>g.type),w=[];let slots=a.map(g=>g.slot);if(slots.includes('full')&&(slots.includes('top')||slots.includes('bottom')))w.push('Full-body garment and separates overlap; verify intended layering.');for(let s of ['feet','full','top','bottom','head'])if(slots.filter(x=>x===s).length>1)w.push('Multiple '+s+' garments; check intentional overlap.');if(a.some(g=>!compatibleSlot(g.slot)))w.push('Some garments are incompatible with this body plan.');if(/eyes (?:gently )?closed/.test(state.pose.gaze||'')&&/curious|surpris|startled|wide-eyed/.test(state.pose.expression||''))w.push('Closed eyes and selected expression may conflict.');if(/side profile|turned away|back view/.test(state.pose.orientation||'')&&/looking at viewer|direct gaze/.test(state.pose.gaze||''))w.push('Check head orientation for viewer-directed gaze.');return w}
 function fullPrompt(){const syntax=$('syntax').value;return compileCharacter('subject',syntax==='json'?'krea':syntax,'optimized').text}
 
