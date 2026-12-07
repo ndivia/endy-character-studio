@@ -27,6 +27,49 @@ const faces={
  'oblong':'M64 12 C39 12 30 29 30 48 L30 82 Q32 114 64 116 Q96 114 98 82 L98 48 C98 29 89 12 64 12Z'};
 const features=path('M39 59 Q46 54 53 59 M75 59 Q82 54 89 59','none',ink,2.2)+circ(46,60,2.2,ink)+circ(82,60,2.2,ink)+path('M64 61 L60 75 L66 75 M54 88 Q64 91 74 88','none','#856556',1.8);
 for(const [n,d] of Object.entries(faces))add('phys.face',n,path(d,skin)+features);
+
+// Additional face shapes: distinct outlines, neutral expression and identical palette.
+// Widths are schematic, not anatomical measurements.
+const faceVariants=[
+ ['angular',27,31,37,29,13,16,112,0.12],
+ ['long oval',24,32,34,25,9,10,118,0.95],
+ ['short oval',29,35,38,28,12,23,105,0.95],
+ ['triangular',21,26,34,43,22,18,110,0.25],
+ ['inverted triangular',35,42,36,19,5,18,112,0.25],
+ ['rectangular',28,34,34,33,22,11,117,0.18],
+ ['soft square',30,37,38,35,23,17,110,0.76],
+ ['high cheekbones',27,32,42,24,10,16,112,0.60,55],
+ ['prominent cheekbones',27,32,45,24,11,16,112,0.25,66],
+ ['defined jawline',28,34,37,36,19,16,112,0.12],
+ ['rounded jawline',28,35,38,33,17,17,110,0.98],
+ ['tapered jawline',29,36,39,19,7,17,114,0.80],
+ ['wide face',35,43,46,34,16,20,110,0.9],
+ ['narrow face',21,26,28,20,9,14,114,0.9],
+ ['delicate facial features',25,31,34,23,8,17,111,0.95],
+ ['strong facial features',29,37,42,36,18,15,113,0.25],
+ ['full cheeks',27,34,44,37,15,18,110,0.95,75],
+ ['hollow cheeks',28,34,41,23,12,15,113,0.45,57]
+];
+function faceOutline(row){
+ const [n,f,t,c,j,k,top,bottom,soft,cheekY=64]=row;
+ const jawY=bottom-23,chinY=bottom-4;
+ const pts=[[0,top],[f,top+7],[t,top+27],[c,cheekY],[j,jawY],[k,chinY],[0,bottom],[-k,chinY],[-j,jawY],[-c,cheekY],[-t,top+27],[-f,top+7]].map(([x,y])=>[64+x,y]);
+ // Closed, symmetric curve. A smaller smoothing coefficient gives angular landmarks.
+ const d='M '+pts[0].join(' ')+pts.map((p,i)=>{
+  const before=pts[(i+pts.length-1)%pts.length],next=pts[(i+1)%pts.length],after=pts[(i+2)%pts.length],a=soft/6;
+  return ' C '+[p[0]+(next[0]-before[0])*a,p[1]+(next[1]-before[1])*a,next[0]-(after[0]-p[0])*a,next[1]-(after[1]-p[1])*a,...next].join(' ');
+ }).join('')+' Z';
+ return d;
+}
+for(const row of faceVariants){
+ const n=row[0];let f=features;
+ if(n==='delicate facial features')f=path('M41 59 Q46 56 51 59 M77 59 Q82 56 87 59','none',ink,1.7)+circ(46,60,1.8,ink)+circ(82,60,1.8,ink)+path('M64 64 L62 73 L65 73 M58 88 Q64 90 70 88','none','#856556',1.35);
+ if(n==='strong facial features')f=path('M37 53 L52 54 M76 54 L91 53 M38 60 Q46 55 54 60 M74 60 Q82 55 90 60','none',ink,2.4)+circ(46,60,2.5,ink)+circ(82,60,2.5,ink)+path('M64 61 L58 76 L69 76 M51 88 Q64 92 77 88','none','#856556',2.2);
+ if(n==='high cheekbones'||n==='prominent cheekbones')f+=path(n==='high cheekbones'?'M30 66 Q36 62 43 64 M85 64 Q92 62 98 66':'M26 70 Q34 64 43 68 M85 68 Q94 64 102 70','none','#b58c78',1.8);
+ if(n==='hollow cheeks')f+=path('M32 73 Q39 80 38 87 M96 73 Q89 80 90 87','none','#a27e6a',1.7);
+ add('phys.face',n,path(faceOutline(row),skin)+f);
+}
+
 const base=path('M52 93 L52 107 L40 114 L88 114 L76 107 L76 93',skin)+path('M64 24 C44 24 35 40 36 60 C36 83 48 98 64 99 C80 98 92 83 92 60 C93 40 84 24 64 24Z',skin)+path('M44 60 Q49 57 54 60 M74 60 Q79 57 84 60 M59 80 Q64 82 69 80','none',ink,1.7);
 const hairs={
  'low ponytail':['M81 69 Q108 76 103 99 Q100 116 84 119 Q93 104 86 91Z','M35 64 Q24 46 37 26 Q56 8 79 20 Q101 28 94 63 L88 48 Q65 45 56 33 Q47 53 35 64Z'],
@@ -43,6 +86,53 @@ for(const [n,sw,wa,hi,th,calf,arm,chest] of [['slender',14,9,12,7,4.4,4,12],['sl
  const head=path('M55.5 12 Q55.5 5 64 5 Q72.5 5 72.5 12 L72 18 Q70 25 64 26 Q58 25 56 18 Z',skin,ink,1.5);
  add('phys.build',n,left+'<g transform="translate(128 0) scale(-1 1)">'+left+'</g>'+trousers+torso+head);
 }
+
+// Full-body reference silhouettes. Same neutral outfit and pose;
+// only relative widths, head/body scale and leg proportions vary.
+const bodyVariants=[
+ // name, shoulder, waist, hip, thigh, calf, arm, chest, leg proportion, head scale
+ ['athletic',21,12,16,9,5.8,6,18,1,1],
+ ['petite',13,10,13,7.2,4.6,4.1,12,0.95,1.12],
+ ['lean',16,10,13,7.5,4.6,4.2,14,1.04,1],
+ ['lanky',15,9,12,6.8,3.8,3.7,12,1.16,0.91],
+ ['wiry',17,10,13,7.3,4.7,4.8,14,1.05,0.95],
+ ['long-limbed',17,11,14,7.9,5,4.6,15,1.19,0.96],
+ ['short and compact',19,14,17,9.5,6.4,6,17,0.83,1.12],
+ ['stout',23,23,23,12.5,7.3,7.4,23,0.93,1.04],
+ ['heavyset',25,25,26,14.4,8.5,8.7,25,0.98,1.04],
+ ['plus-size',26,28,29,16,9.4,9.3,27,0.98,1.04],
+ ['soft curvy',18,15,23,12,6.5,5.8,19,1,1],
+ ['hourglass figure',22,11,22,11.3,6.2,5.2,21,1,1],
+ ['pear-shaped figure',15,11,25,12.6,6.4,4.8,15,1,1],
+ ['rectangular figure',18,16,18,9.7,5.6,5.1,17,1,1],
+ ['inverted triangle figure',26,13,13,7.8,4.8,6.1,22,1,1],
+ ['broad-shouldered athletic',27,13,17,9.5,6.2,6.8,22,1.02,1],
+ ['powerfully built',27,20,22,12.5,8,9,25,0.96,1.02],
+ ['bodybuilder physique',29,12,18,13,8,10,26,0.99,0.96],
+ ["runner's physique",17,10,14,8.4,5.4,4.5,15,1.13,0.96],
+ ["swimmer's physique",25,12,15,8.6,5.3,6.4,22,1.09,0.96],
+ ["dancer's physique",16,10,15,8,5.4,4.3,14,1.12,0.96],
+ ['lean muscular',22,11,15,9.2,6,6.9,20,1.05,0.98],
+ ['strong compact build',24,17,20,11.5,7.4,7.6,23,0.87,1.08],
+ ['wide-hipped',19,14,25,12.2,6.5,5.5,18,1,1],
+ ['narrow-hipped',19,13,12,7.5,4.9,5.1,17,1,1],
+ ['balanced proportions',19,13,18,9.5,5.9,5.2,18,1,1],
+ ['full-figured',22,20,26,14,7.5,7.3,24,0.99,1.04]
+];
+function bodyFigure(row){
+ const [name,sw,wa,hi,th,calf,arm,chest,leg,headScale]=row;
+ const top=30,hip=66-(leg-1)*32,knee=hip+(121-hip)*0.49,waist=top+(hip-top)*0.63;
+ const shoulder=Math.max(sw,chest-1),elbow=top+(hip-top)*0.58,hand=hip+8;
+ const x=64,outer=Math.min(56,shoulder+8+arm/2),headTop=6,headBottom=25,headW=8.5*headScale;
+ const P=(a)=>a.join(' ');
+ const left=path(P(['M',x-shoulder+2,top,'Q',x-shoulder-5,top-1,x-shoulder-7,top+9,'Q',x-outer,elbow,x-outer+1,elbow+5,'L',x-outer+1,hand-3,'Q',x-outer+3,hand+3,x-outer+7,hand,'L',x-outer+arm+5,elbow+4,'Q',x-shoulder+arm/2,elbow-3,x-shoulder+arm/2+2,top+6,'Z']),shirt,ink,1.35);
+ const pantsPath=path(P(['M',x-hi,hip-3,'Q',x-hi-1,hip+5,x-th-5,knee,'Q',x-calf-6,knee+10,x-calf-5,115,'L',x-calf-9,119,'Q',x-calf-10,121,x-calf-5,122,'L',59,122,'Q',61,120,60,116,'L',61,knee+8,'Q',63,hip+16,64,hip+11,'Q',65,hip+16,67,knee+8,'L',68,116,'Q',67,120,69,122,'L',x+calf+5,122,'Q',x+calf+10,121,x+calf+9,119,'L',x+calf+5,115,'Q',x+calf+6,knee+10,x+th+5,knee,'Q',x+hi+1,hip+5,x+hi,hip-3,'Z']),pants,ink,1.5);
+ const torso=path(P(['M',59,22,'L',59,26,'Q',x-shoulder+6,27,x-shoulder,top+1,'Q',x-chest-1,top+10,x-chest,top+14,'Q',x-wa-1,waist-3,x-wa,waist,'Q',x-hi+2,hip-5,x-hi,hip,'Q',64,hip+3,x+hi,hip,'Q',x+hi-2,hip-5,x+wa,waist,'Q',x+wa+1,waist-3,x+chest,top+14,'Q',x+chest+1,top+10,x+shoulder,top+1,'Q',x+shoulder-6,27,69,26,'L',69,22,'Z']),shirt,ink,1.5);
+ const head=path(P(['M',x-headW,12,'Q',x-headW,headTop,x,headTop,'Q',x+headW,headTop,x+headW,12,'L',x+headW-0.7,18,'Q',x+headW-2,headBottom,x,headBottom+1,'Q',x-headW+2,headBottom,x-headW+0.7,18,'Z']),skin,ink,1.5);
+ return left+'<g transform="translate(128 0) scale(-1 1)">'+left+'</g>'+pantsPath+torso+head;
+}
+for(const row of bodyVariants)add('phys.build',row[0],bodyFigure(row));
+
 const poses={
  'standing':[[64,29],[64,56],[64,80],[48,41],[46,63],[45,82],[80,41],[82,63],[83,82],[56,82],[55,103],[54,121],[72,82],[73,103],[74,121]],
  'sitting':[[64,30],[64,55],[64,77],[47,42],[40,62],[54,71],[81,42],[88,62],[74,71],[57,77],[37,90],[37,119],[71,77],[91,90],[91,119]],
@@ -83,5 +173,5 @@ function preview(field,value){
  const colors=swatches(field,value);
  return colors?{kind:'swatch',colors}:null;
 }
-root.ENDY_FLAT_ATLAS=Object.freeze({version:'0.4.1',preview,swatches,illustrationCount:assets.size});
+root.ENDY_FLAT_ATLAS=Object.freeze({version:'0.4.2',preview,swatches,illustrationCount:assets.size});
 })(window);
