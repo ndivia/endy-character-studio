@@ -82,12 +82,10 @@ export async function runPhase01Tests(section,env={}) {
  t=await session();t.clock.advance(30000);check(t.state().state==='Disconnected','handshake timeout');t.cleanup();
  t=await session({dropResponse:true});await t.connect();t.ready();const unknown=t.adapter.send();await flush();
  check(t.count()===1&&eq(t.composition().character.subject01.nativeSection,section),'remote committed despite lost ack');
- // In Node use the real core timer; injected test environment can drive it.
- if(env.expire)env.expire();else await new Promise(r=>setTimeout(r,40));
- // The core defaults to 10 seconds for specialist requests. In test env a short
- // timer is injected into the unchanged core, never into production transport.
- if(env.expire){check(await unknown===false,'timeout not success');check(t.state().state==='Disconnected'&&!t.state().canSend,'timeout disables send');check(t.state().note.includes('Check Image Studio'),'unknown outcome explicit');check(t.sent.filter(m=>m.action==='contribution.apply').length===1,'no auto retry')}
- else {t.adapter.dispose();await unknown;}
+ // The unchanged shared core uses a 10-second timeout. In Node wait for it;
+ // in simulated environments an injected scheduler may expire it deterministically.
+ if(env.expire)env.expire();
+ check(await unknown===false,'timeout not success');check(t.state().state==='Disconnected'&&!t.state().canSend,'timeout disables send');check(t.state().note.includes('Check Image Studio'),'unknown outcome explicit');check(t.sent.filter(m=>m.action==='contribution.apply').length===1,'no auto retry');
  t.cleanup();
  return count;
 }
