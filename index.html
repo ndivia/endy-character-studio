@@ -698,7 +698,7 @@ const send=document.getElementById('sendImageStudio'),status=document.getElement
 try{
  const {startCharacterBridge}=await import('./bridge/character-adapter.mjs');
  const source=window.ENDY_CHARACTER_BRIDGE_SOURCE;
- const adapter=startCharacterBridge({getNativeSection:source.getNativeSection,isReady:source.isReady,onState:s=>{status.textContent=s.state;note.textContent=s.note?' · '+s.note:'';send.disabled=!s.canSend;}});
+ const adapter=startCharacterBridge({getNativeSection:source.getNativeSection,isReady:source.isReady,onState:s=>{const message=s.note?' · '+s.note:'';if(status.textContent!==s.state)status.textContent=s.state;if(note.textContent!==message)note.textContent=message;if(send.disabled===s.canSend)send.disabled=!s.canSend;}});
  send.onclick=()=>{void adapter.send()};
 }catch{
  send.disabled=true;status.textContent=new URLSearchParams(location.search).has('parentOrigin')?'Disconnected':'Standalone';note.textContent=' · Manual Card export available.';
