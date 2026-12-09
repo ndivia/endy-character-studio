@@ -46,7 +46,9 @@ test('default clock preserves the browser receiver for all timer calls', async t
  const calls=new Set();
  try{
   for(const name of names)globalThis[name]=function(...args){
-   assert.equal(this,globalThis,name+' requires the browser global receiver');
+   // Browser timer functions allow bare calls as well as a global receiver.
+   // Reject only a foreign receiver (the original adapter clock object).
+   assert.ok(this===undefined||this===globalThis,name+' requires a bare call or global receiver');
    calls.add(name);
    return Reflect.apply(originals[name],globalThis,args);
   };
