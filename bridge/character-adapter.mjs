@@ -30,7 +30,7 @@ export function prepareContribution(nativeSection){
  assertJSON(payload,{maxBytes:1024*1024});
  return payload;
 }
-export function startCharacterBridge({windowRef=window,allowedOrigins=IMAGE_ORIGINS,getNativeSection,isReady=()=>true,onState=()=>{},handshakeTimeout=30000,pollMs=500,clock={setInterval,clearInterval,setTimeout,clearTimeout}}){
+export function startCharacterBridge({windowRef=window,allowedOrigins=IMAGE_ORIGINS,getNativeSection,isReady=()=>true,onState=()=>{},handshakeTimeout=30000,pollMs=500,clock={setInterval:globalThis.setInterval.bind(globalThis),clearInterval:globalThis.clearInterval.bind(globalThis),setTimeout:globalThis.setTimeout.bind(globalThis),clearTimeout:globalThis.clearTimeout.bind(globalThis)}}){
  let bridge=null,peer=null,poll=null,deadline=null,phase='standalone',note='',busy=false,disposed=false;
  function publish(){onState({state:STATUS[phase],canSend:!disposed&&!busy&&bridge?.state==='ready'&&bridge.capabilities.includes(CAPABILITY)&&isReady(),note});}
  function setPhase(next,message=''){phase=next;note=message;publish();}

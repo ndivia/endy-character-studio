@@ -39,3 +39,26 @@ test('nominal and foreign origins fail closed before bootstrap',async t=>{
 test('duplicate origin and malformed launch ID fail closed',async t=>{
  for(const suffix of ['&parentOrigin='+encodeURIComponent(imageOrigin),'&bridgeLaunchId=bad']){const x=pair(t,{query:'?parentOrigin='+encodeURIComponent(imageOrigin)+suffix});await tick();assert.equal(x.states.at(-1).state,'Disconnected');assert.equal(x.messages.length,0);}
 });
+
+test('default clock preserves the browser receiver for all timer calls', async t=>{
+ const names=['setInterval','clearInterval','setTimeout','clearTimeout'];
+ const originals=Object.fromEntries(names.map(name=>[name,globalThis[name]]));
+ const calls=new Set();
+ try{
+  for(const name of names)globalThis[name]=function(...args){
+   assert.equal(this,globalThis,name+' requires the browser global receiver');
+   calls.add(name);
+   return Reflect.apply(originals[name],globalThis,args);
+  };
+  const x=pair(t);
+  await tick();
+  await x.connection();
+  x.adapter.refresh();
+  assert.equal(x.states.at(-1).state,'Connected');
+  assert.equal(await x.adapter.send(),true);
+  x.adapter.dispose();
+  assert.deepEqual([...calls].sort(),names.sort());
+ }finally{
+  for(const name of names)globalThis[name]=originals[name];
+ }
+});
