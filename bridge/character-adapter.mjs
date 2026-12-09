@@ -1,11 +1,11 @@
 import {createBridge} from './vendor/bridge.mjs';
 import {createWindowTransport} from './vendor/transport.mjs';
 import {validateNativeSection,assertJSON} from './vendor/validation.mjs';
+import {readLaunchContext,announceEditorReady} from './vendor/integration.mjs';
 
-// Deployment allowlist, NOT derived from parentOrigin. Confirm the effective
-// Perchance frame origin before real-data testing; add it here after review.
-// The nominal top-level origin is not assumed to be the effective frame origin.
-export const IMAGE_ORIGINS=Object.freeze(['https://perchance.org']);
+// Staging only: exact Image Test Lab effective origin, confirmed 2026-12-09.
+// Never trust the nominal Perchance origin or an arbitrary parentOrigin query.
+export const IMAGE_ORIGINS=Object.freeze(['https://fa641990471272beda922a167a7d369f.perchance.org']);
 const LOOPBACK_ORIGINS=Object.freeze(['http://localhost:8000','http://127.0.0.1:8000']);
 const CAPABILITY='contribution.apply';
 const PROFILES=['perchance','illustrious','krea','flux'];
@@ -13,7 +13,7 @@ const STATUS={standalone:'Standalone',connecting:'Connecting',connected:'Connect
 function safeNote(code){
  switch(code){
  case 'SIZE_LIMIT':return 'Character is too large for this Bridge version. Export the complete ENDY Card instead.';
- case 'TIMEOUT_UNKNOWN_OUTCOME':case 'DISCONNECTED':return 'No final confirmation. Check Image Studio before sending again. Your character is unchanged.';
+ case 'TIMEOUT_UNKNOWN_OUTCOME':case 'DISCONNECTED_UNKNOWN_OUTCOME':case 'DISCONNECTED':return 'No final confirmation. Check Image Studio before sending again. Your character is unchanged.';
  case 'SLOT_FULL':return 'No free Character field. Your character is unchanged.';
  case 'PERMISSION_DENIED':return 'Image Studio declined the transfer. Your character is unchanged.';
  case 'BUSY':return 'Image Studio is busy. Your character is unchanged.';
@@ -63,26 +63,29 @@ export function startCharacterBridge({windowRef=window,allowedOrigins=IMAGE_ORIG
   }catch(err){
    if(disposed)return false;
    busy=false;const code=err?.message;
-   if(bridge.state==='closed'||peer?.closed||code==='TIMEOUT_UNKNOWN_OUTCOME'||code==='DISCONNECTED')stop(safeNote(code));
+   if(bridge.state==='closed'||peer?.closed||code==='TIMEOUT_UNKNOWN_OUTCOME'||code==='DISCONNECTED_UNKNOWN_OUTCOME'||code==='DISCONNECTED')stop(safeNote(code));
    else setPhase('connected',safeNote(code));
   }
   return false;
  }
  function dispose(){if(disposed)return;disposed=true;windowRef.removeEventListener('pagehide',dispose);if(deadline!==null)clock.clearTimeout(deadline);if(poll!==null)clock.clearInterval(poll);bridge?.close();busy=false;phase='disconnected';publish();}
- const origin=new URLSearchParams(windowRef.location.search).get('parentOrigin');
- if(!origin){publish();return {send,dispose,refresh}}
  try{
   peer=windowRef.opener;
   // Loopback exceptions apply only to an isolated local development server.
   const localLab=LOOPBACK_ORIGINS.includes(windowRef.location.origin);
-  const allowLocalhost=localLab&&LOOPBACK_ORIGINS.includes(origin);
-  if(!peer||peer.closed||(!allowedOrigins.includes(origin)&&!allowLocalhost))throw Error('UNAUTHORIZED_PEER');
-  const raw=createWindowTransport({localWindow:windowRef,peerWindow:peer,peerOrigin:origin,allowLocalhost});
-  bridge=createBridge({transport:raw,local:'character',peer:'image',initiator:false,capabilities:[CAPABILITY],handshakeTimeout,onContribution(){throw Error('UNEXPECTED_DESTINATION')}});
+  const trusted=localLab?[...allowedOrigins,...LOOPBACK_ORIGINS]:allowedOrigins;
+  const url=windowRef.location.href??(windowRef.location.origin+'/'+windowRef.location.search);
+  const ctx=readLaunchContext({url,imageOrigins:trusted,opener:peer,allowLocalhost:localLab});
+  if(!ctx){publish();return {send,dispose,refresh}}
+  if(peer.closed)throw Error('UNAUTHORIZED_PEER');
+  const raw=createWindowTransport({localWindow:windowRef,peerWindow:peer,peerOrigin:ctx.parentOrigin,allowLocalhost:localLab});
+  bridge=createBridge({transport:raw,local:'character',peer:'image',initiator:false,capabilities:[CAPABILITY,'session.close'],handshakeTimeout,onContribution(){throw Error('UNEXPECTED_DESTINATION')}});
   setPhase('connecting','Waiting for Image Studio.');
   poll=clock.setInterval(refresh,pollMs);
   deadline=clock.setTimeout(()=>{if(bridge.state==='ready')refresh();else stop('Connection timed out. Reopen from Image Studio or export a Card.');},handshakeTimeout);
   windowRef.addEventListener('pagehide',dispose,{once:true});
+  // Announce only after the actual responder is installed. No native data is sent here.
+  if(ctx.launchId)announceEditorReady({transport:raw,editor:'character',launchId:ctx.launchId});
  }catch{stop('Connection unavailable. Open from an authorized Image Studio or export a Card.')}
  return {send,dispose,refresh};
 }
