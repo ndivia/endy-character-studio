@@ -6,6 +6,7 @@ import {createWindowTransport} from '../bridge/vendor/transport.mjs';
 import {listenForEditorReady} from '../bridge/vendor/integration.mjs';
 import {startCharacterBridge,IMAGE_ORIGINS} from '../bridge/character-adapter.mjs';
 const imageOrigin='https://fa641990471272beda922a167a7d369f.perchance.org',editorOrigin='https://character-stage.example.org';
+const officialImageOrigin='https://3dafbbb85bce714e59299643c4bc58e7.perchance.org';
 const launchId='11111111-1111-4111-8111-111111111111';
 const section=JSON.parse(await readFile(new URL('./fixtures/character-native-phase01.json',import.meta.url),'utf8'));
 const tick=()=>new Promise(r=>setImmediate(r));
@@ -25,8 +26,11 @@ function pair(t,{origin=imageOrigin,query,caps=['contribution.apply','session.cl
  t.after(()=>{off();adapter.dispose();host.close()});
  return {host,adapter,messages,states,connection:()=>connection,applied:()=>applied,builds:()=>builds,received:()=>received};
 }
-test('exact staging origin only; automatic bootstrap then explicit real native send',async t=>{
- assert.deepEqual(IMAGE_ORIGINS,[imageOrigin]);const x=pair(t);await tick();await x.connection();x.adapter.refresh();assert.equal(x.host.state,'ready');assert.deepEqual(x.host.capabilities,['contribution.apply','session.close']);assert.equal(x.states.at(-1).canSend,true);assert.equal(x.builds(),0);assert.equal(x.applied(),0);
+test('only the two confirmed Image origins are authorized',()=>{
+ assert.deepEqual(IMAGE_ORIGINS,[imageOrigin,officialImageOrigin]);
+});
+for(const origin of [imageOrigin,officialImageOrigin])test('automatic bootstrap then explicit real native send: '+origin,async t=>{
+ const x=pair(t,{origin});await tick();await x.connection();x.adapter.refresh();assert.equal(x.host.state,'ready');assert.deepEqual(x.host.capabilities,['contribution.apply','session.close']);assert.equal(x.states.at(-1).canSend,true);assert.equal(x.builds(),0);assert.equal(x.applied(),0);
  assert.equal(await x.adapter.send(),true);assert.deepEqual(x.received(),section);assert.equal(x.applied(),1);assert.equal(x.states.at(-1).state,'Applied');
  x.host.close();await tick();x.adapter.refresh();assert.equal(x.states.at(-1).state,'Disconnected');assert.equal(await x.adapter.send(),false);
 });
