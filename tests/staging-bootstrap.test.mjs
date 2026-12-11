@@ -13,12 +13,12 @@ const tick=()=>new Promise(r=>setImmediate(r));
 function win(origin,search=''){
  const e=new Map();return {location:{origin,search,href:origin+'/'+search},opener:null,addEventListener(k,f){if(!e.has(k))e.set(k,new Set());e.get(k).add(f)},removeEventListener(k,f){e.get(k)?.delete(f)},emit(k,v){for(const f of [...(e.get(k)??[])])f(v)}};
 }
-function pair(t,{origin=imageOrigin,query,caps=['contribution.apply','session.close'],auto=true}={}){
+function pair(t,{origin=imageOrigin,query,caps=['contribution.apply','session.close'],auto=true,embedded=false}={}){
  const image=win(origin),editor=win(editorOrigin,query??('?parentOrigin='+encodeURIComponent(origin)+(auto?'&bridgeLaunchId='+launchId:'')));
  const messages=[],states=[];let applied=0,builds=0,received,connection;
  const ip={closed:false,postMessage(data,target){assert.equal(target,origin);messages.push(structuredClone(data));queueMicrotask(()=>image.emit('message',{source:cp,origin:editorOrigin,data:structuredClone(data)}));}};
  const cp={closed:false,postMessage(data,target){assert.equal(target,editorOrigin);queueMicrotask(()=>editor.emit('message',{source:ip,origin,data:structuredClone(data)}));}};
- editor.opener=ip;
+ if(embedded){editor.parent=ip;editor.opener=null;}else editor.opener=ip;
  const transport=createWindowTransport({localWindow:image,peerWindow:cp,peerOrigin:editorOrigin});
  const host=createBridge({transport,local:'image',peer:'character',initiator:true,capabilities:caps,handshakeTimeout:1000,requestTimeout:1000,onContribution(m){received=m.payload.nativeSection;applied++;return {status:'applied'};}});
  const off=listenForEditorReady({transport,editor:'character',launchId,onReady(){connection=host.connect();}});
@@ -33,6 +33,17 @@ for(const origin of [imageOrigin,officialImageOrigin])test('automatic bootstrap 
  const x=pair(t,{origin});await tick();await x.connection();x.adapter.refresh();assert.equal(x.host.state,'ready');assert.deepEqual(x.host.capabilities,['contribution.apply','session.close']);assert.equal(x.states.at(-1).canSend,true);assert.equal(x.builds(),0);assert.equal(x.applied(),0);
  assert.equal(await x.adapter.send(),true);assert.deepEqual(x.received(),section);assert.equal(x.applied(),1);assert.equal(x.states.at(-1).state,'Applied');
  x.host.close();await tick();x.adapter.refresh();assert.equal(x.states.at(-1).state,'Disconnected');assert.equal(await x.adapter.send(),false);
+});
+test('embedded picker uses the exact trusted parent and closes only after applied',async t=>{
+ const x=pair(t,{origin:officialImageOrigin,embedded:true,query:'?view=picker&parentOrigin='+encodeURIComponent(officialImageOrigin)+'&bridgeLaunchId='+launchId});
+ await tick();await x.connection();x.adapter.refresh();assert.equal(await x.adapter.send(),true);assert.equal(x.applied(),1);assert.deepEqual(x.received(),section);
+ x.adapter.dispose();await tick();assert.equal(x.host.state,'closed');
+});
+test('embedded picker rejects foreign parent and missing launch ID',async t=>{
+ for(const [origin,launch] of [['https://other.perchance.org',true],[officialImageOrigin,false]]){
+  const x=pair(t,{origin,embedded:true,query:'?view=picker&parentOrigin='+encodeURIComponent(origin)+(launch?'&bridgeLaunchId='+launchId:'')});
+  await tick();assert.equal(x.messages.length,0);assert.equal(await x.adapter.send(),false);assert.equal(x.applied(),0);
+ }
 });
 test('legacy launch without launch ID uses manual handshake',async t=>{
  const x=pair(t,{auto:false,caps:['contribution.apply']});await tick();assert.equal(x.host.state,'idle');assert.equal(x.messages.length,0);await x.host.connect();x.adapter.refresh();assert.equal(await x.adapter.send(),true);assert.deepEqual(x.host.capabilities,['contribution.apply']);

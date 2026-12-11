@@ -98,6 +98,9 @@ body.picker-mode .layout,body.picker-mode .endy-studio-header,body.picker-mode .
 #ocPickerList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:8px;margin-top:12px}
 #ocPickerList button{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-height:44px;text-align:left;overflow-wrap:anywhere;min-width:0}
 #ocPickerList img{width:100%;height:auto;max-height:160px;aspect-ratio:4/3;object-fit:contain}
+body.picker-embedded #ocPicker{max-width:none;margin:0;padding:4px;background:transparent;border:0;box-shadow:none}
+body.picker-embedded #ocPicker>.split{display:none!important}
+body.picker-embedded #ocPickerSearch{width:100%;min-width:0}
 
 /* Three-page modular trial, no new palette. */
 .builder-nav{margin-bottom:10px}.builder-nav button{min-height:44px}
@@ -256,8 +259,9 @@ function blank(f='human'){let x=families[f];return {schemaVersion:'0.2.0',name:'
 
 let selectedCustom=null,dragCustom=null;const customOpen=new Set();let state=blank(),library=[];
 const pickerMode=new URLSearchParams(location.search).get('view')==='picker';
+const embeddedPicker=pickerMode&&window.parent!==window&&new URLSearchParams(location.search).has('bridgeLaunchId');
 let pickerLibraryReady=false,pickerConnectionReady=false,pickerBusy=false,pickerFinished=false,pickerSelected=null,pickerSend=null;
-if(pickerMode){document.body.classList.add('picker-mode');$('ocPicker').hidden=false;document.title='ENDY · Character Library';}
+if(pickerMode){document.body.classList.add('picker-mode');if(embeddedPicker)document.body.classList.add('picker-embedded');$('ocPicker').hidden=false;document.title='ENDY · Character Library';}
 function pickerStatus(message){$('ocPickerStatus').textContent=message;}
 function pickerButtons(){for(const b of $('ocPickerList').querySelectorAll('button'))b.disabled=!pickerConnectionReady||pickerBusy||pickerFinished;}
 function renderPicker(){
@@ -266,7 +270,7 @@ function renderPicker(){
  if(!records.length){$('ocPickerSearch').hidden=true;pickerStatus('No saved characters in this library.');return;}
  $('ocPickerSearch').hidden=false;const q=$('ocPickerSearch').value.trim().toLowerCase();
  const found=records.filter(c=>(c.name||'').toLowerCase().includes(q)).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
- for(const c of found){const b=e('button','');b.type='button';if(c.referenceImage)b.append(referenceElement(c.referenceImage,c.name));b.append(e('strong','',c.name||'Unnamed character'));b.onclick=async()=>{if(!pickerConnectionReady||pickerBusy||pickerFinished||!pickerSend)return;pickerSelected=c;pickerBusy=true;pickerButtons();pickerStatus('Sending '+(c.name||'character')+'…');try{const ok=await pickerSend();if(ok){pickerFinished=true;pickerStatus('Character added. You can close this tab.');window.close();}}finally{pickerBusy=false;pickerSelected=null;pickerButtons();}};box.append(b);}
+ for(const c of found){const b=e('button','');b.type='button';if(c.referenceImage)b.append(referenceElement(c.referenceImage,c.name));b.append(e('strong','',c.name||'Unnamed character'));b.onclick=async()=>{if(!pickerConnectionReady||pickerBusy||pickerFinished||!pickerSend)return;pickerSelected=c;pickerBusy=true;pickerButtons();pickerStatus('Sending '+(c.name||'character')+'…');try{const ok=await pickerSend();if(ok){pickerFinished=true;pickerStatus(embeddedPicker?'Character added.':'Character added. You can close this tab.');if(!embeddedPicker)window.close();}}finally{pickerBusy=false;pickerSelected=null;pickerButtons();}};box.append(b);}
  if(!found.length)box.append(e('p','muted','No matching characters.'));
  pickerButtons();if(!pickerBusy&&!pickerFinished)pickerStatus(pickerConnectionReady?records.length+' saved characters · select one.':'Connecting to Image…');
 }
@@ -1026,7 +1030,7 @@ try{
  const source=window.ENDY_CHARACTER_BRIDGE_SOURCE;
  const adapter=startCharacterBridge({getNativeSection:source.getNativeSection,isReady:source.isReady,onState:s=>{const message=s.note?' · '+s.note:'';if(status.textContent!==s.state)status.textContent=s.state;if(note.textContent!==message)note.textContent=message;if(send.disabled===s.canSend)send.disabled=!s.canSend;if(source.picker)source.onPickerState(s);}});
  send.onclick=()=>{void adapter.send()};
- if(source.picker)source.bindPicker(()=>adapter.send());
+ if(source.picker)source.bindPicker(async()=>{const applied=await adapter.send();if(applied&&window.parent!==window&&new URLSearchParams(location.search).has('bridgeLaunchId'))adapter.dispose();return applied;});
 }catch{
  send.disabled=true;status.textContent=new URLSearchParams(location.search).has('parentOrigin')?'Disconnected':'Standalone';note.textContent=' · Manual Card export available.';if(window.ENDY_CHARACTER_BRIDGE_SOURCE?.picker)window.ENDY_CHARACTER_BRIDGE_SOURCE.onPickerState({state:'Disconnected',note:'Connection unavailable. Return to Image and try again.'});
 }
