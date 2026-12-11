@@ -3,9 +3,9 @@ import {createWindowTransport} from './vendor/transport.mjs';
 import {validateNativeSection,assertJSON} from './vendor/validation.mjs';
 import {readLaunchContext,announceEditorReady} from './vendor/integration.mjs';
 
-// Staging only: exact Image Test Lab effective origin, confirmed 2026-12-09.
+// Development adapter: exact Image Test Lab and official Image effective origins, confirmed by operator.
 // Never trust the nominal Perchance origin or an arbitrary parentOrigin query.
-export const IMAGE_ORIGINS=Object.freeze(['https://fa641990471272beda922a167a7d369f.perchance.org']);
+export const IMAGE_ORIGINS=Object.freeze(['https://fa641990471272beda922a167a7d369f.perchance.org','https://3dafbbb85bce714e59299643c4bc58e7.perchance.org']);
 const LOOPBACK_ORIGINS=Object.freeze(['http://localhost:8000','http://127.0.0.1:8000']);
 const CAPABILITY='contribution.apply';
 const PROFILES=['perchance','illustrious','krea','flux'];
