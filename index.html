@@ -1129,7 +1129,7 @@ function hybridInsertText(id,before,text=''){
  layout.nodes.splice(at<0?layout.nodes.length:at,0,node);return node.id;
 }
 function hybridSetText(id,key,value,legacyRecord){
- const d=trialDefs[id];
+ const d=trialDefs[id];if(typeof value!=='string'||value.length>1000)return;
  if(legacyRecord){
   if(legacyRecord.locked)return;
   const list=state[d.owner].customDetails||(state[d.owner].customDetails=[]),entry=list.find(c=>c.id===legacyRecord.id);
@@ -1155,7 +1155,7 @@ function renderHybrid(id,syntax){
  function gap(before){
   const g=button('+', 'Insert text here, or move selected label here',()=>{
    if(hybridSelection?.page===id){updateMove(hybridSelection.ref,before);return}
-   let inserted;change(()=>{inserted=hybridInsertText(id,before)});
+   if(layoutNodes(id).length>=512){$('trialStatus').textContent='Section element limit reached.';return}let inserted;change(()=>{inserted=hybridInsertText(id,before)});
    for(const a of $('hybridEditor').querySelectorAll('textarea'))if(a.dataset.fragment===inserted)a.focus();
   },'hybrid-gap');
   g.ondragover=ev=>{if(hybridSelection?.page===id){ev.preventDefault();g.dataset.over='true'}};
@@ -1187,11 +1187,11 @@ function renderHybrid(id,syntax){
  const tail=e('div','hybrid-text'),add=e('textarea');add.rows=1;add.maxLength=1000;add.placeholder='Write your own details…';add.setAttribute('aria-label','Add free text to '+trialDefs[id].label);let created=null;
  add.oninput=()=>{
   if(state.family!=='human'||trialPage!==id)return;
-  if(!created){if(!add.value)return;checkpoint();created=hybridInsertText(id,null,add.value);add.dataset.fragment=created}
+  if(!created){if(!add.value)return;if(layoutNodes(id).length>=512){add.value='';$('trialStatus').textContent='Section element limit reached.';return}checkpoint();created=hybridInsertText(id,null,add.value);add.dataset.fragment=created}
   else hybridSetText(id,created,add.value);
   persist();$('undo').disabled=false;refreshTrial(true);
  };
- add.onblur=()=>{if(created&&activeTrial()&&trialPage===id)renderHybrid(id,selectedSyntax())};tail.append(add);box.append(tail);
+ tail.append(add);box.append(tail);
  const omitted=blocks.composition[id]?.omitted||[],excluded=hybridCatalog(id,syntax).filter(n=>omitted.includes(n.ref));
  if(excluded.length){const tools=e('div','hybrid-tools');tools.append(button('Restore excluded attributes ('+excluded.length+')','Restore excluded labels without altering fields',()=>change(()=>hybridRestore(id))));box.append(tools)}
  hint.textContent=hybridSelection?.page===id?'Tap a + position to move the selected label.':saved?'Attributes changed · earlier enrichment retained but not applied.':'Drag labels or tap a label then +. Type free text at any position.';
