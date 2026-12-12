@@ -173,5 +173,22 @@ function preview(field,value){
  const colors=swatches(field,value);
  return colors?{kind:'swatch',colors}:null;
 }
-root.ENDY_FLAT_ATLAS=Object.freeze({version:'0.4.2',preview,swatches,illustrationCount:assets.size});
+// Temporary live portrait: reuse the existing six hairstyle geometries and base.
+// Do not interpret free text, infer missing anatomy or alter the catalog illustrations.
+function portrait(phys={}){
+ const chosen=typeof phys.hairstyle==='string'&&Object.hasOwn(hairs,phys.hairstyle)?phys.hairstyle:null;
+ const back=chosen?hairs[chosen][0]:'',front=chosen?hairs[chosen][1]:'';
+ const hairColors=swatches('phys.hairColor',phys.hairColor)||[];
+ const skinColors=swatches('phys.skin',phys.skin)||[];
+ const eyeColors=swatches('phys.eyeColor',phys.eyeColor)||[];
+ const hc=hairColors[0]||hair,sc=skinColors[0]||skin;
+ let b=base.replaceAll(skin,sc);
+ // The original atlas has simple eye lines; add two small colored irises
+ // only when the selected eye color has a known swatch.
+ if(eyeColors.length)b+=circ(49,60,2.6,eyeColors[0],ink,.6)+circ(79,60,2.6,eyeColors[phys.eyeColor.startsWith('heterochromia')?1:0]||eyeColors[0],ink,.6);
+ const content=(back?path(back,hc):'')+b+(front?path(front,hc):'')+(chosen==='French braid'?path('M82 84 L94 88 M79 100 L92 104 M81 115 L89 115','none',ink,1.7):'');
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">'+content+'</svg>';
+ return {src:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg),hairstyle:chosen,colors:{hair:!!chosen&&hairColors.length>0,skin:skinColors.length>0,eyes:eyeColors.length>0}};
+}
+root.ENDY_FLAT_ATLAS=Object.freeze({version:'0.4.2',preview,swatches,portrait,illustrationCount:assets.size});
 })(window);
