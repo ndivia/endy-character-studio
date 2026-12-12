@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ENDY Creative Studio — Character 0.5.2-preview</title><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ENDY Creative Studio — Character 0.5.3-preview</title><style>
 :root{color-scheme:dark;--bg:#101217;--panel:#181c24;--line:#303744;--muted:#a2abbd;--text:#edf0f6;--accent:#b4a1f4;--accent2:#d5c9ff;--radius:12px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,sans-serif}button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button,input,select,textarea{border:1px solid var(--line);border-radius:8px;background:#11151d;padding:9px 11px}button:hover{border-color:var(--accent);background:#27243a}button:disabled,input:disabled{opacity:.5;cursor:not-allowed}button.primary{background:var(--accent);color:#171125;border-color:var(--accent);font-weight:750}button.primary:hover{background:var(--accent2)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}header{border-bottom:1px solid var(--line);padding:19px 28px;background:#141720;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:15px}.mark{font-size:22px;font-weight:900;letter-spacing:-.08em;color:var(--accent);border:1px solid #6c5a9e;border-radius:10px;padding:4px 10px}.brand h1{font-size:19px;margin:0;letter-spacing:.015em}.sub,small,.muted{color:var(--muted);font-size:12px}.version{font-size:11px;color:var(--accent);letter-spacing:.12em;text-transform:uppercase}.layout{max-width:1450px;margin:auto;padding:24px;display:grid;grid-template-columns:235px minmax(0,1fr) 350px;gap:18px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-width:0}.side,.output{position:sticky;top:18px}.eyebrow{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 10px}.stack{display:grid;gap:9px}.stack label{display:grid;gap:4px;color:var(--muted);font-size:12px}.stack select,.stack input{width:100%;color:var(--text)}.split{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.split>*{flex:1}.separator{border-top:1px solid var(--line);margin:18px 0}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}.tabs button{background:transparent;border-color:transparent;padding:10px 6px;font-weight:650;color:var(--muted)}.tabs button.active{background:#2c2641;color:var(--accent2);border-color:#5c4d83}.toolbar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.toolbar button{font-size:12px;padding:7px 10px}.section{border:1px solid var(--line);border-radius:9px;margin:10px 0;overflow:hidden}.section summary{padding:12px 14px;cursor:pointer;background:#1c212b;font-weight:650;list-style-position:inside}.section summary span{float:right;color:var(--muted);font-size:11px;font-weight:400}.fields{padding:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 10px}.field{min-width:0}.field label{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:5px;gap:6px}.fieldline{display:flex;gap:4px}.fieldline input{width:0;min-width:0;flex:1;padding:8px 7px}.fieldline button{padding:6px 8px;min-width:32px;font-size:13px}.fieldline .locked{color:var(--accent2);background:#2d2642;border-color:#716099}.fieldline button:hover{color:var(--accent2)}.hint{padding:10px 12px;border:1px solid #51466a;color:#d4c6ee;background:#211e2c;border-radius:8px;font-size:12px;margin:10px 0}.warn{color:#f2cc9c;border-color:#74583b;background:#2c241d}.output textarea{width:100%;height:258px;resize:vertical;line-height:1.55;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.stat{display:flex;justify-content:space-between;gap:6px;color:var(--muted);font-size:11px;margin:5px 0 12px}.status{min-height:20px;margin-top:8px;color:var(--accent2);font-size:12px;overflow-wrap:anywhere}.library{display:grid;gap:6px;margin-top:8px;max-height:225px;overflow:auto}.librow{display:flex;gap:5px;align-items:center}.librow button:first-child{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.librow button{padding:6px;font-size:12px}.foot{max-width:1450px;margin:auto;padding:0 24px 24px;color:var(--muted);font-size:12px}dialog{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);width:min(440px,90vw);padding:20px}dialog::backdrop{background:#0009}@media(max-width:1100px){.layout{grid-template-columns:210px minmax(0,1fr)}.output{grid-column:2;position:static}.side{grid-row:span 2}}@media(max-width:760px){header{padding:14px}.layout{padding:12px;display:flex;flex-direction:column}.panel{width:100%}.side,.output{position:static}.fields{grid-template-columns:1fr}.foot{padding:12px}.tabs button{font-size:12px}}
 
 .wardrow{border:1px solid var(--line);border-radius:8px;padding:10px;margin:9px 0}.wardrow .fields{padding:8px 0 0}.wardrow .fields input{width:100%;min-width:0}.wardrow .rowhead{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.wardrow .rowhead strong{flex:1}.wardrow .rowhead button{font-size:12px;padding:5px 8px}.catalogpick{max-height:280px;overflow:auto;display:grid;gap:4px;margin:8px 0}.catalogpick button{text-align:left}.catalogdialog{width:min(560px,92vw)}.catalogdialog input,.catalogdialog select{width:100%}.catalogdialog .split button{flex:1}.wardcontrols{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.wardcontrols select{min-width:130px}.wardcontrols input{min-width:0;flex:1}.wardnote{font-size:12px;color:var(--muted)}
@@ -180,11 +180,30 @@ body.library-active .layout{grid-template-columns:235px minmax(0,1fr)}
 #builderTabs .section-include[data-stale="true"] .include-dot{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 2px #e6b66c}
 #builderTabs .section-include:focus-visible{outline-offset:-3px}
 @media(max-width:600px){#builderTabs{grid-template-columns:repeat(auto-fit,minmax(124px,1fr))}#builderTabs .section-include{flex-basis:44px}}
-</style></head><body><section id="ocPicker" class="panel" hidden><div class="split"><h2>Character Library</h2><button id="ocPickerClose" type="button">Close</button></div><p id="ocPickerStatus" class="card-note" role="status" aria-live="polite">Loading saved characters…</p><input id="ocPickerSearch" type="search" placeholder="Search characters…" aria-label="Search characters" hidden><div id="ocPickerList"></div></section><header class="endy-studio-header" data-ui-standard="1.0"><div class="endy-header-inner"><div class="mark">E.</div><div class="brand"><h1>Character</h1><div class="sub">Select. Randomize. Refine.</div><div class="version">Native Runtime · 0.5.2-preview</div></div><nav class="tool-nav studio-switcher" aria-label="Studio Switcher"><a class="tool-icon" href="https://perchance.org/endy-image" target="_blank" rel="noopener noreferrer" title="Image (opens in a new tab)" aria-label="Image (opens in a new tab)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 16-5-5L5 21"/></svg></a><span class="tool-icon studio-current" aria-current="page" title="Character (current tool)" aria-label="Character (current tool)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></span><a class="tool-icon" href="https://perchance.org/endy-idea" target="_blank" rel="noopener noreferrer" title="Idea (opens in a new tab)" aria-label="Idea (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6m-5 4h4M8 15a7 7 0 1 1 8 0l-1 1H9Z"/></svg></a><a class="tool-icon" href="https://perchance.org/endy-style" target="_blank" rel="noopener noreferrer" title="Style (opens in a new tab)" aria-label="Style (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1-3.7 1.5 1.5 0 0 1 1-2.8h3a3 3 0 0 0 3-3C21 6.8 17 3 12 3Z"/><path d="M7 10h.01M10 6.5h.01M15 7h.01M18 10h.01" stroke-width="3"/></svg></a><a class="tool-icon" href="https://perchance.org/endy-vision" target="_blank" rel="noopener noreferrer" title="Vision (opens in a new tab)" aria-label="Vision (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></a></nav></div>
+
+/* Structured labels and free text in one editor, no contenteditable parser. */
+.section-prompt-label{color:var(--muted);font-size:12px;margin-bottom:4px}
+.hybrid-editor{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:8px;min-height:84px;border:1px solid var(--line);border-radius:8px;background:#11151d;margin-bottom:5px}
+.hybrid-editor .hybrid-chip{display:inline-flex;align-items:center;max-width:100%;border:1px solid #55496c;background:#2d273e;border-radius:7px;min-width:0}
+.hybrid-chip button{background:transparent;border:0;padding:5px 7px;min-height:36px;font-size:12px;color:var(--accent2);white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.hybrid-chip button:first-child{cursor:grab;text-align:left;min-width:0}
+.hybrid-chip button:last-child{flex-shrink:0;min-width:30px}
+.hybrid-chip[data-selected="true"]{outline:2px solid var(--accent)}
+.hybrid-editor .hybrid-gap{background:transparent;border:1px dashed transparent;color:var(--muted);min-width:24px;padding:3px;min-height:32px;font-size:15px}
+.hybrid-editor .hybrid-gap:hover,.hybrid-editor[data-moving="true"] .hybrid-gap{border-color:var(--accent);color:var(--accent2)}
+.hybrid-editor .hybrid-gap[data-over="true"]{background:#554677}
+.hybrid-editor .hybrid-text{flex:1 0 100%;display:flex;align-items:center;gap:4px;min-width:0}
+.hybrid-editor textarea{width:0;min-width:0;flex:1;min-height:38px;resize:vertical;margin:0;padding:7px;background:#171b24;border-color:var(--line)}
+.hybrid-editor .hybrid-text button{padding:5px 7px;min-height:36px}
+.hybrid-editor .hybrid-tools{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:4px}
+.hybrid-tools button{font-size:11px;padding:5px 8px;min-height:36px}
+#hybridHint{display:block;margin:4px 0 8px}
+@media(max-width:600px){.hybrid-chip button,.hybrid-editor .hybrid-gap,.hybrid-tools button,.hybrid-editor .hybrid-text button{min-height:44px}.hybrid-editor .hybrid-gap{min-width:36px}}
+</style></head><body><section id="ocPicker" class="panel" hidden><div class="split"><h2>Character Library</h2><button id="ocPickerClose" type="button">Close</button></div><p id="ocPickerStatus" class="card-note" role="status" aria-live="polite">Loading saved characters…</p><input id="ocPickerSearch" type="search" placeholder="Search characters…" aria-label="Search characters" hidden><div id="ocPickerList"></div></section><header class="endy-studio-header" data-ui-standard="1.0"><div class="endy-header-inner"><div class="mark">E.</div><div class="brand"><h1>Character</h1><div class="sub">Select. Randomize. Refine.</div><div class="version">Native Runtime · 0.5.3-preview</div></div><nav class="tool-nav studio-switcher" aria-label="Studio Switcher"><a class="tool-icon" href="https://perchance.org/endy-image" target="_blank" rel="noopener noreferrer" title="Image (opens in a new tab)" aria-label="Image (opens in a new tab)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 16-5-5L5 21"/></svg></a><span class="tool-icon studio-current" aria-current="page" title="Character (current tool)" aria-label="Character (current tool)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></span><a class="tool-icon" href="https://perchance.org/endy-idea" target="_blank" rel="noopener noreferrer" title="Idea (opens in a new tab)" aria-label="Idea (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6m-5 4h4M8 15a7 7 0 1 1 8 0l-1 1H9Z"/></svg></a><a class="tool-icon" href="https://perchance.org/endy-style" target="_blank" rel="noopener noreferrer" title="Style (opens in a new tab)" aria-label="Style (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1-3.7 1.5 1.5 0 0 1 1-2.8h3a3 3 0 0 0 3-3C21 6.8 17 3 12 3Z"/><path d="M7 10h.01M10 6.5h.01M15 7h.01M18 10h.01" stroke-width="3"/></svg></a><a class="tool-icon" href="https://perchance.org/endy-vision" target="_blank" rel="noopener noreferrer" title="Vision (opens in a new tab)" aria-label="Vision (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></a></nav></div>
 <!-- Shared ENDY banner mount — approved variant B. No image or accent assigned until coordinated activation. -->
 <div id="endy-banner" class="endy-banner" data-endy-banner data-endy-variant="B" data-studio="character" hidden></div></header>
 <div class="layout"><aside class="panel side"><details class="section" id="sideSubject" open><summary>Character</summary><div class="stack sidebody"><label hidden>Character type<select id="family"></select></label><label>Character name<input id="name" placeholder="Unnamed character" maxlength="100"></label><button class="primary" id="randomAll">⚄ Randomize unlocked</button><button id="surprise">Surprise me!</button><button id="new">New character</button><button id="endy" hidden>Load Endy · canon</button></div></details><details class="section" id="sideReference" open><summary>Reference image <span id="refIndicator"></span></summary><div class="stack sidebody"><div id="referencePreview"></div><small>Manage reference images in OC Library.</small></div></details><div hidden><button id="addReference"></button><button id="removeReference"></button><input id="referenceFile" type="file" accept="image/png,image/jpeg,image/webp"><details id="sideLibrary"><summary>Library</summary><select id="saveKind"><option value="subject">Complete OC</option><option value="phys">Identity</option><option value="pose">Pose</option><option value="outfit">Outfit</option></select><button id="save"></button><button id="openLibrary"></button></details><details id="sideFiles"><summary>Files</summary><div id="catalogStatus"></div><select id="fileScope"><option value="subject">Complete character</option><option value="phys">Identity</option><option value="pose">Pose</option><option value="outfit">Outfit</option></select><button id="export"></button><button id="import"></button><input id="file" type="file" accept=".json,application/json"></details></div><div id="status" class="status" role="status" aria-live="polite"></div><div id="storageStatus" class="card-note" role="status">Opening local library…</div></aside>
-<main class="panel"><div class="split builder-nav"><button id="builderView" type="button" class="primary">Character Builder</button><button id="libraryView" type="button">OC Library</button></div><div class="tabs" id="builderTabs" role="tablist" aria-label="Character sections"><div class="section-tab" role="presentation"><button type="button" data-trial="identity" role="tab">Identity</button><button type="button" class="section-include" data-include="identity" aria-pressed="false" aria-label="Include Identity in Main Prompt" title="Include Identity in Main Prompt"><span aria-hidden="true" class="include-dot"></span></button></div><div class="section-tab" role="presentation"><button type="button" data-trial="body" role="tab">Body</button><button type="button" class="section-include" data-include="body" aria-pressed="false" aria-label="Include Body in Main Prompt" title="Include Body in Main Prompt"><span aria-hidden="true" class="include-dot"></span></button></div><div class="section-tab" role="presentation"><button type="button" data-trial="face" role="tab">Face</button><button type="button" class="section-include" data-include="face" aria-pressed="false" aria-label="Include Face in Main Prompt" title="Include Face in Main Prompt"><span aria-hidden="true" class="include-dot"></span></button></div><div class="section-tab" role="presentation"><button type="button" data-trial="eyes" role="tab">Eyes</button><button type="button" class="section-include" data-include="eyes" aria-pressed="false" aria-label="Include Eyes in Main Prompt" title="Include Eyes in Main Prompt"><span aria-hidden="true" class="include-dot"></span></button></div><div class="section-tab" role="presentation"><button type="button" data-trial="hair" role="tab">Hair</button><button type="button" class="section-include" data-include="hair" aria-pressed="false" aria-label="Include Hair in Main Prompt" title="Include Hair in Main Prompt"><span aria-hidden="true" class="include-dot"></span></button></div><div class="section-tab" role="presentation"><button type="button" data-trial="skin" role="tab">Skin &amp; Makeup</button><button type="button" class="section-include" data-include="skin" aria-pressed="false" aria-label="Include Skin &amp; Makeup in Main Prompt" title="Include Skin &amp; Makeup in Main Prompt"><span aria-hidden="true" class="include-dot"></span></button></div><div class="section-tab" role="presentation"><button type="button" data-trial="features" role="tab">Special Features</button><button type="button" class="section-include" data-include="features" aria-pressed="false" aria-label="Include Special Features in Main Prompt" title="Include Special Features in Main Prompt"><span aria-hidden="true" class="include-dot"></span></button></div><div class="section-tab" role="presentation"><button type="button" data-trial="pose" role="tab">Pose</button><button type="button" class="section-include" data-include="pose" aria-pressed="false" aria-label="Include Pose in Main Prompt" title="Include Pose in Main Prompt"><span aria-hidden="true" class="include-dot"></span></button></div><div class="section-tab" role="presentation"><button type="button" data-trial="expression" role="tab">Expression &amp; Gaze</button><button type="button" class="section-include" data-include="expression" aria-pressed="false" aria-label="Include Expression &amp; Gaze in Main Prompt" title="Include Expression &amp; Gaze in Main Prompt"><span aria-hidden="true" class="include-dot"></span></button></div><div class="section-tab" role="presentation"><button type="button" data-trial="clothing" role="tab">Clothing</button><button type="button" class="section-include" data-include="clothing" aria-pressed="false" aria-label="Include Clothing in Main Prompt" title="Include Clothing in Main Prompt"><span aria-hidden="true" class="include-dot"></span></button></div><div class="section-tab" role="presentation"><button type="button" data-trial="accessories" role="tab">Accessories</button><button type="button" class="section-include" data-include="accessories" aria-pressed="false" aria-label="Include Accessories in Main Prompt" title="Include Accessories in Main Prompt"><span aria-hidden="true" class="include-dot"></span></button></div></div><div id="workspace"><section id="sectionTrial" class="section-trial" hidden><h2 id="trialTitle"></h2><label>Section Prompt<textarea id="trialPrompt" readonly rows="4"></textarea></label><div class="split"><button id="trialEnrich" type="button">✦ Enrich</button><button id="trialUndo" type="button">Undo Enrich</button><button id="trialSend" type="button" class="primary">Send to Main Prompt</button></div><div id="trialStatus" class="muted" role="status" aria-live="polite"></div></section><div class="toolbar section-toolbar" role="group" aria-label="Section commands"><button id="randomTab" title="Randomize unlocked attributes in this section"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h3c4 0 8 12 12 12h3M3 18h3c1.7 0 3.2-2.1 4.7-4.5M14 9.5C15.3 7.5 16.7 6 18 6h3M18 3l3 3-3 3M18 15l3 3-3 3"/></svg><span>Randomize section</span></button><button id="lockTab" data-action="lock" title="Lock or unlock all attributes in this section"><svg class="toolbar-lock" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><svg class="toolbar-unlock" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.6-1.8M12 14v3"/></svg><span id="lockTabLabel">Lock section</span></button><button id="resetTab" title="Clear only unlocked attributes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 21-4-4a2 2 0 0 1 0-3L14 3a2 2 0 0 1 3 0l4 4a2 2 0 0 1 0 3L10 21H7Zm0 0h14M8 9l8 8"/></svg><span>Clear unlocked</span></button><button id="expand" title="Expand or collapse all sections"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></svg><span>Expand all</span></button><button id="undo" title="Restore previous state"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v2"/></svg><span>Undo</span></button></div><div hidden><select id="mode"><option value="quick">Standard</option><option value="advanced" selected>Advanced</option></select><span id="familyInfo"></span></div><div id="notice"></div><div id="editor"></div><div class="muted">Blank = omitted. Choose a suggestion or type a custom value. ◈ Randomize field · 🔒 protect from randomization.</div></div><section id="libraryPage" hidden><h2 style="margin:5px 0">OC &amp; preset library</h2><p class="muted">Save and reuse complete characters or independent identity, pose and outfit presets.</p><div class="split"><button id="libraryImport" type="button">Import Card / JSON</button><button id="libraryExport" type="button">Export current</button></div><div class="split"><select id="librarySaveKind" aria-label="Save preset as"><option value="subject">Complete OC</option><option value="phys">Identity only</option><option value="pose">Pose preset</option><option value="outfit">Outfit preset</option></select><button id="librarySave">Save current preset</button></div><div class="library-tools"><input id="librarySearch" placeholder="Search OC / presets" autocomplete="off"><select id="libraryKind" aria-label="Preset type"><option value="all">All presets</option><option value="subject">Complete OC</option><option value="phys">Identity</option><option value="pose">Pose</option><option value="outfit">Outfit</option></select><select id="librarySort" aria-label="Sort presets"><option value="az">Name A–Z</option><option value="recent">Recently added</option></select></div><div class="split"><button id="backupLibrary">Export library backup</button><button id="restoreLibrary">Import library backup</button><input id="libraryFile" type="file" accept=".json,application/json" hidden></div><p id="libraryCount" class="muted"></p><div class="library" id="library"></div></section></main>
+<main class="panel"><div class="split builder-nav"><button id="builderView" type="button" class="primary">Character Builder</button><button id="libraryView" type="button">OC Library</button></div><div class="tabs" id="builderTabs" role="tablist" aria-label="Character sections"><div class="section-tab" role="presentation"><button type="button" data-trial="identity" role="tab">Identity</button><button type="button" class="section-include" data-include="identity" aria-pressed="false" aria-label="Include Identity in Main Prompt" title="Include Identity in Main Prompt"><span aria-hidden="true" class="include-dot"></span></button></div><div class="section-tab" role="presentation"><button type="button" data-trial="body" role="tab">Body</button><button type="button" class="section-include" data-include="body" aria-pressed="false" aria-label="Include Body in Main Prompt" title="Include Body in Main Prompt"><span aria-hidden="true" class="include-dot"></span></button></div><div class="section-tab" role="presentation"><button type="button" data-trial="face" role="tab">Face</button><button type="button" class="section-include" data-include="face" aria-pressed="false" aria-label="Include Face in Main Prompt" title="Include Face in Main Prompt"><span aria-hidden="true" class="include-dot"></span></button></div><div class="section-tab" role="presentation"><button type="button" data-trial="eyes" role="tab">Eyes</button><button type="button" class="section-include" data-include="eyes" aria-pressed="false" aria-label="Include Eyes in Main Prompt" title="Include Eyes in Main Prompt"><span aria-hidden="true" class="include-dot"></span></button></div><div class="section-tab" role="presentation"><button type="button" data-trial="hair" role="tab">Hair</button><button type="button" class="section-include" data-include="hair" aria-pressed="false" aria-label="Include Hair in Main Prompt" title="Include Hair in Main Prompt"><span aria-hidden="true" class="include-dot"></span></button></div><div class="section-tab" role="presentation"><button type="button" data-trial="skin" role="tab">Skin &amp; Makeup</button><button type="button" class="section-include" data-include="skin" aria-pressed="false" aria-label="Include Skin &amp; Makeup in Main Prompt" title="Include Skin &amp; Makeup in Main Prompt"><span aria-hidden="true" class="include-dot"></span></button></div><div class="section-tab" role="presentation"><button type="button" data-trial="features" role="tab">Special Features</button><button type="button" class="section-include" data-include="features" aria-pressed="false" aria-label="Include Special Features in Main Prompt" title="Include Special Features in Main Prompt"><span aria-hidden="true" class="include-dot"></span></button></div><div class="section-tab" role="presentation"><button type="button" data-trial="pose" role="tab">Pose</button><button type="button" class="section-include" data-include="pose" aria-pressed="false" aria-label="Include Pose in Main Prompt" title="Include Pose in Main Prompt"><span aria-hidden="true" class="include-dot"></span></button></div><div class="section-tab" role="presentation"><button type="button" data-trial="expression" role="tab">Expression &amp; Gaze</button><button type="button" class="section-include" data-include="expression" aria-pressed="false" aria-label="Include Expression &amp; Gaze in Main Prompt" title="Include Expression &amp; Gaze in Main Prompt"><span aria-hidden="true" class="include-dot"></span></button></div><div class="section-tab" role="presentation"><button type="button" data-trial="clothing" role="tab">Clothing</button><button type="button" class="section-include" data-include="clothing" aria-pressed="false" aria-label="Include Clothing in Main Prompt" title="Include Clothing in Main Prompt"><span aria-hidden="true" class="include-dot"></span></button></div><div class="section-tab" role="presentation"><button type="button" data-trial="accessories" role="tab">Accessories</button><button type="button" class="section-include" data-include="accessories" aria-pressed="false" aria-label="Include Accessories in Main Prompt" title="Include Accessories in Main Prompt"><span aria-hidden="true" class="include-dot"></span></button></div></div><div id="workspace"><section id="sectionTrial" class="section-trial" hidden><h2 id="trialTitle"></h2><div class="section-prompt-label">Section Prompt</div><div id="hybridEditor" class="hybrid-editor" aria-label="Section Prompt editor"></div><textarea id="trialPrompt" hidden readonly></textarea><textarea id="hybridResult" hidden rows="4" maxlength="1000" aria-label="Editable enriched section prompt" spellcheck="false"></textarea><small id="hybridHint" class="muted"></small><div class="split"><button id="trialEnrich" type="button">✦ Enrich</button><button id="trialUndo" type="button">Undo Enrich</button><button id="trialSend" type="button" class="primary">Send to Main Prompt</button></div><div id="trialStatus" class="muted" role="status" aria-live="polite"></div></section><div class="toolbar section-toolbar" role="group" aria-label="Section commands"><button id="randomTab" title="Randomize unlocked attributes in this section"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h3c4 0 8 12 12 12h3M3 18h3c1.7 0 3.2-2.1 4.7-4.5M14 9.5C15.3 7.5 16.7 6 18 6h3M18 3l3 3-3 3M18 15l3 3-3 3"/></svg><span>Randomize section</span></button><button id="lockTab" data-action="lock" title="Lock or unlock all attributes in this section"><svg class="toolbar-lock" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><svg class="toolbar-unlock" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.6-1.8M12 14v3"/></svg><span id="lockTabLabel">Lock section</span></button><button id="resetTab" title="Clear only unlocked attributes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 21-4-4a2 2 0 0 1 0-3L14 3a2 2 0 0 1 3 0l4 4a2 2 0 0 1 0 3L10 21H7Zm0 0h14M8 9l8 8"/></svg><span>Clear unlocked</span></button><button id="expand" title="Expand or collapse all sections"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></svg><span>Expand all</span></button><button id="undo" title="Restore previous state"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v2"/></svg><span>Undo</span></button></div><div hidden><select id="mode"><option value="quick">Standard</option><option value="advanced" selected>Advanced</option></select><span id="familyInfo"></span></div><div id="notice"></div><div id="editor"></div><div class="muted">Blank = omitted. Choose a suggestion or type a custom value. ◈ Randomize field · 🔒 protect from randomization.</div></div><section id="libraryPage" hidden><h2 style="margin:5px 0">OC &amp; preset library</h2><p class="muted">Save and reuse complete characters or independent identity, pose and outfit presets.</p><div class="split"><button id="libraryImport" type="button">Import Card / JSON</button><button id="libraryExport" type="button">Export current</button></div><div class="split"><select id="librarySaveKind" aria-label="Save preset as"><option value="subject">Complete OC</option><option value="phys">Identity only</option><option value="pose">Pose preset</option><option value="outfit">Outfit preset</option></select><button id="librarySave">Save current preset</button></div><div class="library-tools"><input id="librarySearch" placeholder="Search OC / presets" autocomplete="off"><select id="libraryKind" aria-label="Preset type"><option value="all">All presets</option><option value="subject">Complete OC</option><option value="phys">Identity</option><option value="pose">Pose</option><option value="outfit">Outfit</option></select><select id="librarySort" aria-label="Sort presets"><option value="az">Name A–Z</option><option value="recent">Recently added</option></select></div><div class="split"><button id="backupLibrary">Export library backup</button><button id="restoreLibrary">Import library backup</button><input id="libraryFile" type="file" accept=".json,application/json" hidden></div><p id="libraryCount" class="muted"></p><div class="library" id="library"></div></section></main>
 <aside class="panel output"><details class="section" id="livePreview"><summary>Live Preview <span>Test</span></summary><div class="sidebody live-preview-body"><div id="livePortrait" class="live-portrait" aria-label="Schematic character preview"></div><small id="livePreviewNote">Illustrated attributes only.</small></div></details><p class="eyebrow">Main Prompt</p><details class="section" id="compilerSettings" open><summary>Destination syntax</summary><div class="stack sidebody"><select id="syntax" aria-label="Destination syntax"><option value="perchance">Perchance · tags</option><option value="illustrious">Illustrious · tag style (draft)</option><option value="krea">Natural Language (FLUX / Krea2 / etc.)</option></select></div></details><div hidden><select id="scope"><option value="subject">Complete subject</option></select><select id="density"><option value="optimized">Optimized</option></select><div id="anchorPanel"><div id="anchorMap"></div></div><div id="nativeAI"></div></div><section id="trialMain"><label class="stack">Combined prompt<textarea id="prompt" readonly rows="8"></textarea></label><div class="split"><button id="trialClear" type="button">Clear main prompt</button><button id="trialSendAll" type="button">Send all sections</button></div><small id="mainNote" class="muted"></small></section><div class="stat"><span id="count"></span><span id="lockcount"></span></div><div id="warnings"></div>
 <div class="compiler-actions">
  <button class="primary" id="sendImageStudio" type="button" disabled aria-describedby="bridgeState bridgeNote"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></svg><span>Send to Image</span></button>
@@ -192,7 +211,7 @@ body.library-active .layout{grid-template-columns:235px minmax(0,1fr)}
  <div class="action-row"><button class="secondary-action" id="copy" title="Copy the prompt preview using the selected compiler settings"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy prompt</span></button><button hidden class="secondary-action" id="downloadFull" title="Save the complete subject in Optimized mode as TXT; JSON syntax uses Natural Language"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Save full TXT</span></button></div>
  <div class="card-buttons"><p class="card-action-label">ENDY Card</p><div class="action-row" hidden><button class="secondary-action" id="exportCard" title="Export ENDY Card"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Export Card</span></button><button class="secondary-action" id="importCard" title="Open ENDY Card"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg><span>Open Card</span></button></div><input id="cardFile" type="file" accept=".json,application/json" hidden><div id="cardContextStatus" class="card-note"></div><button id="standaloneCard" hidden>Export character-only Card</button><button id="clearCardCharacter" hidden>Clear Character section</button><button id="detachCard" hidden>Detach Card context</button></div>
  <div class="card-note">Cards can be imported and exported in OC Library.</div>
-</div></aside></div><footer class="foot"><span class="studio-footer-name">ENDY Creative Studio · Character · 0.5.2-preview</span>Local-first · AI only on request in Perchance. Export Cards and backups before clearing browser data or changing origin.</footer>
+</div></aside></div><footer class="foot"><span class="studio-footer-name">ENDY Creative Studio · Character · 0.5.3-preview</span>Local-first · AI only on request in Perchance. Export Cards and backups before clearing browser data or changing origin.</footer>
 <script src="data/catalog.js?v=799fa63"></script>
 <script src="engine/optimizer.js?v=c3eb9ba"></script>
 <script src="data/flat-atlas.js?v=4631f7c"></script>
@@ -464,10 +483,15 @@ function render(){ migrateCustom(state);syncTrialView();renderReference();render
 function presetKind(raw){return ['subject','phys','pose','outfit'].includes(raw.kind)?raw.kind:'subject'}
 function newLibraryId(){return 'oc-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,11)}
 function libraryRecord(raw,fallbackId){const v=validate(raw);return {...v,kind:presetKind(raw),libraryId:typeof raw.libraryId==='string'&&raw.libraryId?raw.libraryId.slice(0,120):fallbackId||newLibraryId()}}
+function scopedSectionPrompts(blocks,kind){
+ const copy=cleanSectionPrompts(blocks);if(kind==='subject')return copy;
+ for(const prop of ['sent','enriched','composition'])if(copy[prop])for(const id of sectionKeys())if(sectionOwner(id)!==kind)delete copy[prop][id];
+ if(kind!=='outfit')delete copy.garmentRefs;return copy;
+}
 function snapshotPreset(source,kind,name,id){
  source=migrateCustom(clone(source));const raw={schemaVersion:'0.2.0',kind,family:source.family,name,libraryId:id||newLibraryId(),locks:source.locks.filter(k=>kind==='subject'||k.startsWith(kind+'.'))};
  for(const t of tabs)if(kind==='subject'||kind===t)raw[t]=clone(source[t]);
- if(source.referenceImage&&['subject','phys'].includes(kind))raw.referenceImage=source.referenceImage;if(kind==='subject'){if(source.sectionPrompts)raw.sectionPrompts=clone(source.sectionPrompts);if(source.cardContext)raw.cardContext=source.cardContext;raw.editorSettings=source.editorSettings||currentSettings();if(source.cardEmpty)raw.cardEmpty=true}
+ if(source.referenceImage&&['subject','phys'].includes(kind))raw.referenceImage=source.referenceImage;if(source.sectionPrompts)raw.sectionPrompts=scopedSectionPrompts(source.sectionPrompts,kind);if(kind==='subject'){if(source.cardContext)raw.cardContext=source.cardContext;raw.editorSettings=source.editorSettings||currentSettings();if(source.cardEmpty)raw.cardEmpty=true}
  return libraryRecord(raw);
 }
 
@@ -482,7 +506,7 @@ function applyPreset(current,record,kind){
   incoming.pose={};incoming.outfit={items:[]};delete incoming.sectionPrompts;incoming.locks=incoming.locks.filter(k=>k.startsWith('phys.'));delete incoming.cardContext;
   if(current.cardContext)incoming.cardContext=current.cardContext;incoming.editorSettings=current.editorSettings;return incoming;
  }
- const result=clone(current);result[kind]=clone(incoming[kind]);if(result.sectionPrompts){for(const id of sectionKeys())if(sectionOwner(id)===kind){delete result.sectionPrompts.sent[id];delete result.sectionPrompts.enriched[id]}}result.locks=result.locks.filter(k=>!k.startsWith(kind+'.')).concat(incoming.locks.filter(k=>k.startsWith(kind+'.')));
+ const result=clone(current);result[kind]=clone(incoming[kind]);if(result.sectionPrompts){for(const id of sectionKeys())if(sectionOwner(id)===kind){delete result.sectionPrompts.sent[id];delete result.sectionPrompts.enriched[id];if(result.sectionPrompts.composition)delete result.sectionPrompts.composition[id]}if(kind==='outfit')delete result.sectionPrompts.garmentRefs;}if(incoming.sectionPrompts){const merged=result.sectionPrompts||(result.sectionPrompts=emptySections());if(incoming.sectionPrompts.composition)merged.composition=merged.composition||{};for(const id of sectionKeys())if(sectionOwner(id)===kind){for(const prop of ['sent','enriched','composition'])if(incoming.sectionPrompts[prop]?.[id]){merged[prop]=merged[prop]||{};merged[prop][id]=clone(incoming.sectionPrompts[prop][id])}}if(kind==='outfit'&&incoming.sectionPrompts.garmentRefs)merged.garmentRefs=incoming.sectionPrompts.garmentRefs.slice()}result.locks=result.locks.filter(k=>!k.startsWith(kind+'.')).concat(incoming.locks.filter(k=>k.startsWith(kind+'.')));
  if(kind==='phys'){result.family=incoming.family;result.name=incoming.name;if(incoming.referenceImage)result.referenceImage=incoming.referenceImage;else delete result.referenceImage}return result;
 }
 function mergeLibrary(current,records){
@@ -604,7 +628,7 @@ function renderLibrary(){
 }
 function downloadPreset(c){
  const kind=presetKind(c),raw={schemaVersion:'0.2.0',kind,name:c.name,family:c.family,locks:c.locks.filter(k=>kind==='subject'||k.startsWith(kind+'.'))};
- for(const t of tabs)if(kind==='subject'||kind===t)raw[t]=clone(c[t]);
+ for(const t of tabs)if(kind==='subject'||kind===t)raw[t]=clone(c[t]);if(c.sectionPrompts)raw.sectionPrompts=scopedSectionPrompts(c.sectionPrompts,kind);
  saveText(JSON.stringify(raw,null,2),(c.name||'endy').replace(/[^a-zA-Z0-9_-]/g,'_')+'.'+({phys:'character',pose:'pose',outfit:'outfit',subject:'subject'})[kind]+'.json');
 }
 function payload(scope){migrateCustom(state);let result={schemaVersion:'0.2.0',kind:scope,family:state.family,name:state.name,locks:state.locks.filter(k=>scope==='subject'||k.startsWith(scope+'.'))};for(let t of tabs)if(scope==='subject'||scope===t)result[t]=clone(state[t]);return result}
@@ -822,7 +846,7 @@ function meaningful(source){
  // Empty optional arrays and default wardrobe theme do not constitute a character.
  for(const t of tabs){for(const k of Object.keys(n[t]))if(Array.isArray(n[t][k])&&!n[t][k].length&&k!=='items')delete n[t][k];}
  delete n.outfit.theme;
- return !!source.referenceImage||!equalJSON(n,base);
+ return !!source.referenceImage||!equalJSON(n,base)||Object.values(source.sectionPrompts?.composition||{}).some(x=>x.nodes.some(y=>y.kind==='text'&&y.text.trim()))||Object.values(source.sectionPrompts?.sent||{}).some(x=>Object.values(x.profiles).some(Boolean));
 }
 function cardShell(){return {protocolVersion:'1.0',metadata:{},character:{},idea:{},style:{},references:{}}}
 function readCard(raw){
@@ -963,7 +987,32 @@ function cleanSectionPrompts(raw){
    const base={},profiles={};for(const k of profileKeys()){if(typeof v.base[k]!=='string'||typeof v.profiles[k]!=='string'||v.base[k].length>30000||v.profiles[k].length>30000)throw Error('Invalid section text.');base[k]=v.base[k];profiles[k]=v.profiles[k]}
    out.sent[id]={base,profiles};
   }
-  const en=raw.enriched[id];if(en!==undefined){if(!objectRecord(en))throw Error('Invalid enrichment.');const z={};for(const k of profileKeys())if(en[k]!==undefined){const v=en[k];if(!objectRecord(v)||typeof v.base!=='string'||v.base.length>30000||typeof v.text!=='string'||!v.text.trim()||v.text.length>1000)throw Error('Invalid enrichment text.');z[k]={base:v.base,text:v.text}}if(Object.keys(z).length)out.enriched[id]=z}
+  const en=raw.enriched[id];if(en!==undefined){if(!objectRecord(en))throw Error('Invalid enrichment.');const z={};for(const k of profileKeys())if(en[k]!==undefined){const v=en[k];if(!objectRecord(v)||typeof v.base!=='string'||v.base.length>30000||typeof v.text!=='string'||v.text.length>1000)throw Error('Invalid enrichment text.');z[k]={base:v.base,text:v.text}}if(Object.keys(z).length)out.enriched[id]=z}
+ }
+ if(raw.composition!==undefined){
+  if(!objectRecord(raw.composition))throw Error('Invalid section composition.');
+  out.composition={};
+  for(const id of sectionKeys())if(raw.composition[id]!==undefined){
+   const layout=raw.composition[id];
+   if(!objectRecord(layout)||!Array.isArray(layout.nodes)||!Array.isArray(layout.omitted)||layout.nodes.length>512||layout.omitted.length>512)throw Error('Invalid section layout.');
+   const seen=new Set(),nodes=[];
+   for(const node of layout.nodes){
+    if(!objectRecord(node)||!['attr','legacy','text'].includes(node.kind))throw Error('Invalid section element.');
+    if(node.kind==='text'){
+     if(typeof node.id!=='string'||!node.id||node.id.length>120||typeof node.text!=='string'||node.text.length>1000||seen.has('text:'+node.id))throw Error('Invalid free text.');
+     seen.add('text:'+node.id);nodes.push({kind:'text',id:node.id,text:node.text});
+    }else{
+     if(typeof node.ref!=='string'||!node.ref||node.ref.length>512||seen.has(node.ref)||!(node.kind==='attr'?/^(field|feature|garment):/.test(node.ref):node.ref.startsWith('custom:')))throw Error('Invalid attribute link.');
+     seen.add(node.ref);nodes.push({kind:node.kind,ref:node.ref});
+    }
+   }
+   if(layout.omitted.some(x=>typeof x!=='string'||x.length>512||!/^(field|feature|garment):/.test(x))||new Set(layout.omitted).size!==layout.omitted.length||layout.omitted.some(x=>seen.has(x)))throw Error('Invalid excluded attribute.');
+   out.composition[id]={nodes,omitted:layout.omitted.slice()};
+  }
+ }
+ if(raw.garmentRefs!==undefined){
+  if(!Array.isArray(raw.garmentRefs)||raw.garmentRefs.length>100||raw.garmentRefs.some(x=>typeof x!=='string'||!x||x.length>120)||new Set(raw.garmentRefs).size!==raw.garmentRefs.length)throw Error('Invalid garment references.');
+  out.garmentRefs=raw.garmentRefs.slice();
  }
  return out;
 }
@@ -989,7 +1038,7 @@ function garmentSection(slot){return ['base','top','middle','bottom','full','out
 function randomizeGarmentSection(id,theme){const old=wardrobe().slice();generateWardrobe(theme);const generated=wardrobe().filter(g=>garmentSection(g.slot)===id);state.outfit.items=[...old.filter(g=>garmentSection(g.slot)!==id),...generated]}
 function selectedSyntax(){return profileKeys().includes($('syntax').value)?$('syntax').value:'krea'}
 function activeTrial(){return state.family==='human'&&tab!=='library'&&!!trialDefs[trialPage]}
-function trialBase(id,syntax=selectedSyntax()){
+function legacyTrialBase(id,syntax=selectedSyntax()){
  const d=trialDefs[id];if(!d)return '';
  const input=optimizerInput(d.owner,syntax,'optimized');
  if(d.owner==='outfit'){
@@ -1004,21 +1053,174 @@ function trialBase(id,syntax=selectedSyntax()){
  }
  return d.owner==='outfit'?input.outfit.map(g=>[g.color,g.material,g.type,g.closure].filter(Boolean).join(' ')).join(', '):input[d.owner].map(r=>r.text).filter(Boolean).join(', ');
 }
+
+/* Live attribute links + independent text fragments. Legacy details remain native
+   records, displayed as free text in their section rather than separate panels. */
+let garmentRefOwner=null,garmentRefMap=new WeakMap(),hybridSelection=null;
+function syncGarmentRefs(){
+ const blocks=state.sectionPrompts;if(!blocks)return;
+ const items=state.outfit.items||[];
+ if(garmentRefOwner!==state){garmentRefOwner=state;garmentRefMap=new WeakMap();items.forEach((g,i)=>garmentRefMap.set(g,blocks.garmentRefs?.[i]||newLibraryId()))}
+ blocks.garmentRefs=items.map(g=>{if(!garmentRefMap.has(g))garmentRefMap.set(g,newLibraryId());return garmentRefMap.get(g)});
+}
+function singleLabel(owner,row,syntax){
+ if(!window.ENDY_OPTIMIZER)return owner==='outfit'?[row.condition,row.fit,row.color,row.material,row.type,row.closure,row.detail].filter(Boolean).join(' '):row.text||'';
+ const input={scope:owner,syntax,mode:'optimized',plan:family().plan,phys:[],pose:[],outfit:[]};input[owner]=[row];
+ return window.ENDY_OPTIMIZER.compile(input).text.replace(/^(Subject: |Pose and expression: |Wearing |Clothing and accessories: )/,'').replace(/\.$/,'').trim();
+}
+function hybridCatalog(id,syntax=selectedSyntax()){
+ const d=trialDefs[id];if(!d)return [];
+ const input=optimizerInput(d.owner,syntax,'optimized'),out=[];
+ if(d.owner==='outfit'){
+  for(const g of input.outfit){if(g.anchorDetail||garmentSection(g.slot)!==id)continue;const ref=garmentRefMap.get(g);if(ref)out.push({kind:'attr',ref:'garment:'+ref,text:singleLabel('outfit',g,syntax)})}
+ }else{
+  // Identity's implicit human species is not a second chip.
+  for(const r of input[d.owner]){
+   if(!d.ids.includes(r.id)||r.id==='species'&&state.phys.gender)continue;
+   const ref=r.id==='specialFeature'?'feature:'+r.value:'field:'+r.id;
+   const value=singleLabel(d.owner,r,syntax);if(value&&!out.some(x=>x.ref===ref))out.push({kind:'attr',ref,text:value});
+  }
+ }
+ for(const home of d.homes)for(const c of detailsFor(d.owner,home))out.push({kind:'legacy',ref:'custom:'+c.id,text:c.text,locked:c.locked,record:c});
+ return out;
+}
+function layoutNodes(id,syntax=selectedSyntax()){
+ const available=hybridCatalog(id,syntax),lookup=new Map(available.map(x=>[x.ref,x])),layout=state.sectionPrompts?.composition?.[id],nodes=[],used=new Set();
+ if(layout)for(const n of layout.nodes){
+  if(n.kind==='text'){nodes.push({...n});continue}
+  const value=lookup.get(n.ref);if(value&&!layout.omitted.includes(n.ref)){nodes.push(value);used.add(n.ref)}
+ }
+ const extra=available.filter(x=>!used.has(x.ref)&&!layout?.omitted.includes(x.ref));
+ // Newly selected attributes go before a trailing free-text paragraph.
+ let at=nodes.length;while(at>0&&nodes[at-1].kind==='text')at--;
+ nodes.splice(at,0,...extra);return nodes;
+}
+function storedNode(n){return n.kind==='text'?{kind:'text',id:n.id,text:n.text}:{kind:n.kind,ref:n.ref}}
+function getLayout(id){
+ const blocks=state.sectionPrompts;const existing=blocks.composition[id];
+ const nodes=layoutNodes(id).map(storedNode);
+ // Retain links to temporarily inactive attributes, but not removed garment/feature records.
+ const present=new Set(nodes.filter(n=>n.kind!=='text').map(n=>n.ref));
+ for(const n of existing?.nodes||[])if(n.kind==='attr'&&n.ref.startsWith('field:')&&!present.has(n.ref)&&!existing.omitted.includes(n.ref))nodes.push(storedNode(n));
+ const validRefs=new Set(hybridCatalog(id).map(n=>n.ref));
+ const omitted=(existing?.omitted||[]).filter(ref=>ref.startsWith('field:')||validRefs.has(ref));
+ return blocks.composition[id]={nodes,omitted};
+}
+function trialBase(id,syntax=selectedSyntax()){
+ if(!state.sectionPrompts?.composition)return legacyTrialBase(id,syntax);
+ const nodes=layoutNodes(id,syntax),parts=nodes.map(n=>n.text.trim()).filter(Boolean);
+ let result='';for(const part of parts){if(!result)result=part;else result+=/[.!?,;:]$/.test(result)?' '+part:', '+part}
+ return result;
+}
+function hybridMove(id,ref,before){
+ const layout=getLayout(id),index=layout.nodes.findIndex(n=>n.kind==='attr'&&n.ref===ref);
+ if(index<0||before===ref)return false;
+ const node=layout.nodes.splice(index,1)[0],at=before===null?layout.nodes.length:layout.nodes.findIndex(n=>(n.kind==='text'?'text:'+n.id:n.ref)===before);
+ layout.nodes.splice(at<0?layout.nodes.length:at,0,node);return true;
+}
+function hybridExclude(id,ref){
+ const layout=getLayout(id);if(!layout.nodes.some(n=>n.kind==='attr'&&n.ref===ref))return false;
+ layout.nodes=layout.nodes.filter(n=>n.ref!==ref);if(!layout.omitted.includes(ref))layout.omitted.push(ref);return true;
+}
+function hybridRestore(id){getLayout(id).omitted=[]}
+function hybridInsertText(id,before,text=''){
+ const layout=getLayout(id);if(layout.nodes.length>=512)throw Error('Section element limit reached.');
+ const node={kind:'text',id:newLibraryId(),text:String(text).slice(0,1000)},at=before===null?layout.nodes.length:layout.nodes.findIndex(n=>(n.kind==='text'?'text:'+n.id:n.ref)===before);
+ layout.nodes.splice(at<0?layout.nodes.length:at,0,node);return node.id;
+}
+function hybridSetText(id,key,value,legacyRecord){
+ const d=trialDefs[id];
+ if(legacyRecord){
+  if(legacyRecord.locked)return;
+  const list=state[d.owner].customDetails||(state[d.owner].customDetails=[]),entry=list.find(c=>c.id===legacyRecord.id);
+  if(entry?.locked)return;
+  if(entry)entry.text=value;else if(value.trim())list.push({...legacyRecord,text:value});
+ }else{
+  const node=state.sectionPrompts.composition[id]?.nodes.find(n=>n.kind==='text'&&n.id===key);if(node)node.text=value;
+ }
+}
+function hybridRemoveText(id,node){
+ if(node.kind==='legacy'){
+  if(node.locked)return;const d=trialDefs[id];state[d.owner].customDetails=(state[d.owner].customDetails||[]).filter(c=>'custom:'+c.id!==node.ref);
+ }else{const layout=getLayout(id);layout.nodes=layout.nodes.filter(n=>n.kind!=='text'||n.id!==node.id)}
+}
+function renderHybrid(id,syntax){
+ const box=$('hybridEditor'),result=$('hybridResult'),hint=$('hybridHint'),blocks=state.sectionPrompts,base=trialBase(id,syntax),saved=blocks.enriched[id]?.[syntax],enriched=saved&&saved.base===base;
+ box.hidden=!!enriched;result.hidden=!enriched;
+ if(enriched){result.value=saved.text;hint.textContent='Editable enriched text · Undo Enrich restores labels and free text.';return}
+ box.replaceChildren();box.dataset.moving=String(hybridSelection?.page===id);
+ const nodes=layoutNodes(id,syntax);
+ const key=n=>n.kind==='text'?'text:'+n.id:n.ref;
+ const updateMove=(ref,before)=>{hybridSelection=null;change(()=>hybridMove(id,ref,before))};
+ function gap(before){
+  const g=button('+', 'Insert text here, or move selected label here',()=>{
+   if(hybridSelection?.page===id){updateMove(hybridSelection.ref,before);return}
+   let inserted;change(()=>{inserted=hybridInsertText(id,before)});
+   for(const a of $('hybridEditor').querySelectorAll('textarea'))if(a.dataset.fragment===inserted)a.focus();
+  },'hybrid-gap');
+  g.ondragover=ev=>{if(hybridSelection?.page===id){ev.preventDefault();g.dataset.over='true'}};
+  g.ondragleave=()=>{g.dataset.over='false'};
+  g.ondrop=ev=>{ev.preventDefault();g.dataset.over='false';if(hybridSelection?.page===id)updateMove(hybridSelection.ref,before)};
+  return g;
+ }
+ for(const n of nodes){
+  box.append(gap(key(n)));
+  if(n.kind==='attr'){
+   const chip=e('span','hybrid-chip'),label=button(n.text,'Move '+n.text+' · drag or tap, then tap a + position',()=>{
+    hybridSelection=hybridSelection?.page===id&&hybridSelection.ref===n.ref?null:{page:id,ref:n.ref};renderHybrid(id,syntax)
+   }),remove=button('×','Exclude '+n.text+' from this section',()=>{hybridSelection=null;change(()=>hybridExclude(id,n.ref))});
+   chip.dataset.selected=String(hybridSelection?.page===id&&hybridSelection.ref===n.ref);
+   label.draggable=true;label.setAttribute('aria-pressed',chip.dataset.selected);
+   label.ondragstart=ev=>{hybridSelection={page:id,ref:n.ref};box.dataset.moving='true';chip.dataset.selected='true';ev.dataTransfer.effectAllowed='move';ev.dataTransfer.setData('text/plain',n.ref)};
+   label.ondragend=()=>{hybridSelection=null;box.dataset.moving='false';chip.dataset.selected='false'};
+   chip.append(label,remove);box.append(chip);
+  }else{
+   const row=e('div','hybrid-text'),area=e('textarea');area.rows=1;area.maxLength=1000;area.value=n.text;area.placeholder='Write your own details…';area.dataset.fragment=n.kind==='text'?n.id:n.ref;area.setAttribute('aria-label','Free text in '+trialDefs[id].label);area.disabled=!!n.locked;
+   let editing=false;area.onfocus=()=>{editing=false};
+   area.oninput=()=>{if(n.locked||state.family!=='human'||trialPage!==id)return;if(!editing){checkpoint();editing=true}hybridSetText(id,n.id,area.value,n.record);persist();$('undo').disabled=false;refreshTrial(true)};
+   const remove=button('×','Remove this text fragment',()=>change(()=>hybridRemoveText(id,n)));remove.disabled=!!n.locked;
+   row.append(area,remove);box.append(row);
+  }
+ }
+ box.append(gap(null));
+ // A writable final field is always available, without requiring an extra + click.
+ const tail=e('div','hybrid-text'),add=e('textarea');add.rows=1;add.maxLength=1000;add.placeholder='Write your own details…';add.setAttribute('aria-label','Add free text to '+trialDefs[id].label);let created=null;
+ add.oninput=()=>{
+  if(state.family!=='human'||trialPage!==id)return;
+  if(!created){if(!add.value)return;checkpoint();created=hybridInsertText(id,null,add.value);add.dataset.fragment=created}
+  else hybridSetText(id,created,add.value);
+  persist();$('undo').disabled=false;refreshTrial(true);
+ };
+ add.onblur=()=>{if(created&&activeTrial()&&trialPage===id)renderHybrid(id,selectedSyntax())};tail.append(add);box.append(tail);
+ const omitted=blocks.composition[id]?.omitted||[],excluded=hybridCatalog(id,syntax).filter(n=>omitted.includes(n.ref));
+ if(excluded.length){const tools=e('div','hybrid-tools');tools.append(button('Restore excluded attributes ('+excluded.length+')','Restore excluded labels without altering fields',()=>change(()=>hybridRestore(id))));box.append(tools)}
+ hint.textContent=hybridSelection?.page===id?'Tap a + position to move the selected label.':saved?'Attributes changed · earlier enrichment retained but not applied.':'Drag labels or tap a label then +. Type free text at any position.';
+}
+
 function sectionSnapshot(id){
  const base={},profiles={};for(const k of profileKeys()){base[k]=trialBase(id,k);profiles[k]=trialText(id,k,base[k])}return {base,profiles};
 }
 function ensureSections(){
  if(state.family!=='human')return null;
- if(!state.sectionPrompts){
-  state.sectionPrompts=emptySections();for(const id of sectionKeys()){const snap=sectionSnapshot(id);if(Object.values(snap.profiles).some(Boolean))state.sectionPrompts.sent[id]=snap}
+
+ const fresh=!state.sectionPrompts;
+ if(fresh)state.sectionPrompts=emptySections();
+ const blocks=state.sectionPrompts;
+ syncGarmentRefs();
+ if(!blocks.composition){
+  // Preserve earlier AI output if it was still valid against the previous compiler.
+  const migrate=[];for(const id of sectionKeys())for(const k of profileKeys()){const saved=blocks.enriched[id]?.[k];if(saved&&saved.base===legacyTrialBase(id,k))migrate.push([id,k])}
+  blocks.composition={};
+  for(const [id,k] of migrate)blocks.enriched[id][k].base=trialBase(id,k);
  }
- return state.sectionPrompts;
+ if(fresh)for(const id of sectionKeys()){const snap=sectionSnapshot(id);if(Object.values(snap.profiles).some(Boolean))blocks.sent[id]=snap}
+ return blocks;
 }
 function trialText(id,syntax=selectedSyntax(),base=trialBase(id,syntax)){
  const saved=state.sectionPrompts?.enriched[id]?.[syntax];return saved&&saved.base===base?saved.text:base;
 }
 function syncTrialView(){
- if(trialOwner!==state){if(trialJob)trialJob.cancelled=true;trialOwner=state}
+ if(trialOwner!==state){if(trialJob)trialJob.cancelled=true;trialOwner=state;hybridSelection=null}
  if(state.family==='human'&&tab!=='library'){if(!trialDefs[trialPage])trialPage='identity';tab=trialDefs[trialPage].owner}
  ensureSections();
  const active=activeTrial();
@@ -1061,17 +1263,17 @@ function trialLocked(d){const fs=trialFields(d),cs=trialDetails(d),gs=d.owner===
 function renderTrial(){
  const d=trialDefs[trialPage],editor=$('editor');editor.replaceChildren();
  if(d.owner==='outfit')renderWardrobe(editor,trialPage);else{const grid=e('div','fields');trialFields(d).forEach(f=>renderField(grid,d.owner,f));editor.append(grid);if(d.features)renderFeatures(editor)}
- for(const home of d.homes){if(home===d.homes[0]||detailsFor(d.owner,home).length)renderCustom(editor,d.owner,home,home===d.homes[0]?'Custom Details':'Custom Details — '+home)}
+ 
  $('lockTabLabel').textContent=trialLocked(d)?'Unlock section':'Lock section';$('lockTab').dataset.action=trialLocked(d)?'unlock':'lock';refreshTrial();
 }
-function refreshTrial(){
+function refreshTrial(preserveEditor=false){
  const blocks=ensureSections(),syntax=selectedSyntax(),active=activeTrial();
  if(!blocks){$('prompt').value=compileCharacter('subject',syntax,'optimized').text;$('count').textContent=$('prompt').value.length+' characters';$('copy').disabled=!$('prompt').value;$('mainNote').textContent='Inactive family · original attributes retained.';$('trialClear').disabled=true;$('trialSendAll').disabled=true;return}
  if(active){
   const id=trialPage,text=trialText(id),job=trialJob,currentJob=job&&!job.cancelled&&job.page===id&&job.syntax===syntax;
-  $('trialTitle').textContent=trialDefs[id].label;$('trialPrompt').value=text;
+  $('trialTitle').textContent=trialDefs[id].label;$('trialPrompt').value=text;if(!preserveEditor)renderHybrid(id,syntax);
   $('trialEnrich').textContent=currentJob?'Cancel':'✦ Enrich';$('trialEnrich').disabled=!currentJob&&(trialBusy||!text||window.endyCharacterRuntime?.kind!=='perchance-native'||!storageReady);
-  $('trialUndo').disabled=!blocks.enriched[id]?.[syntax]||!!currentJob;$('trialSend').disabled=!text||!!currentJob;
+  $('trialUndo').disabled=!blocks.enriched[id]?.[syntax]||!!currentJob;$('trialSend').disabled=!!currentJob||(!text&&!blocks.sent[id]);
  }
  let stale=0;
  for(const b of document.querySelectorAll('[data-include]')){
@@ -1100,7 +1302,7 @@ async function enrichTrial(){
  const settled=()=>{trialBusy=false;if(trialJob===job)trialJob=null;refreshTrial()};request.then(settled,settled);
  try{
   const result=await Promise.race([request,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('AI timed out. Original unchanged.')),120000)})]);
-  if(job.cancelled||state!==job.owner||trialBase(id,syntax)!==base||selectedSyntax()!==syntax)return;
+  if(job.cancelled||state!==job.owner||trialBase(id,syntax)!==base||trialText(id,syntax)!==source||selectedSyntax()!==syntax)return;
   if(typeof result!=='string'||!result.trim()||result.trim().length>1000)throw Error('Empty or oversized result.');
   checkpoint();(ensureSections().enriched[id]||(ensureSections().enriched[id]={}))[syntax]={base,text:result.trim()};persist();$('undo').disabled=false;
   if(activeTrial()&&trialPage===id)$('trialStatus').textContent='Enriched. Review before sending.';
@@ -1116,12 +1318,13 @@ function toggleSectionInMain(id){
 }
 function bindTrial(){
  for(const b of document.querySelectorAll('[data-include]'))b.onclick=()=>{toggleSectionInMain(b.dataset.include)};
- for(const b of document.querySelectorAll('[data-trial]'))b.onclick=()=>{if(state.family!=='human')return;trialPage=b.dataset.trial;tab=trialDefs[trialPage].owner;$('trialStatus').textContent='';render()};
+ for(const b of document.querySelectorAll('[data-trial]'))b.onclick=()=>{if(state.family!=='human')return;hybridSelection=null;trialPage=b.dataset.trial;tab=trialDefs[trialPage].owner;$('trialStatus').textContent='';render()};
  $('builderView').onclick=()=>{if(tab==='library'){trialPage=lastBuilder;tab=trialDefs[trialPage].owner;render()}};
  $('libraryView').onclick=()=>{tab='library';render()};
  $('trialEnrich').onclick=()=>void enrichTrial();
+ let editingResult=false;$('hybridResult').onfocus=()=>{editingResult=false};$('hybridResult').oninput=()=>{if(!activeTrial())return;const syntax=selectedSyntax(),saved=state.sectionPrompts.enriched[trialPage]?.[syntax];if(!saved||saved.base!==trialBase(trialPage,syntax))return;if(!editingResult){checkpoint();editingResult=true}saved.text=$('hybridResult').value;persist();$('undo').disabled=false;refreshTrial(true)};
  $('trialUndo').onclick=()=>{if(!activeTrial())return;change(()=>{delete state.sectionPrompts.enriched[trialPage]?.[selectedSyntax()]});$('trialStatus').textContent='Original compiled text restored. Send again to update Main Prompt.'};
- $('trialSend').onclick=()=>{if(!activeTrial())return;change(()=>{state.sectionPrompts.sent[trialPage]=sectionSnapshot(trialPage)});$('trialStatus').textContent='Section sent to Main Prompt.'};
+ $('trialSend').onclick=()=>{if(!activeTrial())return;change(()=>{const snap=sectionSnapshot(trialPage);if(!Object.values(snap.profiles).some(Boolean))delete state.sectionPrompts.sent[trialPage];else state.sectionPrompts.sent[trialPage]=snap});$('trialStatus').textContent='Section sent to Main Prompt.'};
  $('trialClear').onclick=()=>{if(state.family==='human'&&confirm('Clear all sent sections? Attributes are retained.'))change(()=>{state.sectionPrompts.sent={}})};
  $('trialSendAll').onclick=()=>{if(state.family==='human'&&confirm('Replace the Main Prompt with all current sections?'))change(()=>{const sent={};for(const id of sectionKeys()){const snap=sectionSnapshot(id);if(Object.values(snap.profiles).some(Boolean))sent[id]=snap}state.sectionPrompts.sent=sent})};
  $('randomTab').onclick=()=>{if(!activeTrial())return;const d=trialDefs[trialPage];change(()=>{if(d.owner==='outfit')randomizeGarmentSection(trialPage,state.outfit.theme||'casual');else for(const f of trialFields(d))if(fieldCanRoll(d.owner,f))roll(d.owner,f)})};
