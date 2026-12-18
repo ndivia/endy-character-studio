@@ -1,7 +1,7 @@
 name: Bridge staging validation
 on:
   push:
-    branches: [bridge-phase-01]
+    branches: [bridge-phase-01, fix/native-connected-iframe-20261218]
   workflow_dispatch:
 permissions:
   contents: read
