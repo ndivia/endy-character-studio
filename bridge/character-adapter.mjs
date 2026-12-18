@@ -71,10 +71,11 @@ export function startCharacterBridge({windowRef=window,allowedOrigins=IMAGE_ORIG
  function dispose(){if(disposed)return;disposed=true;windowRef.removeEventListener('pagehide',dispose);if(deadline!==null)clock.clearTimeout(deadline);if(poll!==null)clock.clearInterval(poll);bridge?.close();busy=false;phase='disconnected';publish();}
  try{
   const launchParams=new URL(windowRef.location.href??(windowRef.location.origin+'/'+windowRef.location.search)).searchParams;
-  // Only an explicit compact picker may use its immediate parent as transport peer.
-  const embeddedPicker=launchParams.get('view')==='picker'&&!!windowRef.parent&&windowRef.parent!==windowRef;
-  if(embeddedPicker&&!launchParams.has('bridgeLaunchId')){publish();return {send,dispose,refresh}}
-  peer=embeddedPicker?windowRef.parent:windowRef.opener;
+  // Both the native picker and full connected editor use the trusted parent Image iframe.
+  // This avoids relying on opener across an unrelated Perchance top-level wrapper.
+  const embeddedView=['picker','connected'].includes(launchParams.get('view'))&&!!windowRef.parent&&windowRef.parent!==windowRef;
+  if(embeddedView&&!launchParams.has('bridgeLaunchId')){publish();return {send,dispose,refresh}}
+  peer=embeddedView?windowRef.parent:windowRef.opener;
   // Loopback exceptions apply only to an isolated local development server.
   const localLab=LOOPBACK_ORIGINS.includes(windowRef.location.origin);
   const trusted=localLab?[...allowedOrigins,...LOOPBACK_ORIGINS]:allowedOrigins;
