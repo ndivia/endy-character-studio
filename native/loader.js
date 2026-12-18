@@ -16,6 +16,7 @@
   const source=new URL(scriptURL);
   if(source.origin!=='https://cdn.jsdelivr.net'||!/^\/gh\/ndivia\/endy-character-studio@[a-f0-9]{40}\/native\/loader\.js$/.test(source.pathname))throw Error('A pinned Character source is required');
   const base=new URL('../',source).href;
+  window.ENDY_CHARACTER_ASSET_BASE=base;
   const response=await fetch(base+'index.html');
   if(!response.ok)throw Error('Character source unavailable');
   const doc=new DOMParser().parseFromString(await response.text(),'text/html');
