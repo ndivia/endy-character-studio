@@ -64,7 +64,12 @@
    const bridge=document.createElement('script');bridge.type='module';
    bridge.textContent=code.replace(from,()=>'import('+JSON.stringify(base+'bridge/character-adapter.mjs')+')');
    document.body.append(bridge);
-  }else if(window.ENDY_CHARACTER_BRIDGE_SOURCE.picker){
+  }else if(!window.ENDY_CHARACTER_BRIDGE_SOURCE.picker){
+    // Native standalone Character can initiate an independent Image tab.
+    const tabs=document.createElement('script');tabs.type='module';
+    tabs.textContent='import('+JSON.stringify(base+'bridge/standalone-tabs.mjs')+')';
+    document.body.append(tabs);
+   }else if(window.ENDY_CHARACTER_BRIDGE_SOURCE.picker){
    window.ENDY_CHARACTER_BRIDGE_SOURCE.onPickerState({state:'Disconnected',note:'Open the library from Image to select a character.'});
   }
  }catch(error){console.warn('Character native load failed:',error);fail()}
