@@ -95,6 +95,14 @@ if(location.origin===C&&!query.has('parentOrigin')&&!query.has('bridgeLaunchId')
     }else ui('ready','Transfer not confirmed: '+String(e?.message||e));
    }
   };
+  // Storage initializes asynchronously. Do not leave the standalone button
+  // disabled simply because the native Card was not ready at module load.
+  // Refresh only the disabled state: do not overwrite connection/status notes.
+  const readinessPoll=window.setInterval(()=>{
+   if(!active)return;
+   send.disabled=busy||phase==='opening'||!native.isReady();
+  },300);
+  window.addEventListener('pagehide',()=>window.clearInterval(readinessPoll),{once:true});
   ui('standalone','Click to open Image in a separate tab.');
  }
 }
