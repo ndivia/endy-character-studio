@@ -12,7 +12,7 @@ if(location.origin===C&&!query.has('parentOrigin')&&!query.has('bridgeLaunchId')
  const status=document.getElementById('bridgeState');
  const note=document.getElementById('bridgeNote');
  if(native&&!native.picker&&send&&status&&note){
-  let tab=null,session=null,raw=null,partner=null,launchId=null,phase='standalone',busy=false,active=true;
+  let tab=null,session=null,raw=null,partner=null,launchId=null,phase='standalone',busy=false,active=true,pendingPayload=null;
   const ui=(state,msg='')=>{
    phase=state;
    status.textContent=({standalone:'Standalone',opening:'Connecting',ready:'Connected',sending:'Sending',applied:'Applied',disconnected:'Disconnected'})[state];
@@ -21,13 +21,30 @@ if(location.origin===C&&!query.has('parentOrigin')&&!query.has('bridgeLaunchId')
   };
   const dispose=()=>{
    try{session?.close()}catch{};raw?.close();
-   session=null;raw=null;partner=null;tab=null;launchId=null;busy=false;
+   session=null;raw=null;partner=null;tab=null;launchId=null;busy=false;pendingPayload=null;
   };
   const inTab=w=>{
    if(!w||!tab||tab.closed)return false;
    if(w===tab)return true;
    try{for(let i=0;i<tab.length;i++)if(tab.frames[i]===w)return true}catch{}
    return false;
+  };
+  const transfer=async payload=>{
+   if(!active||busy||session?.state!=='ready')return;
+   busy=true;ui('sending','Transferring character to Image…');
+   try{
+    const result=await session.sendContribution('contribution.apply',payload);
+    busy=false;
+    if(!active)return;
+    if(result.status==='applied')ui('applied','Applied in Image. Both tabs remain open.');
+    else ui('ready',result.status==='cancelled'?'Transfer cancelled.':'Not applied. Check Image.');
+   }catch(e){
+    busy=false;
+    if(!active)return;
+    if(session?.state==='closed'||['TIMEOUT_UNKNOWN_OUTCOME','DISCONNECTED_UNKNOWN_OUTCOME','DISCONNECTED'].includes(e?.message)){
+     dispose();ui('disconnected','Outcome uncertain: check Image before retry.');
+    }else ui('ready','Transfer not confirmed: '+String(e?.message||e));
+   }
   };
   const onMessage=async e=>{
    if(!active||phase!=='opening'||e.origin!==I||!inTab(e.source))return;
@@ -42,7 +59,10 @@ if(location.origin===C&&!query.has('parentOrigin')&&!query.has('bridgeLaunchId')
     try{
      await session.connect();
      if(!session.capabilities.includes('contribution.apply'))throw Error('MISSING_CAPABILITY');
-     ui('ready','Image connected. Click Send to Image again to transfer.');
+     ui('ready','Image connected.');
+     const payload=pendingPayload;
+     pendingPayload=null; // Exactly one automatic attempt for this confirmation.
+     if(payload)void transfer(payload);
     }catch{dispose();ui('disconnected','Connection failed. Reopen Image or export a Card.')}
    }
   };
@@ -52,16 +72,19 @@ if(location.origin===C&&!query.has('parentOrigin')&&!query.has('bridgeLaunchId')
    const dialog=document.createElement('dialog');
    dialog.setAttribute('aria-label','Open ENDY Image Studio');
    dialog.style.cssText='max-width:min(440px,90vw);border:1px solid #6f8198;border-radius:12px;background:#1a2535;color:#f5f7fb;padding:20px;box-shadow:0 12px 50px #0008';
-   const title=document.createElement('h3');title.textContent='Connect to ENDY Image Studio?';
-   const message=document.createElement('p');message.textContent='Open Image in a separate tab and connect? Your character will not be sent until you click Send to Image again.';
+   const title=document.createElement('h3');title.textContent='Send character to ENDY Image Studio?';
+   const message=document.createElement('p');message.textContent='Open Image in a separate tab and automatically send this character once connected?';
    const actions=document.createElement('div');actions.style.cssText='display:flex;justify-content:flex-end;gap:12px';
    const cancel=document.createElement('button');cancel.type='button';cancel.textContent='Cancel';
-   const ok=document.createElement('button');ok.type='button';ok.textContent='Open & Connect';
+   const ok=document.createElement('button');ok.type='button';ok.textContent='Open & Send';
    actions.append(cancel,ok);dialog.append(title,message,actions);document.body.append(dialog);
    const close=()=>{if(dialog.open)dialog.close();dialog.remove()};
    cancel.onclick=close;dialog.addEventListener('close',()=>dialog.remove(),{once:true});
    ok.onclick=()=>{
     if(!active)return close();
+    let payload;
+    try{payload=prepareContribution(native.getNativeSection())}
+    catch(e){ui('disconnected','Character not ready to send. Export a Card instead.');close();return}
     if(tab&&!tab.closed){tab.focus();close();return}
     dispose();
     const id=crypto.randomUUID();
@@ -69,7 +92,7 @@ if(location.origin===C&&!query.has('parentOrigin')&&!query.has('bridgeLaunchId')
     // Browser user-activation must be preserved: no await before window.open.
     const opened=window.open(url.href,'_blank');
     if(!opened){ui('disconnected','Pop-up blocked. Allow new tab and try again.');close();return}
-    tab=opened;launchId=id;ui('opening','Waiting for Image…');close();
+    tab=opened;launchId=id;pendingPayload=payload;ui('opening','Waiting for Image…');close();
     setTimeout(()=>{if(active&&phase==='opening'&&launchId===id){dispose();ui('disconnected','Connection timed out. Check Image and try again.')}},35000);
    };
    dialog.showModal();
@@ -81,19 +104,10 @@ if(location.origin===C&&!query.has('parentOrigin')&&!query.has('bridgeLaunchId')
     confirmOpen();return;
    }
    if(!native.isReady()){ui('ready','Character not ready.');return}
-   busy=true;ui('sending');
-   try{
-    const payload=prepareContribution(native.getNativeSection());
-    const result=await session.sendContribution('contribution.apply',payload);
-    busy=false;
-    if(result.status==='applied')ui('applied','Applied in Image. Both tabs remain open.');
-    else ui('ready',result.status==='cancelled'?'Transfer cancelled.':'Not applied. Check Image.');
-   }catch(e){
-    busy=false;
-    if(session?.state==='closed'||['TIMEOUT_UNKNOWN_OUTCOME','DISCONNECTED_UNKNOWN_OUTCOME','DISCONNECTED'].includes(e?.message)){
-     dispose();ui('disconnected','Outcome uncertain: check Image before retry.');
-    }else ui('ready','Transfer not confirmed: '+String(e?.message||e));
-   }
+   let payload;
+   try{payload=prepareContribution(native.getNativeSection())}
+   catch{ui('ready','Character not ready to send.');return}
+   await transfer(payload);
   };
   // Storage initializes asynchronously. Do not leave the standalone button
   // disabled simply because the native Card was not ready at module load.
