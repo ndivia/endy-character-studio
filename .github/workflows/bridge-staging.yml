@@ -1,7 +1,7 @@
 name: Bridge staging validation
 on:
   push:
-    branches: [bridge-phase-01, fix/native-connected-iframe-20261218]
+    branches: [bridge-phase-01, fix/native-connected-iframe-20261218, feature/independent-tabs-staging-20261219]
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,4 +16,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
+      - run: node --check bridge/standalone-tabs.mjs
       - run: node --test tests/*.test.mjs
