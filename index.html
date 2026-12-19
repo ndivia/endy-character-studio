@@ -95,7 +95,7 @@ footer.foot .studio-footer-name{display:block;font-weight:650;margin-bottom:4px}
 @media(max-width:320px){.output .compiler-actions .action-row{grid-template-columns:1fr}}
 body.picker-mode .layout,body.picker-mode .endy-studio-header,body.picker-mode .endy-banner,body.picker-mode .foot{display:none!important}
 #ocPicker{max-width:680px;margin:16px auto;padding:14px;min-width:0}
-#ocPickerList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:8px;margin-top:12px}
+#ocPickerList{display:grid;grid-template-columns:repeat(auto-fill,minmax(0,112px));gap:8px;margin-top:12px;justify-content:start}@media(max-width:480px){#ocPickerList{grid-template-columns:repeat(auto-fill,minmax(0,96px));gap:7px}}
 #ocPickerList button{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-height:44px;text-align:left;overflow-wrap:anywhere;min-width:0}
 #ocPickerList img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:9/16;object-fit:contain;background:#11151d;border-radius:6px}
 body.picker-embedded #ocPicker{max-width:none;margin:0;padding:4px;background:transparent;border:0;box-shadow:none}
